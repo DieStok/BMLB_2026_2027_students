@@ -1,0 +1,36 @@
+#swap and Mac
+*.swp
+.~lock*
+.DS_Store
+
+# uv / venv
+.venv/
+.uv_cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+*/.ipynb_checkpoints/*
+.ipynb_checkpoints
+
+# auto-generated notebook diff reports
+**/.practical_diff.md
+
+#not shared
+TODO.md
+PLAN3_decisions.md
+*.pptx
+# re-downloadable TCGA RNA-seq cache (see tcga_l1_analysis.py header for Xena URLs)
+reports/ws4/probes/day2/tcga_data/
+*.odt
+Old/
+*Day6_3_ProjectIntroduction.pdf
+Project/*.ipynb
+Project/data_generation_notebook_plan.md
+Project/*2025.csv
+Project/~$LB_Project_description_and_instruction_2025.docx
+/Exam/actual_exam/*
+/Exam/actual_exam
+/Project/StudentProjects_2025_2026*

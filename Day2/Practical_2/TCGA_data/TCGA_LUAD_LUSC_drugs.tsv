@@ -1,0 +1,1713 @@
+patient_barcode	START_DATE	STOP_DATE	TREATMENT_TYPE	drug_name	NUMBER_OF_CYCLES	PRESCRIBED_DOSE	MEASURE_OF_RESPONSE	source	number_of_cycles	route	reason_stopped
+TCGA-05-4382	365	393	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-05-4384	61	153	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-05-4384	61	153	Chemotherapy	Vincristine			clinical progressive disease	cBioPortal_curated			
+TCGA-05-4384	395	426	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-05-4384	245	426	Ancillary	Zoledronic Acid			clinical progressive disease	cBioPortal_curated			
+TCGA-05-4384	183	214	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-05-4390	61	92	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-05-4390	61	92	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-05-4398	0	92	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-05-4398	0	92	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-05-4402	30	91	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-05-4402	30	91	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-05-4402	122	122	Immunotherapy	Erlotinib			complete response	cBioPortal_curated			
+TCGA-05-4424	699		Immunotherapy	Erlotinib				cBioPortal_curated			
+TCGA-05-4424	30	30	Radiation Therapy	Radiation 1			partial response	cBioPortal_curated			
+TCGA-05-4424	153		Radiation Therapy	Radiation 2			partial response	cBioPortal_curated			
+TCGA-05-4424	699		Radiation Therapy	Radiation 3			partial response	cBioPortal_curated			
+TCGA-05-4425	31	153	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-05-4425	31	153	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-05-4427	61	122	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-05-4427	61	122	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-05-4432	31	61	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-05-4432	31	61	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-05-5425	700	761	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-05-5425	700	761	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-05-5425	608	669	Immunotherapy	Gefitinib			clinical progressive disease	cBioPortal_curated			
+TCGA-05-5425	792		Immunotherapy	Erlotinib				cBioPortal_curated			
+TCGA-05-5425	516	547	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-05-5428	62	153	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-05-5428	62	153	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-05-5428	215	274	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-38-4628	1147	1238	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-38-4628	1147	1238	Chemotherapy	Paclitaxel	4			cBioPortal_curated			
+TCGA-38-4631	87	115	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-38-4632	679	802	Chemotherapy	Gemcitabine	6			cBioPortal_curated			
+TCGA-38-4632	1136	1169	Chemotherapy	Carboplatin	2			cBioPortal_curated			
+TCGA-38-4632	1127	1169	Chemotherapy	Irinotecan	2			cBioPortal_curated			
+TCGA-38-4632	679	802	Chemotherapy	Paclitaxel	6			cBioPortal_curated			
+TCGA-38-4632	955	955	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-38-4632	35	70	Radiation Therapy	Radiation 2			complete response	cBioPortal_curated			
+TCGA-38-6178	57	98	Chemotherapy	Carboplatin	3	6		cBioPortal_curated			
+TCGA-38-6178	57	98	Chemotherapy	Paclitaxel	3	175		cBioPortal_curated			
+TCGA-38-7271	329	371	Chemotherapy	Cisplatin	3	30		cBioPortal_curated			
+TCGA-38-7271	574	623	Chemotherapy	Pemetrexed	2	500		cBioPortal_curated			
+TCGA-38-7271	574	574	Chemotherapy	Carboplatin	1			cBioPortal_curated			
+TCGA-38-7271	633	665	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-38-7271	329	379	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-38-7271	564	564	Radiation Therapy	Radiation 3				cBioPortal_curated			
+TCGA-44-2659	39	101	Chemotherapy	Cisplatin	4	160		cBioPortal_curated			
+TCGA-44-2659	39	101	Chemotherapy	Pemetrexed	4	1100		cBioPortal_curated			
+TCGA-44-2662	76	162	Other	Recprame + As15/Placebo	5	0.5		cBioPortal_curated			
+TCGA-44-2662	277	362	Chemotherapy	Paclitaxel	8	480		cBioPortal_curated			
+TCGA-44-2662	277	362	Chemotherapy	Carboplatin	8	935		cBioPortal_curated			
+TCGA-44-2662	277	316	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-44-2665	77	308	Targeted Molecular Therapy	Bevacizumab	12	1139		cBioPortal_curated			
+TCGA-44-2665	77	140	Chemotherapy	Pemetrexed	4	910		cBioPortal_curated			
+TCGA-44-2665	77	140	Chemotherapy	Cisplatin	4	137		cBioPortal_curated			
+TCGA-44-2668	586	587	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-44-2668	468	488	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-44-2668	586	589	Radiation Therapy	Radiation 3				cBioPortal_curated			
+TCGA-44-2668	587	587	Radiation Therapy	Radiation 4				cBioPortal_curated			
+TCGA-44-3396	129	192	Chemotherapy	Pemetrexed	4	850		cBioPortal_curated			
+TCGA-44-3396	129	192	Chemotherapy	Carboplatin	4	600		cBioPortal_curated			
+TCGA-44-3918	543	648	Chemotherapy	Pemetrexed	6	930		cBioPortal_curated			
+TCGA-44-3918	543	648	Chemotherapy	Carboplatin	6	500		cBioPortal_curated			
+TCGA-44-3918	686	697	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-44-4112	78	142	Chemotherapy	Cisplatin	4	165		cBioPortal_curated			
+TCGA-44-4112	78	142	Chemotherapy	Pemetrexed	4	1100		cBioPortal_curated			
+TCGA-44-4112	654	675	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-44-5643	131	208	Chemotherapy	Paclitaxel	8	185-190		cBioPortal_curated			
+TCGA-44-5643	131	208	Chemotherapy	Carboplatin	8	205-300		cBioPortal_curated			
+TCGA-44-5643	223		Chemotherapy	Erlotinib	132	150		cBioPortal_curated			
+TCGA-44-5643	129	168	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-44-6146	66	107	Chemotherapy	Carboplatin	3	456-570		cBioPortal_curated			
+TCGA-44-6146	44	107	Chemotherapy	Pemetrexed	4	1100		cBioPortal_curated			
+TCGA-44-6146	44	44	Chemotherapy	Cisplatin	1	165		cBioPortal_curated			
+TCGA-44-6774	133	154	Chemotherapy	Carboplatin	2	525-560		cBioPortal_curated			
+TCGA-44-6774	91	112	Chemotherapy	Cisplatin	2	150		cBioPortal_curated			
+TCGA-44-6774	91	154	Chemotherapy	Pemetrexed	4	1000		cBioPortal_curated			
+TCGA-44-6774	193	228	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-44-6777	306	356	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-44-6779	257	303	Chemotherapy	Docetaxel	3	130		cBioPortal_curated			
+TCGA-44-6779	391	435	Chemotherapy	Gemcitabine	5	1600		cBioPortal_curated			
+TCGA-44-6779	77	141	Chemotherapy	Carboplatin	4	650		cBioPortal_curated			
+TCGA-44-6779	77	141	Chemotherapy	Paclitaxel	4	340		cBioPortal_curated			
+TCGA-44-7660	78	141	Vaccine	Recprame + As15			clinical progressive disease	cBioPortal_curated			
+TCGA-44-7669	539	539	Chemotherapy	Carboplatin	1	460		cBioPortal_curated			
+TCGA-44-7669	117	180	Chemotherapy	Pemetrexed	4	975		cBioPortal_curated			
+TCGA-44-7669	539	539	Chemotherapy	Gemcitabine	1	1900		cBioPortal_curated			
+TCGA-44-7669	117	180	Chemotherapy	Cisplatin	4	145		cBioPortal_curated			
+TCGA-44-7669	526	532	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-44-7669	474	474	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-44-7670	88	165	Chemotherapy	Cisplatin	4	98-125		cBioPortal_curated			
+TCGA-44-7670	88	165	Chemotherapy	Docetaxel	4	100-120		cBioPortal_curated			
+TCGA-44-8117	113	176	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-44-8117	113	133	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-44-A47F	122	185	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-44-A47F	122	185	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-49-4487	725	741	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-49-4488	703	717	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-49-4490	79	163	Chemotherapy	Cisplatin	2			cBioPortal_curated			
+TCGA-49-4490	240	253	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-49-4501	664	694	Chemotherapy	Gemcitabine	2			cBioPortal_curated			
+TCGA-49-4507	47	110	Chemotherapy	Paclitaxel	4			cBioPortal_curated			
+TCGA-49-4507	47	110	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-49-4507	174		Chemotherapy	Gemcitabine				cBioPortal_curated			
+TCGA-49-4507	46	95	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-49-6742	31	184	Chemotherapy	Pemetrexed	3			cBioPortal_curated			
+TCGA-49-6742	31	184	Chemotherapy	Pemetrexed	3			cBioPortal_curated			
+TCGA-49-6742	31	184	Chemotherapy	Cisplatin	3			cBioPortal_curated			
+TCGA-49-6742	335	396	Immunotherapy	Nivolumab	1			cBioPortal_curated			
+TCGA-49-6743	18	140	Chemotherapy	Cisplatin	4			cBioPortal_curated			
+TCGA-49-6743	48	140	Chemotherapy	Bevacizumab	4			cBioPortal_curated			
+TCGA-49-6743	48	140	Chemotherapy	Pemetrexed	4			cBioPortal_curated			
+TCGA-49-6744	16	108	Chemotherapy					cBioPortal_curated			
+TCGA-49-6745	64	156	Chemotherapy					cBioPortal_curated			
+TCGA-49-AAR2	85	123	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-49-AAR4	57	61	Chemotherapy	Paclitaxel			partial response	cBioPortal_curated			
+TCGA-49-AAR4	57	61	Chemotherapy	Carboplatin			partial response	cBioPortal_curated			
+TCGA-49-AAR4	118	153	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-4B-A93V	252	267	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-50-5044	491	500	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5045	63		Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5049	0	0	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5049	1572	1572	Radiation Therapy	Radiation 2			partial response	cBioPortal_curated			
+TCGA-50-5049	2544	2544	Radiation Therapy	Radiation 3				cBioPortal_curated			
+TCGA-50-5051	62	123	Chemotherapy	Carboplatin			partial response	cBioPortal_curated			
+TCGA-50-5051	62	123	Chemotherapy	Paclitaxel			partial response	cBioPortal_curated			
+TCGA-50-5051	71	124	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5055	31	153	Chemotherapy	Nos			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5055	1135	1284	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5055	1135	1284	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5055	1284	1522	Not Specified	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5055	1522	1649	Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5055	1649		Chemotherapy	Docetaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5066	508	567	Chemotherapy	Carboplatin			stable disease	cBioPortal_curated			
+TCGA-50-5066	508	567	Chemotherapy	Paclitaxel			stable disease	cBioPortal_curated			
+TCGA-50-5066	508	567	Chemotherapy	Bevacizumab			stable disease	cBioPortal_curated			
+TCGA-50-5068	99	140	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5072	22	68	Chemotherapy	Cisplatin	3	4		cBioPortal_curated			
+TCGA-50-5072	22	68	Chemotherapy	Docetaxel	3	4		cBioPortal_curated			
+TCGA-50-5072	121	182	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5072	121	182	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5072	152	182	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5930	85	146	Chemotherapy	Docetaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5930	177	177	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5933	189	210	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-50-5933	189	210	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-50-5933	171	215	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5935	0	0	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5936	188	257	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-50-5942	53	53	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-50-5942	1641	1641	Radiation Therapy	Radiation 2			radiographic progressive disease	cBioPortal_curated			
+TCGA-50-6590	92	189	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-50-6590	92	189	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-50-6592	39	39	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-50-6593	173	210	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-50-6594	317	318	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-50-6595	123	162	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-50-6595	123	161	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-50-6673	0	0	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-50-8459	76	147	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-50-8459	76	147	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-50-8459	76	147	Chemotherapy	Bevacizumab			complete response	cBioPortal_curated			
+TCGA-50-8460	49	49	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-53-7624	924	966	Chemotherapy	Irinotecan			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	339	490	Chemotherapy	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	880	922	Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	980	980	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	803	861	Chemotherapy	Docetaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	726	782	Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	66	186	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	66	186	Chemotherapy	Vincristine			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	339	490	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	339	490	Chemotherapy	Bevacizumab			clinical progressive disease	cBioPortal_curated			
+TCGA-53-7624	613	624	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-53-7813	40	40	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-53-7813	40	40	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-53-7813	62	146	Chemotherapy	Carboplatin			stable disease	cBioPortal_curated			
+TCGA-53-7813	62	146	Chemotherapy	Paclitaxel			stable disease	cBioPortal_curated			
+TCGA-53-A4EZ	132	226	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-53-A4EZ	132	226	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-55-1596	34		Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-55-1596	34		Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-55-5899	146	208	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-55-5899	146	208	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-55-6712	55	164	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-55-6712	55	164	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-55-6968	13		Chemotherapy				stable disease	cBioPortal_curated			
+TCGA-55-6968	13	57	Radiation Therapy	Radiation 1			stable disease	cBioPortal_curated			
+TCGA-55-6970	89	117	Chemotherapy	Cisplatin			stable disease	cBioPortal_curated			
+TCGA-55-6970	89	117	Chemotherapy	Etoposide			stable disease	cBioPortal_curated			
+TCGA-55-6970	162	183	Chemotherapy	Docetaxel			stable disease	cBioPortal_curated			
+TCGA-55-6970	90	124	Radiation Therapy	Radiation 1			stable disease	cBioPortal_curated			
+TCGA-55-6978	60	95	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-6979	57	149	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-55-6979	57	149	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-55-6981	25		Chemotherapy	Nos			complete response	cBioPortal_curated			
+TCGA-55-6981	65	114	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-55-6982	397		Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-55-6982	397		Chemotherapy	Vinorelbine			clinical progressive disease	cBioPortal_curated			
+TCGA-55-6982	698	939	Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-55-6982	642	687	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-6983	142	365	Chemotherapy	Nos			complete response	cBioPortal_curated			
+TCGA-55-6984	65		Chemotherapy	Nos			complete response	cBioPortal_curated			
+TCGA-55-6984	724	747	Chemotherapy	Nos			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7227	289	409	Chemotherapy	Carboplatin			stable disease	cBioPortal_curated			
+TCGA-55-7227	289	409	Chemotherapy	Pemetrexed			stable disease	cBioPortal_curated			
+TCGA-55-7227	442	876	Chemotherapy	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7281	424	474	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7281	508	579	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7281	508	579	Chemotherapy	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7281	712		Chemotherapy	Carboplatin			partial response	cBioPortal_curated			
+TCGA-55-7281	712		Chemotherapy	Paclitaxel			partial response	cBioPortal_curated			
+TCGA-55-7281	712		Chemotherapy	Bevacizumab			partial response	cBioPortal_curated			
+TCGA-55-7281	339	370	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-7281	634	647	Radiation Therapy	Radiation 2			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-7283	83	386	Chemotherapy	Carboplatin			partial response	cBioPortal_curated			
+TCGA-55-7283	83	386	Chemotherapy	Pemetrexed			partial response	cBioPortal_curated			
+TCGA-55-7574	130	184	Chemotherapy	Carboplatin	5	160		cBioPortal_curated			
+TCGA-55-7574	130	184	Chemotherapy	Docetaxel	5	30		cBioPortal_curated			
+TCGA-55-7574	478	631	Chemotherapy	Topotecan			partial response	cBioPortal_curated			
+TCGA-55-7574	478	631	Chemotherapy	Bevacizumab			partial response	cBioPortal_curated			
+TCGA-55-7574	123	162	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-55-7574	487	487	Radiation Therapy	Radiation 2			stable disease	cBioPortal_curated			
+TCGA-55-7576	104	168	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-55-7576	104	168	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-55-7815	493	585	Chemotherapy	Nos			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7815	706		Chemotherapy	Nos				cBioPortal_curated			
+TCGA-55-7815	616	616	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-7910	253		Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-55-7910	1040		Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-55-7911	524	536	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-55-7914	27	132	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7914	27	132	Chemotherapy	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7914	27	132	Chemotherapy	Bevacizumab			clinical progressive disease	cBioPortal_curated			
+TCGA-55-7994	56	121	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-55-7994	56	121	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-55-7995	483	525	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-55-7995	483	525	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-55-7995	483	525	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-55-8096	579	600	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-8096	641	679	Radiation Therapy	Radiation 2			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-8205	93	154	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-55-8205	93	154	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-55-8205	488		Targeted Molecular Therapy	Erlotinib				cBioPortal_curated			
+TCGA-55-8205	508	525	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-8299	304	320	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-8301	261		Chemotherapy	Carboplatin			partial response	cBioPortal_curated			
+TCGA-55-8301	261		Chemotherapy	Paclitaxel			partial response	cBioPortal_curated			
+TCGA-55-8301	257	309	Radiation Therapy	Radiation 1			partial response	cBioPortal_curated			
+TCGA-55-8505	96	159	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-55-8505	96	159	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-55-8508	57	120	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-55-8508	57	120	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-55-8513	352	460	Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-55-8513	561		Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-55-8615	89		Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-55-8615	89		Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-55-8615	234	324	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-55-8615	234	416	Chemotherapy	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-55-8615	426	446	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-8620	132	161	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-A48X	66	160	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-55-A48X	66	150	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-55-A48Y	91	163	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-55-A48Y	91	163	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-55-A48Z	58	202	Chemotherapy	Cisplatin			stable disease	cBioPortal_curated			
+TCGA-55-A48Z	58	202	Chemotherapy	Pemetrexed			stable disease	cBioPortal_curated			
+TCGA-55-A48Z	154	195	Radiation Therapy	Radiation 1			stable disease	cBioPortal_curated			
+TCGA-55-A48Z	539	567	Radiation Therapy	Radiation 2			radiographic progressive disease	cBioPortal_curated			
+TCGA-55-A490	89	89	Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-55-A490	89	89	Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-55-A4DF	503	537	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-62-8394	54	124	Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-62-8394	54	124	Chemotherapy	Gemcitabine				cBioPortal_curated			
+TCGA-62-8398	41	113	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-62-8398	41	113	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-62-8402	28	73	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-62-A46S	78	198	Targeted Molecular Therapy	Erlotinib				cBioPortal_curated			
+TCGA-62-A46S	78	198	Targeted Molecular Therapy	Placebo				cBioPortal_curated			
+TCGA-62-A46U	71	161	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-62-A46U	71	161	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-62-A46Y	74	256	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-62-A46Y	74	256	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-62-A46Y	227	256	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-62-A471	41	115	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-62-A471	41	115	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-62-A471	41	115	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-64-1677	51	121	Chemotherapy	Gemcitabine	4	1600		cBioPortal_curated			
+TCGA-64-1677	51	121	Chemotherapy	Carboplatin	4	425		cBioPortal_curated			
+TCGA-64-1677	417	448	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-64-1678	69	132	Chemotherapy	Paclitaxel	4	200		cBioPortal_curated			
+TCGA-64-1678	69	132	Chemotherapy	Carboplatin	4	6		cBioPortal_curated			
+TCGA-64-1679	55	139	Chemotherapy	Cisplatin	4	75		cBioPortal_curated			
+TCGA-64-1679	55	139	Chemotherapy	Gemcitabine	4	1000		cBioPortal_curated			
+TCGA-64-1681	481		Chemotherapy	Erlotinib		150		cBioPortal_curated			
+TCGA-64-1681	711		Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-64-5775	0	28	Chemotherapy	Carboplatin	02	5		cBioPortal_curated			
+TCGA-64-5775	0	34	Chemotherapy	Paclitaxel	05	80		cBioPortal_curated			
+TCGA-64-5778	1174		Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-64-5778	994	1022	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-64-5779	94	157	Chemotherapy	Pemetrexed	04	500		cBioPortal_curated			
+TCGA-64-5779	94	157	Chemotherapy	Cisplatin	04	75		cBioPortal_curated			
+TCGA-64-5779	94	157	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-64-5779	94	157	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-64-5779	201	241	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-64-5779	852	864	Radiation Therapy	Radiation 3				cBioPortal_curated			
+TCGA-64-5781	101	215	Chemotherapy	Cisplatin	4	75		cBioPortal_curated			
+TCGA-64-5781	159	187	Chemotherapy	Bevacizumab	3	15		cBioPortal_curated			
+TCGA-64-5781	101	215	Chemotherapy	Gemcitabine	4	1250		cBioPortal_curated			
+TCGA-64-5781	131	215	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-64-5781	131	215	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-64-5781	159	187	Chemotherapy	Bevacizumab			complete response	cBioPortal_curated			
+TCGA-64-5815	146	188	Chemotherapy	Carboplatin	3			cBioPortal_curated			
+TCGA-64-5815	146	188	Chemotherapy	Pemetrexed	3			cBioPortal_curated			
+TCGA-64-5815	93	103	Chemotherapy	Carboplatin	3			cBioPortal_curated			
+TCGA-64-5815	93	103	Chemotherapy	Gemcitabine	3			cBioPortal_curated			
+TCGA-64-5815	83	132	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-64-5815	83	132	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-64-5815	146	195	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-64-5815	146	195	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-67-6215	85	148	Chemotherapy	Cisplatin	4	135		cBioPortal_curated			
+TCGA-67-6215	85	148	Chemotherapy	Pemetrexed	4	900		cBioPortal_curated			
+TCGA-67-6217	399	443	Chemotherapy	Erlotinib	1	100		cBioPortal_curated			
+TCGA-69-7760	47	110	Chemotherapy	Carboplatin	4	588.6		cBioPortal_curated			
+TCGA-69-7760	47	110	Chemotherapy	Pemetrexed	4	905		cBioPortal_curated			
+TCGA-69-7761	84	147	Chemotherapy	Pemetrexed	4	1000/100		cBioPortal_curated			
+TCGA-69-7761	84	147	Chemotherapy	Carboplatin	4	625/500		cBioPortal_curated			
+TCGA-69-7765	93		Chemotherapy	Carboplatin	4	6		cBioPortal_curated			
+TCGA-69-7765	93		Chemotherapy	Pemetrexed	4	500		cBioPortal_curated			
+TCGA-69-7973	63	63	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-69-7973	63	63	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-69-7973	91	132	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-69-7973	91	132	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-69-7974	33	54	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-69-7974	33	96	Chemotherapy	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-69-7974	75	96	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-69-7974	141		Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-69-8253	55		Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-69-8253	55		Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-69-8453	45	157	Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-69-8453	505	571	Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-69-8453	505	571	Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-69-8453	45	157	Chemotherapy	Paclitaxel				cBioPortal_curated			
+TCGA-69-8453	413	417	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-69-A59K	72	135	Chemotherapy	Cisplatin			stable disease	cBioPortal_curated			
+TCGA-69-A59K	72	135	Chemotherapy	Pemetrexed			stable disease	cBioPortal_curated			
+TCGA-71-6725	107	127	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-71-6725	107	127	Chemotherapy	Etoposide			clinical progressive disease	cBioPortal_curated			
+TCGA-71-6725	159	204	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-71-8520	51	80	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-73-4659	410	452	Chemotherapy	Vincristine	2	25mg/m2 = 50		cBioPortal_curated			
+TCGA-73-4659	312	406	Targeted Molecular Therapy	Erlotinib	5	150		cBioPortal_curated			
+TCGA-73-4659	473	494	Chemotherapy	Docetaxel	4	25mg/m2 = 50mg		cBioPortal_curated			
+TCGA-73-4659	546	581	Chemotherapy	Cisplatin	2	75mg/m2 - 150mg		cBioPortal_curated			
+TCGA-73-4659	624	657	Other	Cyclophosphamide + Cyc116	3	720 mg		cBioPortal_curated			
+TCGA-73-4659	257	298	Chemotherapy	Pemetrexed	3	500		cBioPortal_curated			
+TCGA-73-4659	602	609	Chemotherapy	Paclitaxel	2	50mg/m2 = 100mg		cBioPortal_curated			
+TCGA-73-4659	539	581	Chemotherapy	Gemcitabine	2	100mg/m2		cBioPortal_curated			
+TCGA-73-4659	516	529	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-73-4659	337	337	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-73-4666	56	119	Chemotherapy	Paclitaxel	4			cBioPortal_curated			
+TCGA-73-4666	56	119	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-73-4666	70	70	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-73-4668	369		Chemotherapy	Carboplatin	5	5		cBioPortal_curated			
+TCGA-73-4668	43	110	Chemotherapy	Pemetrexed	4	500		cBioPortal_curated			
+TCGA-73-4668	43	110	Chemotherapy	Carboplatin	4	6		cBioPortal_curated			
+TCGA-73-4668	369		Chemotherapy	Gemcitabine	5	1000		cBioPortal_curated			
+TCGA-73-4668	299	299	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-73-4670	33	54	Chemotherapy	Paclitaxel	1	308		cBioPortal_curated			
+TCGA-73-4670	54	110	Chemotherapy	Pemetrexed	4	680		cBioPortal_curated			
+TCGA-73-4670	33	110	Chemotherapy	Carboplatin	4	538		cBioPortal_curated			
+TCGA-73-4670	33	110	Chemotherapy	Bevacizumab	4	930		cBioPortal_curated			
+TCGA-73-4675	110	482	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-73-4675	27	117	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-73-4675	27	104	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-73-4675	459	483	Chemotherapy	Carboplatin			stable disease	cBioPortal_curated			
+TCGA-73-4675	459	483	Chemotherapy	Docetaxel			stable disease	cBioPortal_curated			
+TCGA-73-4675	459	483	Chemotherapy	Bevacizumab			stable disease	cBioPortal_curated			
+TCGA-73-4675	592	676	Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-73-4676	-74	-40	Chemotherapy	Docetaxel	3	75		cBioPortal_curated			
+TCGA-73-4676	-74	-40	Chemotherapy	Cisplatin	3	75		cBioPortal_curated			
+TCGA-73-4676	45	66	Chemotherapy	Docetaxel	2			cBioPortal_curated			
+TCGA-73-4676	45	66	Chemotherapy	Cisplatin	2			cBioPortal_curated			
+TCGA-73-7498	47	110	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-73-7498	47	68	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-73-7498	68	110	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-73-7498	47	131	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-73-7498	47	131	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-73-A9RS	130	186	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-73-A9RS	130	186	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-73-A9RS	130	186	Immunotherapy	Bevacizumab			clinical progressive disease	cBioPortal_curated			
+TCGA-73-A9RS	200	242	Chemotherapy	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-73-A9RS	242	284	Chemotherapy	Docetaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-73-A9RS	284		Chemotherapy	Gemcitabine				cBioPortal_curated			
+TCGA-73-A9RS	53	53	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-78-7145	605	685	Targeted Molecular Therapy	Gefitinib				cBioPortal_curated			
+TCGA-78-7145	440	547	Chemotherapy	Docetaxel	6			cBioPortal_curated			
+TCGA-78-7145	28	161	Chemotherapy	Cisplatin	6			cBioPortal_curated			
+TCGA-78-7145	716		Other					cBioPortal_curated			
+TCGA-78-7145	28	161	Chemotherapy	Gemcitabine	6			cBioPortal_curated			
+TCGA-78-7145	644	644	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-78-7150	285	397	Chemotherapy	Carboplatin	5	615		cBioPortal_curated			
+TCGA-78-7150	607	642	Chemotherapy	Paclitaxel	2	140		cBioPortal_curated			
+TCGA-78-7150	285	397	Chemotherapy	Gemcitabine	5	1800		cBioPortal_curated			
+TCGA-78-7150	185	189	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-78-7150	531	546	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-78-7152	1154		Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-78-7155	253		Chemotherapy	Carboplatin	2			cBioPortal_curated			
+TCGA-78-7155	253	253	Chemotherapy	Gemcitabine	2			cBioPortal_curated			
+TCGA-78-7158	54	103	Chemotherapy	Carboplatin	3			cBioPortal_curated			
+TCGA-78-7158	54	103	Chemotherapy	Paclitaxel	3			cBioPortal_curated			
+TCGA-78-7161	40	132	Chemotherapy	Cisplatin	4	80		cBioPortal_curated			
+TCGA-78-7161	40	132	Chemotherapy	Vincristine	4	40		cBioPortal_curated			
+TCGA-78-7220	60	96	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-78-7220	734	740	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-78-7535	60	124	Chemotherapy	Vinblastine	3	8		cBioPortal_curated			
+TCGA-78-7535	60	130	Chemotherapy	Cisplatin	4	160		cBioPortal_curated			
+TCGA-78-7536	55	90	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-78-7539	36	42	Chemotherapy	Cisplatin	1	75		cBioPortal_curated			
+TCGA-78-7539	70	133	Chemotherapy	Paclitaxel	4	262		cBioPortal_curated			
+TCGA-78-7539	36	49	Chemotherapy	Vincristine	1	37.5		cBioPortal_curated			
+TCGA-78-7539	70	133	Chemotherapy	Carboplatin	4	284		cBioPortal_curated			
+TCGA-86-6562	27	253	Chemotherapy	Vinblastine	4	6		cBioPortal_curated			
+TCGA-86-6562	27	253	Chemotherapy	Cisplatin	4	150		cBioPortal_curated			
+TCGA-86-7701	27	207	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-7701	27	207	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-7701	454	601	Chemotherapy				stable disease	cBioPortal_curated			
+TCGA-86-7701	454	601	Chemotherapy	Docetaxel			stable disease	cBioPortal_curated			
+TCGA-86-7701	454	601	Ancillary	Zoledronic Acid			stable disease	cBioPortal_curated			
+TCGA-86-7701	706		Ancillary	Zoledronic Acid				cBioPortal_curated			
+TCGA-86-7701	936		Chemotherapy	Gemcitabine				cBioPortal_curated			
+TCGA-86-7701	936		Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-86-7701	917	929	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-86-7711	37	181	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-7711	37	181	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-7713	29	182	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-7713	29	182	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-7954	55	81	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-86-7954	55	81	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-86-7955	27	274	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-7955	27	274	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-7955	823	922	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-86-7955	823	922	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-7955	114	190	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-86-7955	1027	1057	Radiation Therapy	Radiation 2			complete response	cBioPortal_curated			
+TCGA-86-8054	65	136	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-86-8054	65	136	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-8075	201	364	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-8075	201	364	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-8075	388		Targeted Molecular Therapy	Gefitinib				cBioPortal_curated			
+TCGA-86-8076	40	193	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-8076	40	193	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-8278	29	156	Chemotherapy	Etoposide			stable disease	cBioPortal_curated			
+TCGA-86-8278	29	156	Chemotherapy	Cisplatin			stable disease	cBioPortal_curated			
+TCGA-86-8278	178		Targeted Molecular Therapy	Gefitinib				cBioPortal_curated			
+TCGA-86-8279	28	119	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-8279	28	119	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-8279	139	208	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-86-8280	16	129	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-8280	16	129	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-8669	854	938	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-8669	854	938	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-8671	18	104	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-8671	18	104	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-8674	57	81	Chemotherapy	Vinblastine			clinical progressive disease	cBioPortal_curated			
+TCGA-86-8674	57	81	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-86-A4D0	76	80	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-86-A4D0	76	80	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-A4JF	31	171	Chemotherapy				complete response	cBioPortal_curated			
+TCGA-86-A4JF	444	536	Chemotherapy				complete response	cBioPortal_curated			
+TCGA-86-A4P8	43	106	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-86-A4P8	43	106	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-86-A4P8	145	186	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-91-6830	60	60	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-91-6847	772	781	Radiation Therapy	Radiation 1			stable disease	cBioPortal_curated			
+TCGA-91-6847	842	842	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-91-6848	91	154	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-91-6848	91	154	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-91-7771	77	156	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-91-7771	77	156	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-93-A4JN	340	399	Chemotherapy	Belinostat				cBioPortal_curated			
+TCGA-93-A4JN	410	697	Chemotherapy	Carboplatin			stable disease	cBioPortal_curated			
+TCGA-93-A4JP	17	101	Chemotherapy	Carboplatin			partial response	cBioPortal_curated			
+TCGA-95-7562	60	81	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-95-7562	60	81	Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-95-7567	79	149	Chemotherapy	Cisplatin	4	155		cBioPortal_curated			
+TCGA-95-7567	89	149	Chemotherapy	Docetaxel	4	155		cBioPortal_curated			
+TCGA-95-A4VK	76	121	Chemotherapy	Cisplatin			stable disease	cBioPortal_curated			
+TCGA-95-A4VK	76	121	Chemotherapy	Pemetrexed			stable disease	cBioPortal_curated			
+TCGA-95-A4VK	202	202	Radiation Therapy	Radiation 1			stable disease	cBioPortal_curated			
+TCGA-95-A4VP	63	126	Chemotherapy	Carboplatin			stable disease	cBioPortal_curated			
+TCGA-95-A4VP	63	126	Chemotherapy	Paclitaxel			stable disease	cBioPortal_curated			
+TCGA-97-7546	1255		Chemotherapy	Erlotinib				cBioPortal_curated			
+TCGA-97-7546	1255	1255	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-97-7547	96	124	Chemotherapy	Vincristine	1	20		cBioPortal_curated			
+TCGA-97-7547	47	75	Chemotherapy	Cisplatin	1	75		cBioPortal_curated			
+TCGA-97-7547	103	110	Chemotherapy	Cisplatin	1	40		cBioPortal_curated			
+TCGA-97-7547	33	89	Chemotherapy	Vincristine	1	39		cBioPortal_curated			
+TCGA-97-7547	824	866	Chemotherapy	Pemetrexed	4	788		cBioPortal_curated			
+TCGA-97-7554	49	111	Chemotherapy	Carboplatin	4	350		cBioPortal_curated			
+TCGA-97-7554	49	111	Chemotherapy	Pemetrexed	4	817		cBioPortal_curated			
+TCGA-97-8171	16		Targeted Molecular Therapy	Erlotinib				cBioPortal_curated			
+TCGA-97-8174	53	102	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-97-8174	53	102	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-97-8175	472		Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-97-8175	472		Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-97-8175	427	441	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-97-8176	77	161	Chemotherapy	Carboplatin			partial response	cBioPortal_curated			
+TCGA-97-8176	77	417	Chemotherapy	Pemetrexed			partial response	cBioPortal_curated			
+TCGA-97-8176	77	417	Ancillary	Cyanocobalamin			partial response	cBioPortal_curated			
+TCGA-97-8176	77	417	Ancillary	Pegfilgrastim				cBioPortal_curated			
+TCGA-97-8176	77	417	Ancillary	Denosumab				cBioPortal_curated			
+TCGA-97-8176	91	105	Radiation Therapy	Radiation 1			partial response	cBioPortal_curated			
+TCGA-97-8176	91	105	Radiation Therapy	Radiation 2			partial response	cBioPortal_curated			
+TCGA-97-8176	51	64	Radiation Therapy	Radiation 3			partial response	cBioPortal_curated			
+TCGA-97-8177	93		Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-97-8177	93		Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-97-8177	205		Targeted Molecular Therapy	Erlotinib				cBioPortal_curated			
+TCGA-97-8547	47	111	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-97-8547	47	111	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-97-8547	124		Not Specified	Erlotinib				cBioPortal_curated			
+TCGA-99-7458	53	323	Chemotherapy	Erlotinib		150		cBioPortal_curated			
+TCGA-99-8025	213	286	Chemotherapy	Gemcitabine				cBioPortal_curated			
+TCGA-99-8033	78		Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-99-8033	78	78	Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-99-8033	107		Chemotherapy	Paclitaxel				cBioPortal_curated			
+TCGA-J2-8192	105		Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-J2-8192	105		Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-J2-8192	641		Chemotherapy	Erlotinib				cBioPortal_curated			
+TCGA-J2-8194	72		Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-J2-8194	72		Chemotherapy	Pemetrexed				cBioPortal_curated			
+TCGA-J2-8194	546	584	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-J2-8194	546	584	Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-J2-8194	597	640	Chemotherapy	Docetaxel			stable disease	cBioPortal_curated			
+TCGA-J2-8194	663		Targeted Molecular Therapy	Erlotinib				cBioPortal_curated			
+TCGA-J2-8194	240	271	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-L9-A743	120	193	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-L9-A743	120	193	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-L9-A7SV	41	104	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-L9-A7SV	41	104	Chemotherapy	Pemetrexed			complete response	cBioPortal_curated			
+TCGA-L9-A8F4	64		Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-MP-A4T8	42	72	Chemotherapy	Vinorelbine				cBioPortal_curated			
+TCGA-MP-A4T8	42	72	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-MP-A4T9	34	55	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-MP-A4T9	34	55	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-MP-A4T9	62	62	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-MP-A4T9	132	166	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-MP-A4TC	25	25	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-MP-A4TC	25	25	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-MP-A4TD	75	165	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-MP-A4TD	75	165	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-MP-A4TF	48	151	Chemotherapy	Vinorelbine			partial response	cBioPortal_curated			
+TCGA-MP-A4TF	48	133	Chemotherapy	Cisplatin			partial response	cBioPortal_curated			
+TCGA-NJ-A7XG	30	100	Chemotherapy	Cisplatin			stable disease	cBioPortal_curated			
+TCGA-NJ-A7XG	100	128	Chemotherapy	Carboplatin			stable disease	cBioPortal_curated			
+TCGA-NJ-A7XG	30	128	Chemotherapy	Pemetrexed			stable disease	cBioPortal_curated			
+TCGA-18-3412	55	117	Chemotherapy	Vincristine			clinical progressive disease	cBioPortal_curated			
+TCGA-18-3412	55	117	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-18-3412	287	301	Not Specified	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-18-3415	95	179	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-18-3415	95	95	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-18-3415	130	172	Not Specified	Carboplatin			complete response	cBioPortal_curated			
+TCGA-18-3417	73	194	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-18-3417	73	194	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-18-4083	102	175	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-18-4083	102	175	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-21-5787	119	125	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-21-5787	111	130	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-22-1000	284	302	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-22-4591	535	535	Chemotherapy	Gemcitabine	2	2000		cBioPortal_curated			
+TCGA-22-4595	281	340	Chemotherapy	Pemetrexed	2			cBioPortal_curated			
+TCGA-22-4595	609	637	Chemotherapy	Gemcitabine	2	1000		cBioPortal_curated			
+TCGA-22-4595	341	401	Chemotherapy	Paclitaxel	4			cBioPortal_curated			
+TCGA-22-4595	675	724	Chemotherapy	Gefitinib		250		cBioPortal_curated			
+TCGA-22-4595	675	724	Chemotherapy	Ras Inhibitor Nos				cBioPortal_curated			
+TCGA-22-4595	341	401	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-22-4595	609	637	Chemotherapy	Carboplatin	2	5		cBioPortal_curated			
+TCGA-22-4595	281	340	Chemotherapy	Gemcitabine	2			cBioPortal_curated			
+TCGA-22-4595	36	77	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-22-4604	75	325	Chemotherapy	Gefitinib				cBioPortal_curated			
+TCGA-22-4604	334	350	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-22-4605	69	99	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-22-5472	1594	1778	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-22-5472	915	986	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-22-5472	1440	1594	Chemotherapy	Etoposide		100		cBioPortal_curated			
+TCGA-22-5472	1221	1307	Chemotherapy	Carboplatin	4	2		cBioPortal_curated			
+TCGA-22-5472	1778	1929	Chemotherapy	Cyclophosphamide + Dactinomycin + Vincristine	4			cBioPortal_curated			
+TCGA-22-5472	1594	1778	Chemotherapy	Irinotecan				cBioPortal_curated			
+TCGA-22-5472	1221	1307	Chemotherapy	Irinotecan	4	60		cBioPortal_curated			
+TCGA-22-5472	915	986	Chemotherapy	Etoposide	4			cBioPortal_curated			
+TCGA-22-5472	1868	1929	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-22-5473	82	143	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-22-5479	37	119	Chemotherapy	Paclitaxel	4	320		cBioPortal_curated			
+TCGA-22-5479	37	119	Chemotherapy	Carboplatin	4	5		cBioPortal_curated			
+TCGA-22-5480	1995	2021	Chemotherapy	Vincristine	02	30		cBioPortal_curated			
+TCGA-22-5480	1833	1937	Chemotherapy	Gemcitabine	05	1000		cBioPortal_curated			
+TCGA-22-5480	2036	2062	Chemotherapy	Erlotinib	01	75		cBioPortal_curated			
+TCGA-22-5480	1787	1799	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-22-5483	43	111	Chemotherapy	Paclitaxel	4	175		cBioPortal_curated			
+TCGA-22-5483	43	111	Chemotherapy	Cisplatin	4	75		cBioPortal_curated			
+TCGA-22-5489	855	855	Chemotherapy	Gemcitabine	1			cBioPortal_curated			
+TCGA-22-5489	776	855	Chemotherapy	Docetaxel	03			cBioPortal_curated			
+TCGA-22-5489	855	855	Chemotherapy	Carboplatin	1			cBioPortal_curated			
+TCGA-22-5489	776	855	Chemotherapy	Gemcitabine	3			cBioPortal_curated			
+TCGA-33-4587	93	154	Chemotherapy	Doxorubicin	4	4		cBioPortal_curated			
+TCGA-33-4587	63	63	Chemotherapy	Etoposide	1			cBioPortal_curated			
+TCGA-33-4587	93	93	Chemotherapy	Topotecan	1	1		cBioPortal_curated			
+TCGA-33-4587	93	93	Chemotherapy	Carboplatin	1			cBioPortal_curated			
+TCGA-33-4587	93	154	Chemotherapy	Vincristine	4	6		cBioPortal_curated			
+TCGA-33-4587	63	63	Chemotherapy	Carboplatin	1			cBioPortal_curated			
+TCGA-33-4587	93	154	Chemotherapy	Cyclophosphamide	4			cBioPortal_curated			
+TCGA-33-6738	31	122	Chemotherapy	Gemcitabine	4			cBioPortal_curated			
+TCGA-33-6738	31	122	Chemotherapy	Cisplatin	4			cBioPortal_curated			
+TCGA-33-AASI	134	134	Chemotherapy	Docetaxel			stable disease	cBioPortal_curated			
+TCGA-33-AASI	134	134	Chemotherapy	Gemcitabine			stable disease	cBioPortal_curated			
+TCGA-33-AASI	195	195	Radiation Therapy	Radiation 1			stable disease	cBioPortal_curated			
+TCGA-34-2605	99	99	Chemotherapy	Cisplatin	1	110		cBioPortal_curated			
+TCGA-34-2605	99	99	Chemotherapy	Docetaxel	1	88		cBioPortal_curated			
+TCGA-34-2605	420	456	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-34-2609	660	856	Chemotherapy	Vinorelbine		20		cBioPortal_curated			
+TCGA-34-2609	905	912	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-34-2609	114	149	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-34-2609	107	177	Chemotherapy	Gemcitabine	4			cBioPortal_curated			
+TCGA-34-2609	464	569	Chemotherapy	Pemetrexed	6			cBioPortal_curated			
+TCGA-34-2609	632	659	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-34-5239	1811		Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-34-5240	153	153	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-34-5240	153	153	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-34-5927	292	385	Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-34-5927	292	385	Chemotherapy	Paclitaxel				cBioPortal_curated			
+TCGA-34-8454	68	131	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-34-8454	68	166	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-37-A5EL	222	228	Chemotherapy	Temozolomide			partial response	cBioPortal_curated			
+TCGA-37-A5EL	215	222	Radiation Therapy	Radiation 1			partial response	cBioPortal_curated			
+TCGA-39-5011	580	621	Chemotherapy	Paclitaxel	2	78		cBioPortal_curated			
+TCGA-39-5011	728	742	Chemotherapy	Docetaxel	3	48		cBioPortal_curated			
+TCGA-39-5011	580	621	Chemotherapy	Carboplatin	2	200		cBioPortal_curated			
+TCGA-39-5011	677	677	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-39-5011	580	633	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-39-5019	422	422	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-39-5021	1903	2016	Chemotherapy	Carboplatin	05	0600		cBioPortal_curated			
+TCGA-39-5021	1902	2015	Chemotherapy	Etoposide	05	0200		cBioPortal_curated			
+TCGA-39-5024	49	112	Chemotherapy	Paclitaxel	4			cBioPortal_curated			
+TCGA-39-5024	49	112	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-39-5029	700	707	Chemotherapy	Paclitaxel	2	90		cBioPortal_curated			
+TCGA-39-5029	140	211	Chemotherapy	Docetaxel	4	150		cBioPortal_curated			
+TCGA-39-5029	514	535	Chemotherapy	Pemetrexed	2	1000		cBioPortal_curated			
+TCGA-39-5029	645	658	Chemotherapy	Gemcitabine	2	1800		cBioPortal_curated			
+TCGA-39-5029	658	672	Chemotherapy	Vincristine	2	46		cBioPortal_curated			
+TCGA-39-5029	707	707	Chemotherapy	Cetuximab	1	750		cBioPortal_curated			
+TCGA-39-5029	700	700	Chemotherapy	Carboplatin	1	200		cBioPortal_curated			
+TCGA-39-5029	672	672	Chemotherapy	Vincristine	1	47		cBioPortal_curated			
+TCGA-39-5029	140	211	Chemotherapy	Cisplatin	4	150		cBioPortal_curated			
+TCGA-39-5029	672	672	Chemotherapy	Gemcitabine	1	1900		cBioPortal_curated			
+TCGA-39-5029	707	707	Chemotherapy	Cetuximab	1	460		cBioPortal_curated			
+TCGA-39-5029	707	707	Chemotherapy	Carboplatin	1	180		cBioPortal_curated			
+TCGA-39-5029	564	590	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-39-5037	49	63	Chemotherapy	Cisplatin	4	60		cBioPortal_curated			
+TCGA-39-5037	49	63	Chemotherapy	Gemcitabine	4	800		cBioPortal_curated			
+TCGA-39-5040	448	476	Chemotherapy	Gemcitabine	3	1000		cBioPortal_curated			
+TCGA-39-5040	24	24	Chemotherapy	Docetaxel	1	75		cBioPortal_curated			
+TCGA-39-5040	24	24	Chemotherapy	Cisplatin	1	75		cBioPortal_curated			
+TCGA-39-5040	448	476	Chemotherapy	Cetuximab	3	400		cBioPortal_curated			
+TCGA-39-5040	49	92	Chemotherapy	Paclitaxel	3	175		cBioPortal_curated			
+TCGA-39-5040	49	92	Chemotherapy	Carboplatin	3	5		cBioPortal_curated			
+TCGA-39-5040	448	476	Chemotherapy	Vincristine	3	25		cBioPortal_curated			
+TCGA-39-5040	129	164	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-43-2576	54	182	Chemotherapy	Cisplatin	10	40		cBioPortal_curated			
+TCGA-43-2576	54	62	Chemotherapy	Docetaxel	2	40		cBioPortal_curated			
+TCGA-43-2576	69	182	Chemotherapy	Vinorelbine	9	35		cBioPortal_curated			
+TCGA-43-2576	69	111	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-43-2581	112	175	Chemotherapy	Pemetrexed	4	700		cBioPortal_curated			
+TCGA-43-2581	112	265	Chemotherapy	Cisplatin	4	100		cBioPortal_curated			
+TCGA-43-3394	154	222	Chemotherapy	Gemcitabine	8	2600		cBioPortal_curated			
+TCGA-43-3394	154	215	Chemotherapy	Carboplatin	4	750		cBioPortal_curated			
+TCGA-43-3394	588	616	Chemotherapy	Paclitaxel	5	200		cBioPortal_curated			
+TCGA-43-3394	574	581	Chemotherapy	Docetaxel	2	65		cBioPortal_curated			
+TCGA-43-3394	588	636	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-43-5668	83		Other	Clinical Trial	7	0.5		cBioPortal_curated			
+TCGA-43-5668	83	446	Vaccine	Recprame + As15/Placebo			clinical progressive disease	cBioPortal_curated			
+TCGA-43-5668	481	551	Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-43-5670	87	164	Chemotherapy	Docetaxel	4	95-130		cBioPortal_curated			
+TCGA-43-5670	87	164	Chemotherapy	Cisplatin	4	95-130		cBioPortal_curated			
+TCGA-43-6143	110		Other	Recmage-A + As15/Placebo	7	0.5		cBioPortal_curated			
+TCGA-43-6647	90	153	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-43-6647	90	153	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-43-6770	65		Vaccine	Recprame + As15				cBioPortal_curated			
+TCGA-43-8115	102	165	Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-43-8115	102	165	Chemotherapy	Paclitaxel				cBioPortal_curated			
+TCGA-43-8118	82	82	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-43-8118	82	82	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-43-A474	101	172	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-43-A474	101	172	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-43-A475	109	172	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-43-A475	109	172	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-43-A475	35	77	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-43-A56V	47	111	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-43-A56V	47	111	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-46-3768	60	199	Chemotherapy	Carboplatin + Paclitaxel	4			cBioPortal_curated			
+TCGA-46-3768	60	105	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-46-3769	31		Chemotherapy	Cisplatin + Etoposide				cBioPortal_curated			
+TCGA-46-3769	31	77	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-46-6025	77	98	Chemotherapy	Cisplatin	2	185		cBioPortal_curated			
+TCGA-46-6025	77	98	Chemotherapy	Gemcitabine	2	2470		cBioPortal_curated			
+TCGA-46-6026	147	168	Chemotherapy	Carboplatin	2	345		cBioPortal_curated			
+TCGA-46-6026	63	98	Chemotherapy	Carboplatin	6	132		cBioPortal_curated			
+TCGA-46-6026	147	175	Chemotherapy	Gemcitabine	4	1178		cBioPortal_curated			
+TCGA-46-6026	63	98	Chemotherapy	Paclitaxel	6	96		cBioPortal_curated			
+TCGA-46-6026	63	109	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-51-4081	51	122	Chemotherapy	Cisplatin	4	60		cBioPortal_curated			
+TCGA-51-4081	51	122	Chemotherapy	Vincristine	4	25		cBioPortal_curated			
+TCGA-52-7812	529	638	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-52-7812	656	797	Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-52-7812	334	357	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-56-7222	62	133	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-56-7222	62	133	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-56-7222	427	519	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7222	427	519	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7222	427	519	Chemotherapy	Pelareorep			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	88	215	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	88	136	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	165	215	Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	349	471	Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	349	471	Chemotherapy	Docetaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	585	710	Not Specified	Mk-2206			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	724		Chemotherapy	Vincristine			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	585	710	Not Specified	Selumetinib			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7579	93	125	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-56-7730	117	148	Chemotherapy				clinical progressive disease	cBioPortal_curated			
+TCGA-56-7730	117	148	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-56-7822	311	332	Chemotherapy	Oxaliplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-56-7822	356	413	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-56-7823	129	197	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-56-7823	129	197	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-56-8308	57	203	Chemotherapy	Paclitaxel			stable disease	cBioPortal_curated			
+TCGA-56-8308	57	203	Chemotherapy	Carboplatin			stable disease	cBioPortal_curated			
+TCGA-56-8308	59	98	Radiation Therapy	Radiation 1			stable disease	cBioPortal_curated			
+TCGA-56-8624	69	69	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-56-8624	69	69	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-56-8625	120	140	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-56-8625	162	217	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-56-8625	140	217	Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-56-8629	66	148	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-56-8629	66	148	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-56-A4BW	30	109	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-56-A4BW	30	109	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-56-A4BX	52	144	Chemotherapy	Nos			complete response	cBioPortal_curated			
+TCGA-56-A4BY	76	118	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-56-A62T	45	80	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-56-A62T	45	80	Chemotherapy	Paclitaxel			complete response	cBioPortal_curated			
+TCGA-56-A62T	39	84	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-58-8387	22	129	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-58-8387	22	129	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-58-8391	42	159	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-58-8391	42	159	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-58-8391	133	180	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-58-A46J	56	134	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-58-A46J	56	134	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-58-A46K	85	171	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-58-A46K	85	171	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-58-A46K	182	223	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-58-A46L	67	265	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-58-A46L	67	265	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-60-2697	14	47	Chemotherapy	Cisplatin	2	90		cBioPortal_curated			
+TCGA-60-2697	349	351	Chemotherapy	Etoposide	3	100		cBioPortal_curated			
+TCGA-60-2697	14	47	Chemotherapy	Vincristine	2	2		cBioPortal_curated			
+TCGA-60-2697	14	47	Chemotherapy	Cyclophosphamide	2	800		cBioPortal_curated			
+TCGA-60-2697	349	351	Chemotherapy	Carboplatin	3	200		cBioPortal_curated			
+TCGA-60-2697	14	47	Chemotherapy	Lomustine	2	90		cBioPortal_curated			
+TCGA-60-2697	14	47	Chemotherapy	Doxorubicin	2	90		cBioPortal_curated			
+TCGA-60-2697	208	229	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-60-2697	325	339	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-60-2698	180		Chemotherapy	Plicamycin				cBioPortal_curated			
+TCGA-60-2698	180		Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-60-2698	180		Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-60-2698	175	181	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-60-2704	1073	1093	Chemotherapy	Carboplatin	3			cBioPortal_curated			
+TCGA-60-2704	1073	1093	Chemotherapy	Docetaxel	3			cBioPortal_curated			
+TCGA-60-2704	1077	1077	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-60-2707	587	594	Chemotherapy	Gemcitabine	2			cBioPortal_curated			
+TCGA-60-2708	151	231	Chemotherapy	Gemcitabine	4			cBioPortal_curated			
+TCGA-60-2708	151	231	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-60-2710	148	169	Chemotherapy	Cisplatin	1	75		cBioPortal_curated			
+TCGA-60-2710	148	155	Chemotherapy	Pemetrexed	1	500		cBioPortal_curated			
+TCGA-60-2710	15	57	Chemotherapy	Premetrexed	3	500		cBioPortal_curated			
+TCGA-60-2710	15	57	Chemotherapy	Cisplatin	3	75		cBioPortal_curated			
+TCGA-60-2713	1611	1731	Chemotherapy	Gemcitabine	06	1600		cBioPortal_curated			
+TCGA-60-2713	1611	1731	Chemotherapy	Cisplatin	06	160		cBioPortal_curated			
+TCGA-60-2714	13	73	Chemotherapy	Paclitaxel	4	350		cBioPortal_curated			
+TCGA-60-2714	184	217	Chemotherapy	Cisplatin	2	140		cBioPortal_curated			
+TCGA-60-2714	13	75	Chemotherapy	Carboplatin	4	600		cBioPortal_curated			
+TCGA-60-2716	67	150	Chemotherapy	Carboplatin	4	6		cBioPortal_curated			
+TCGA-60-2716	68	112	Chemotherapy	Paclitaxel	2	200		cBioPortal_curated			
+TCGA-60-2716	129	150	Chemotherapy	Docetaxel	2	135		cBioPortal_curated			
+TCGA-60-2720	119	138	Chemotherapy	Carboplatin	01			cBioPortal_curated			
+TCGA-60-2720	119	138	Chemotherapy	Paclitaxel	01			cBioPortal_curated			
+TCGA-60-2722	119	272	Chemotherapy	Carboplatin	6	450		cBioPortal_curated			
+TCGA-60-2722	110	258	Chemotherapy	Paclitaxel	06	180		cBioPortal_curated			
+TCGA-60-2722	873	908	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-60-2724	111		Chemotherapy	Vinorelbine	4			cBioPortal_curated			
+TCGA-60-2724	111		Chemotherapy	Cisplatin	4			cBioPortal_curated			
+TCGA-63-A5MB	85	205	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MB	85	205	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-63-A5MI	56	141	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-63-A5MI	56	141	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MI	182	945	Vaccine					cBioPortal_curated			
+TCGA-63-A5MJ	67	160	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-63-A5MJ	67	132	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MJ	153	153	Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-63-A5ML	84	203	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-63-A5ML	84	189	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MM	36	58	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-63-A5MM	30	58	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MN	52	94	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-63-A5MP	127	203	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MP	134	210	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-63-A5MP	266	305	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-63-A5MT	124	187	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MT	124	194	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-63-A5MU	105	196	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MU	105	203	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-63-A5MV	91	154	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-63-A5MV	91	161	Chemotherapy	Vincristine				cBioPortal_curated			
+TCGA-66-2757	943	1035	Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-66-2757	943	943	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-66-2757	1277	1277	Chemotherapy	Vincristine			clinical progressive disease	cBioPortal_curated			
+TCGA-66-2757	788	789	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-66-2758	89	181	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-66-2758	89	181	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-66-2759	92	214	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-66-2759	92	214	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-66-2759	0	0	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-66-2771	61	153	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-66-2771	61	153	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-66-2778	184	244	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-66-2778	184	244	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-66-2778	143	145	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-66-2783	90	151	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-66-2783	90	151	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-66-2783	0	0	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-66-2792	91	214	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-66-2792	91	214	Chemotherapy	Vincristine			complete response	cBioPortal_curated			
+TCGA-66-2794	606	607	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-68-7756	78	139	Chemotherapy	Carboplatin	4			cBioPortal_curated			
+TCGA-68-8251	54		Chemotherapy	Carboplatin				cBioPortal_curated			
+TCGA-68-8251	54		Chemotherapy	Paclitaxel				cBioPortal_curated			
+TCGA-68-A59I	50	50	Chemotherapy	Paclitaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-68-A59I	58	121	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-68-A59I	58	121	Chemotherapy	Docetaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-68-A59I	216	272	Chemotherapy	Erlotinib			clinical progressive disease	cBioPortal_curated			
+TCGA-68-A59I	116	492	Radiation Therapy	Radiation 1			stable disease	cBioPortal_curated			
+TCGA-70-6722	42	119	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-70-6723	72	115	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-77-6842	200	209	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-77-6842	405	405	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-77-7139	52	90	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-77-7140	266	272	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-85-6560	19	146	Chemotherapy	Cisplatin	6	140		cBioPortal_curated			
+TCGA-85-6560	19	146	Chemotherapy	Docetaxel	6	120		cBioPortal_curated			
+TCGA-85-6561	27	141	Chemotherapy	Vincristine	5	45		cBioPortal_curated			
+TCGA-85-6561	27	141	Chemotherapy	Etoposide	5	100		cBioPortal_curated			
+TCGA-85-6561	27	141	Chemotherapy	Cisplatin	5	150		cBioPortal_curated			
+TCGA-85-6561	27	141	Chemotherapy	Carboplatin	5	75		cBioPortal_curated			
+TCGA-85-6561	172	200	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-85-6798	20	111	Chemotherapy	Etoposide			stable disease	cBioPortal_curated			
+TCGA-85-6798	20	111	Chemotherapy	Cisplatin			stable disease	cBioPortal_curated			
+TCGA-85-7697	18	134	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-85-7697	18	134	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-85-7698	654	738	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-85-7698	654	738	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-85-7699	19	112	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-85-7699	19	112	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-85-7699	761	892	Chemotherapy	Docetaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-85-7699	761	892	Chemotherapy	Zoledronic Acid			clinical progressive disease	cBioPortal_curated			
+TCGA-85-8276	17	144	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-85-8276	17	144	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-85-8276	1050		Ancillary	Zoledronic Acid				cBioPortal_curated			
+TCGA-85-8351	22	139	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-85-8351	22	139	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-85-8664	446	495	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-85-A4CN	21		Chemotherapy	Erlotinib				cBioPortal_curated			
+TCGA-85-A4CN	40	133	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-85-A4JB	20	447	Chemotherapy				complete response	cBioPortal_curated			
+TCGA-85-A4JC	39	52	Chemotherapy				complete response	cBioPortal_curated			
+TCGA-85-A50Z	35	42	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-85-A50Z	35	42	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-85-A512	42	78	Chemotherapy	Etoposide			complete response	cBioPortal_curated			
+TCGA-85-A512	42	78	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-90-6837	148	176	Chemotherapy	Cisplatin	1			cBioPortal_curated			
+TCGA-90-6837	148	176	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-90-6837	176	197	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-90-6837	176	197	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-90-A4EE	121	184	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-90-A4EE	121	184	Chemotherapy	Docetaxel			complete response	cBioPortal_curated			
+TCGA-90-A59Q	75	117	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-92-7340	33		Chemotherapy	Cisplatin	4	50		cBioPortal_curated			
+TCGA-92-7340	33		Chemotherapy	Vincristine	4	50		cBioPortal_curated			
+TCGA-92-8063	52	60	Chemotherapy	Paclitaxel				cBioPortal_curated			
+TCGA-92-8063	52	94	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-92-8063	42	95	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-92-8064	106	183	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-92-8064	106	190	Chemotherapy	Vinorelbine				cBioPortal_curated			
+TCGA-94-7033	59	87	Chemotherapy	Cisplatin	1	143		cBioPortal_curated			
+TCGA-94-7033	59	87	Chemotherapy	Docetaxel	1	143		cBioPortal_curated			
+TCGA-94-8491	60	152	Chemotherapy				complete response	cBioPortal_curated			
+TCGA-94-A5I6	122	164	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-94-A5I6	122	164	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-96-A4JL	52	136	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-96-A4JL	52	136	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-98-A53I	47	138	Chemotherapy	Vinorelbine				cBioPortal_curated			
+TCGA-98-A53I	47	110	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-J1-A4AH	68	131	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-J1-A4AH	68	131	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-L3-A524	197	350	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-L3-A524	197	350	Chemotherapy	Gemcitabine			complete response	cBioPortal_curated			
+TCGA-LA-A7SW	65	65	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-LA-A7SW	65	65	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-LA-A7SW	243	254	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-LA-A7SW	337	350	Radiation Therapy	Radiation 2			radiographic progressive disease	cBioPortal_curated			
+TCGA-MF-A522	202		Chemotherapy	Gemcitabine				cBioPortal_curated			
+TCGA-MF-A522	62	125	Chemotherapy	Cisplatin				cBioPortal_curated			
+TCGA-MF-A522	62	125	Chemotherapy	Docetaxel				cBioPortal_curated			
+TCGA-MF-A522	175	189	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-NC-A5HE	51	142	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-NC-A5HE	51	142	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-NC-A5HF	134	134	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-NC-A5HG	37	107	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-NC-A5HG	37	107	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-NC-A5HG	125	163	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-NC-A5HI	91	169	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-NC-A5HI	91	169	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-NC-A5HJ	411	412	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-NC-A5HJ	411	412	Chemotherapy	Pemetrexed			clinical progressive disease	cBioPortal_curated			
+TCGA-NC-A5HK	37	128	Chemotherapy	Cisplatin			complete response	cBioPortal_curated			
+TCGA-NC-A5HK	37	128	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-NC-A5HO	45	108	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-NC-A5HO	45	108	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-NC-A5HP	52	113	Chemotherapy	Cisplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-NC-A5HP	52	113	Chemotherapy	Vinorelbine			clinical progressive disease	cBioPortal_curated			
+TCGA-NC-A5HP	358	448	Chemotherapy	Docetaxel			clinical progressive disease	cBioPortal_curated			
+TCGA-NC-A5HP	540	632	Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-NC-A5HP	632		Chemotherapy	Vinorelbine				cBioPortal_curated			
+TCGA-NC-A5HP	485	485	Radiation Therapy	Radiation 1			radiographic progressive disease	cBioPortal_curated			
+TCGA-NC-A5HQ	57	133	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-NC-A5HQ	57	133	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-NC-A5HQ	158	202	Radiation Therapy	Radiation 1			complete response	cBioPortal_curated			
+TCGA-NC-A5HR	49	138	Chemotherapy	Carboplatin			complete response	cBioPortal_curated			
+TCGA-NC-A5HR	49	138	Chemotherapy	Vinorelbine			complete response	cBioPortal_curated			
+TCGA-NC-A5HT	246	288	Chemotherapy	Carboplatin			partial response	cBioPortal_curated			
+TCGA-NC-A5HT	246	288	Chemotherapy	Paclitaxel			partial response	cBioPortal_curated			
+TCGA-NC-A5HT	578	677	Chemotherapy	Carboplatin			clinical progressive disease	cBioPortal_curated			
+TCGA-NC-A5HT	578	677	Chemotherapy	Gemcitabine			clinical progressive disease	cBioPortal_curated			
+TCGA-NC-A5HT	265	292	Radiation Therapy	Radiation 1			partial response	cBioPortal_curated			
+TCGA-O2-A52S	0	173	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-O2-A52S	173	272	Radiation Therapy	Radiation 2				cBioPortal_curated			
+TCGA-O2-A52V	0	267	Radiation Therapy	Radiation 1				cBioPortal_curated			
+TCGA-56-8308				Paclitaxel				GDC_raw			
+TCGA-56-8308				Carboplatin				GDC_raw			
+TCGA-60-2696				Paclitaxel				GDC_raw			
+TCGA-60-2696				Carboplatin				GDC_raw			
+TCGA-60-2696				Tamoxifen				GDC_raw			
+TCGA-96-A4JK				BCG Solution				GDC_raw			
+TCGA-96-A4JK				Gemcitabine				GDC_raw			
+TCGA-96-A4JK				Cisplatin				GDC_raw			
+TCGA-94-7033				Docetaxel				GDC_raw			
+TCGA-94-7033				Cisplatin				GDC_raw			
+TCGA-60-2710				Pemetrexed				GDC_raw			
+TCGA-60-2710				Cisplatin				GDC_raw			
+TCGA-60-2710				Pemetrexed Disodium				GDC_raw			
+TCGA-60-2715				Gemcitabine				GDC_raw			
+TCGA-60-2715				Birinapant				GDC_raw			
+TCGA-60-2715				Carboplatin				GDC_raw			
+TCGA-60-2715				Erlotinib Hydrochloride				GDC_raw			
+TCGA-60-2715				Vinorelbine Tartrate				GDC_raw			
+TCGA-60-2715				Cisplatin				GDC_raw			
+TCGA-60-2715				Docetaxel				GDC_raw			
+TCGA-NK-A5D1				Cisplatin				GDC_raw			
+TCGA-NK-A5D1				Carboplatin				GDC_raw			
+TCGA-NK-A5D1				Gemcitabine				GDC_raw			
+TCGA-43-2576				Docetaxel				GDC_raw			
+TCGA-43-2576				Vinorelbine Tartrate				GDC_raw			
+TCGA-43-2576				Cisplatin				GDC_raw			
+TCGA-22-5472				Carboplatin				GDC_raw			
+TCGA-22-5472				Etoposide				GDC_raw			
+TCGA-22-5472				Docetaxel				GDC_raw			
+TCGA-22-5472				Irinotecan				GDC_raw			
+TCGA-60-2698				Cisplatin				GDC_raw			
+TCGA-60-2698				Plicamycin				GDC_raw			
+TCGA-60-2698				Vincristine				GDC_raw			
+TCGA-33-6737				Cladribine				GDC_raw			
+TCGA-33-6737				Pentostatin				GDC_raw			
+TCGA-33-6737				Carboplatin				GDC_raw			
+TCGA-33-6737				Gemcitabine				GDC_raw			
+TCGA-43-5668				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-60-2697				Cyclophosphamide				GDC_raw			
+TCGA-60-2697				Cisplatin				GDC_raw			
+TCGA-60-2697				Vincristine				GDC_raw			
+TCGA-60-2697				Lomustine				GDC_raw			
+TCGA-60-2697				Etoposide				GDC_raw			
+TCGA-60-2697				Carboplatin				GDC_raw			
+TCGA-60-2697				Doxorubicin				GDC_raw			
+TCGA-90-6837				Gemcitabine				GDC_raw			
+TCGA-90-6837				Cisplatin				GDC_raw			
+TCGA-90-6837				Docetaxel				GDC_raw			
+TCGA-18-5595				Cisplatin				GDC_raw			
+TCGA-43-A474				Docetaxel				GDC_raw			
+TCGA-43-A474				Carboplatin				GDC_raw			
+TCGA-J1-A4AH				Gemcitabine				GDC_raw			
+TCGA-J1-A4AH				Cisplatin				GDC_raw			
+TCGA-18-4083				Cisplatin				GDC_raw			
+TCGA-18-4083				Vinorelbine				GDC_raw			
+TCGA-34-2605				Cisplatin				GDC_raw			
+TCGA-34-2605				Docetaxel				GDC_raw			
+TCGA-34-2609				Gemcitabine				GDC_raw			
+TCGA-34-2609				Carboplatin				GDC_raw			
+TCGA-34-2609				Docetaxel				GDC_raw			
+TCGA-34-2609				Vinorelbine Tartrate				GDC_raw			
+TCGA-34-2609				Pemetrexed Disodium				GDC_raw			
+TCGA-60-2714				Carboplatin				GDC_raw			
+TCGA-60-2714				Cisplatin				GDC_raw			
+TCGA-60-2714				Paclitaxel				GDC_raw			
+TCGA-58-A46K				Carboplatin				GDC_raw			
+TCGA-58-A46K				Vinorelbine Tartrate				GDC_raw			
+TCGA-63-A5MP				Vinorelbine Tartrate				GDC_raw			
+TCGA-63-A5MP				Cisplatin				GDC_raw			
+TCGA-22-5489				Docetaxel				GDC_raw			
+TCGA-22-5489				Carboplatin				GDC_raw			
+TCGA-22-5489				Gemcitabine				GDC_raw			
+TCGA-43-8115				Carboplatin				GDC_raw			
+TCGA-43-8115				Paclitaxel				GDC_raw			
+TCGA-58-A46L				Carboplatin				GDC_raw			
+TCGA-58-A46L				Docetaxel				GDC_raw			
+TCGA-43-6770				Recombinant PRAME Protein Plus AS15 Adjuvant GSK2302025A				GDC_raw			
+TCGA-43-A475				Docetaxel				GDC_raw			
+TCGA-43-A475				Cisplatin				GDC_raw			
+TCGA-46-6025				Cisplatin				GDC_raw			
+TCGA-46-6025				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-66-2759				Vinorelbine				GDC_raw			
+TCGA-66-2759				Carboplatin				GDC_raw			
+TCGA-56-8629				Gemcitabine				GDC_raw			
+TCGA-56-8629				Cisplatin				GDC_raw			
+TCGA-56-7579				Selumetinib				GDC_raw			
+TCGA-56-7579				Erlotinib Hydrochloride				GDC_raw			
+TCGA-56-7579				Carboplatin				GDC_raw			
+TCGA-56-7579				Vinorelbine				GDC_raw			
+TCGA-56-7579				Akt Inhibitor MK2206				GDC_raw			
+TCGA-56-7579				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-56-7579				Paclitaxel				GDC_raw			
+TCGA-56-7579				Docetaxel				GDC_raw			
+TCGA-39-5021				Etoposide				GDC_raw			
+TCGA-39-5021				Carboplatin				GDC_raw			
+TCGA-60-2708				Gemcitabine				GDC_raw			
+TCGA-60-2708				Carboplatin				GDC_raw			
+TCGA-39-5029				Paclitaxel				GDC_raw			
+TCGA-39-5029				Cetuximab				GDC_raw			
+TCGA-39-5029				Vinorelbine Tartrate				GDC_raw			
+TCGA-39-5029				Pemetrexed				GDC_raw			
+TCGA-39-5029				Carboplatin				GDC_raw			
+TCGA-39-5029				Cisplatin				GDC_raw			
+TCGA-39-5029				Docetaxel				GDC_raw			
+TCGA-39-5029				Gemcitabine				GDC_raw			
+TCGA-L3-A524				Cisplatin				GDC_raw			
+TCGA-L3-A524				Gemcitabine				GDC_raw			
+TCGA-56-7222				Pelareorep				GDC_raw			
+TCGA-56-7222				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-56-7222				Paclitaxel				GDC_raw			
+TCGA-56-7222				Cisplatin				GDC_raw			
+TCGA-56-7222				Carboplatin				GDC_raw			
+TCGA-46-3768				Paclitaxel				GDC_raw			
+TCGA-46-3768				Carboplatin				GDC_raw			
+TCGA-22-5480				Vinorelbine				GDC_raw			
+TCGA-22-5480				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-22-5480				Erlotinib Hydrochloride				GDC_raw			
+TCGA-66-2792				Carboplatin				GDC_raw			
+TCGA-66-2792				Vinorelbine				GDC_raw			
+TCGA-43-8118				Cisplatin				GDC_raw			
+TCGA-43-8118				Docetaxel				GDC_raw			
+TCGA-92-8063				Paclitaxel				GDC_raw			
+TCGA-92-8063				Carboplatin				GDC_raw			
+TCGA-22-4595				Gemcitabine				GDC_raw			
+TCGA-22-4595				Ras Inhibitor				GDC_raw			
+TCGA-22-4595				Gefitinib				GDC_raw			
+TCGA-22-4595				Carboplatin				GDC_raw			
+TCGA-22-4595				Pemetrexed Disodium				GDC_raw			
+TCGA-22-4595				Paclitaxel				GDC_raw			
+TCGA-60-2704				Docetaxel				GDC_raw			
+TCGA-60-2704				Gemcitabine				GDC_raw			
+TCGA-60-2704				Carboplatin				GDC_raw			
+TCGA-63-A5MM				Vinorelbine				GDC_raw			
+TCGA-63-A5MM				Cisplatin				GDC_raw			
+TCGA-NC-A5HP				Vinorelbine Tartrate				GDC_raw			
+TCGA-NC-A5HP				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-NC-A5HP				Docetaxel				GDC_raw			
+TCGA-NC-A5HP				Cisplatin				GDC_raw			
+TCGA-43-3394				Docetaxel				GDC_raw			
+TCGA-43-3394				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-43-3394				Nab-paclitaxel				GDC_raw			
+TCGA-43-3394				Carboplatin				GDC_raw			
+TCGA-60-2722				Carboplatin				GDC_raw			
+TCGA-60-2722				Paclitaxel				GDC_raw			
+TCGA-63-A5MU				Cisplatin				GDC_raw			
+TCGA-63-A5MU				Vinorelbine Tartrate				GDC_raw			
+TCGA-56-A62T				Paclitaxel				GDC_raw			
+TCGA-56-A62T				Carboplatin				GDC_raw			
+TCGA-60-2716				Carboplatin				GDC_raw			
+TCGA-60-2716				Paclitaxel				GDC_raw			
+TCGA-60-2716				Docetaxel				GDC_raw			
+TCGA-90-A59Q				Cisplatin				GDC_raw			
+TCGA-NC-A5HG				Cisplatin				GDC_raw			
+TCGA-NC-A5HG				Vinorelbine Tartrate				GDC_raw			
+TCGA-68-8251				Carboplatin				GDC_raw			
+TCGA-68-8251				Paclitaxel				GDC_raw			
+TCGA-92-7340				Vinorelbine				GDC_raw			
+TCGA-92-7340				Cisplatin				GDC_raw			
+TCGA-85-6560				Cisplatin				GDC_raw			
+TCGA-85-6560				Docetaxel				GDC_raw			
+TCGA-34-5927				Paclitaxel				GDC_raw			
+TCGA-34-5927				Carboplatin				GDC_raw			
+TCGA-63-A5MV				Vinorelbine Tartrate				GDC_raw			
+TCGA-63-A5MV				Cisplatin				GDC_raw			
+TCGA-39-5011				Docetaxel				GDC_raw			
+TCGA-39-5011				Carboplatin				GDC_raw			
+TCGA-39-5011				Paclitaxel				GDC_raw			
+TCGA-43-2581				Cisplatin				GDC_raw			
+TCGA-43-2581				Pemetrexed Disodium				GDC_raw			
+TCGA-85-7698				Cisplatin				GDC_raw			
+TCGA-85-7698				Etoposide				GDC_raw			
+TCGA-63-A5MT				Cisplatin				GDC_raw			
+TCGA-63-A5MT				Vinorelbine Tartrate				GDC_raw			
+TCGA-34-5239				Docetaxel				GDC_raw			
+TCGA-90-A4EE				Cisplatin				GDC_raw			
+TCGA-90-A4EE				Docetaxel				GDC_raw			
+TCGA-60-2724				Vinorelbine Tartrate				GDC_raw			
+TCGA-60-2724				Cisplatin				GDC_raw			
+TCGA-98-A53I				Vinorelbine Tartrate				GDC_raw			
+TCGA-98-A53I				Cisplatin				GDC_raw			
+TCGA-85-8276				Etoposide				GDC_raw			
+TCGA-85-8276				Cisplatin				GDC_raw			
+TCGA-85-8276				Zoledronic Acid				GDC_raw			
+TCGA-NC-A5HK				Vinorelbine Tartrate				GDC_raw			
+TCGA-NC-A5HK				Cisplatin				GDC_raw			
+TCGA-39-5024				Paclitaxel				GDC_raw			
+TCGA-39-5024				Carboplatin				GDC_raw			
+TCGA-51-4081				Vinorelbine				GDC_raw			
+TCGA-51-4081				Cisplatin				GDC_raw			
+TCGA-85-8351				Etoposide				GDC_raw			
+TCGA-85-8351				Cisplatin				GDC_raw			
+TCGA-85-7697				Etoposide				GDC_raw			
+TCGA-85-7697				Cisplatin				GDC_raw			
+TCGA-33-6738				Gemcitabine				GDC_raw			
+TCGA-33-6738				Cisplatin				GDC_raw			
+TCGA-NC-A5HE				Cisplatin				GDC_raw			
+TCGA-NC-A5HE				Vinorelbine Tartrate				GDC_raw			
+TCGA-66-2783				Vinorelbine				GDC_raw			
+TCGA-66-2783				Cisplatin				GDC_raw			
+TCGA-34-8454				Cisplatin				GDC_raw			
+TCGA-34-8454				Docetaxel				GDC_raw			
+TCGA-96-A4JL				Carboplatin				GDC_raw			
+TCGA-96-A4JL				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-63-A5ML				Vinorelbine				GDC_raw			
+TCGA-63-A5ML				Cisplatin				GDC_raw			
+TCGA-68-A59I				Paclitaxel				GDC_raw			
+TCGA-68-A59I				Carboplatin				GDC_raw			
+TCGA-68-A59I				Docetaxel				GDC_raw			
+TCGA-68-A59I				Erlotinib Hydrochloride				GDC_raw			
+TCGA-18-3417				Cisplatin				GDC_raw			
+TCGA-18-3417				Vinorelbine				GDC_raw			
+TCGA-60-2713				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-60-2713				Cisplatin				GDC_raw			
+TCGA-46-6026				Carboplatin				GDC_raw			
+TCGA-46-6026				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-46-6026				Paclitaxel				GDC_raw			
+TCGA-39-5040				Gemcitabine				GDC_raw			
+TCGA-39-5040				Docetaxel				GDC_raw			
+TCGA-39-5040				Vinorelbine				GDC_raw			
+TCGA-39-5040				Cetuximab				GDC_raw			
+TCGA-39-5040				Paclitaxel				GDC_raw			
+TCGA-39-5040				Cisplatin				GDC_raw			
+TCGA-39-5040				Carboplatin				GDC_raw			
+TCGA-22-5473				Carboplatin				GDC_raw			
+TCGA-56-7822				Oxaliplatin				GDC_raw			
+TCGA-85-8664				Carboplatin				GDC_raw			
+TCGA-22-5479				Carboplatin				GDC_raw			
+TCGA-22-5479				Paclitaxel				GDC_raw			
+TCGA-73-4662				Cyclophosphamide				GDC_raw			
+TCGA-73-4662				Anastrozole				GDC_raw			
+TCGA-73-4662				Docetaxel				GDC_raw			
+TCGA-J2-8192				Pemetrexed				GDC_raw			
+TCGA-J2-8192				Cisplatin				GDC_raw			
+TCGA-J2-8192				Erlotinib				GDC_raw			
+TCGA-67-6217				Erlotinib Hydrochloride				GDC_raw			
+TCGA-38-7271				Cisplatin				GDC_raw			
+TCGA-38-7271				Pemetrexed Disodium				GDC_raw			
+TCGA-38-7271				Carboplatin				GDC_raw			
+TCGA-55-7914				Pemetrexed Disodium				GDC_raw			
+TCGA-55-7914				Bevacizumab				GDC_raw			
+TCGA-55-7914				Carboplatin				GDC_raw			
+TCGA-86-8076				Etoposide				GDC_raw			
+TCGA-86-8076				Cisplatin				GDC_raw			
+TCGA-44-2661				Letrozole				GDC_raw			
+TCGA-73-4670				Carboplatin				GDC_raw			
+TCGA-73-4670				Paclitaxel				GDC_raw			
+TCGA-73-4670				Bevacizumab				GDC_raw			
+TCGA-73-4670				Pemetrexed Disodium				GDC_raw			
+TCGA-49-6742				Cisplatin				GDC_raw			
+TCGA-49-6742				Pemetrexed				GDC_raw			
+TCGA-49-6742				Pemetrexed Disodium				GDC_raw			
+TCGA-55-1596				Paclitaxel				GDC_raw			
+TCGA-55-1596				Carboplatin				GDC_raw			
+TCGA-44-6147				Octreotide Acetate				GDC_raw			
+TCGA-05-4384				Zoledronic Acid				GDC_raw			
+TCGA-05-4384				Cisplatin				GDC_raw			
+TCGA-05-4384				Vinorelbine				GDC_raw			
+TCGA-44-2659				Cisplatin				GDC_raw			
+TCGA-44-2659				Pemetrexed Disodium				GDC_raw			
+TCGA-50-5072				Paclitaxel				GDC_raw			
+TCGA-50-5072				Cisplatin				GDC_raw			
+TCGA-50-5072				Carboplatin				GDC_raw			
+TCGA-50-5072				Docetaxel				GDC_raw			
+TCGA-95-7948				Cisplatin				GDC_raw			
+TCGA-95-7948				Docetaxel				GDC_raw			
+TCGA-95-7562				Cisplatin				GDC_raw			
+TCGA-95-7562				Pemetrexed Disodium				GDC_raw			
+TCGA-73-7498				Cisplatin				GDC_raw			
+TCGA-73-7498				Carboplatin				GDC_raw			
+TCGA-73-7498				Pemetrexed				GDC_raw			
+TCGA-73-4676				Cisplatin				GDC_raw			
+TCGA-73-4676				Docetaxel				GDC_raw			
+TCGA-44-6146				Cisplatin				GDC_raw			
+TCGA-44-6146				Pemetrexed Disodium				GDC_raw			
+TCGA-44-6146				Carboplatin				GDC_raw			
+TCGA-55-6979				Carboplatin				GDC_raw			
+TCGA-55-6979				Paclitaxel				GDC_raw			
+TCGA-91-7771				Pemetrexed				GDC_raw			
+TCGA-91-7771				Cisplatin				GDC_raw			
+TCGA-64-1677				Gemcitabine				GDC_raw			
+TCGA-64-1677				Carboplatin				GDC_raw			
+TCGA-38-6178				Carboplatin				GDC_raw			
+TCGA-38-6178				Paclitaxel				GDC_raw			
+TCGA-44-7670				Cisplatin				GDC_raw			
+TCGA-44-7670				Docetaxel				GDC_raw			
+TCGA-49-4501				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-MP-A4T9				Vinorelbine				GDC_raw			
+TCGA-MP-A4T9				Cisplatin				GDC_raw			
+TCGA-MP-A4T9				Gemcitabine				GDC_raw			
+TCGA-62-8394				Gemcitabine				GDC_raw			
+TCGA-62-8394				Carboplatin				GDC_raw			
+TCGA-05-4402				Vinorelbine				GDC_raw			
+TCGA-05-4402				Carboplatin				GDC_raw			
+TCGA-05-4402				Erlotinib				GDC_raw			
+TCGA-64-5775				Paclitaxel				GDC_raw			
+TCGA-64-5775				Carboplatin				GDC_raw			
+TCGA-69-7761				Pemetrexed Disodium				GDC_raw			
+TCGA-69-7761				Carboplatin				GDC_raw			
+TCGA-62-A471				Gemcitabine				GDC_raw			
+TCGA-62-A471				Vinorelbine				GDC_raw			
+TCGA-62-A471				Cisplatin				GDC_raw			
+TCGA-91-6848				Docetaxel				GDC_raw			
+TCGA-91-6848				Cisplatin				GDC_raw			
+TCGA-62-A46U				Vinorelbine Tartrate				GDC_raw			
+TCGA-62-A46U				Carboplatin				GDC_raw			
+TCGA-50-5933				Carboplatin				GDC_raw			
+TCGA-50-5933				Paclitaxel				GDC_raw			
+TCGA-55-8615				Carboplatin				GDC_raw			
+TCGA-55-8615				Paclitaxel				GDC_raw			
+TCGA-55-8615				Pemetrexed Disodium				GDC_raw			
+TCGA-86-7954				Carboplatin				GDC_raw			
+TCGA-86-7954				Paclitaxel				GDC_raw			
+TCGA-86-8674				Cisplatin				GDC_raw			
+TCGA-86-8674				Vinblastine				GDC_raw			
+TCGA-50-6590				Carboplatin				GDC_raw			
+TCGA-50-6590				Paclitaxel				GDC_raw			
+TCGA-97-8176				Cyanocobalamin				GDC_raw			
+TCGA-97-8176				Denosumab				GDC_raw			
+TCGA-97-8176				Pegfilgrastim				GDC_raw			
+TCGA-97-8176				Pemetrexed Disodium				GDC_raw			
+TCGA-97-8176				Carboplatin				GDC_raw			
+TCGA-99-8025				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-MP-A4TF				Cisplatin				GDC_raw			
+TCGA-MP-A4TF				Vinorelbine Tartrate				GDC_raw			
+TCGA-38-4632				Gemcitabine				GDC_raw			
+TCGA-38-4632				Carboplatin				GDC_raw			
+TCGA-38-4632				Paclitaxel				GDC_raw			
+TCGA-38-4632				Irinotecan Hydrochloride				GDC_raw			
+TCGA-64-5779				Pemetrexed				GDC_raw			
+TCGA-64-5779				Cisplatin				GDC_raw			
+TCGA-97-7546				Erlotinib Hydrochloride				GDC_raw			
+TCGA-75-6212				Carboplatin				GDC_raw			
+TCGA-75-6212				Cisplatin				GDC_raw			
+TCGA-75-6212				Vinorelbine Tartrate				GDC_raw			
+TCGA-99-8033				Carboplatin				GDC_raw			
+TCGA-99-8033				Paclitaxel				GDC_raw			
+TCGA-99-8033				Pemetrexed Disodium				GDC_raw			
+TCGA-99-7458				Erlotinib Hydrochloride				GDC_raw			
+TCGA-86-8279				Etoposide				GDC_raw			
+TCGA-86-8279				Cisplatin				GDC_raw			
+TCGA-MP-A4TC				Vinorelbine Tartrate				GDC_raw			
+TCGA-MP-A4TC				Cisplatin				GDC_raw			
+TCGA-05-5425				Erlotinib				GDC_raw			
+TCGA-05-5425				Carboplatin				GDC_raw			
+TCGA-05-5425				Gefitinib				GDC_raw			
+TCGA-05-5425				Paclitaxel				GDC_raw			
+TCGA-62-8398				Vinorelbine				GDC_raw			
+TCGA-62-8398				Carboplatin				GDC_raw			
+TCGA-50-8459				Bevacizumab				GDC_raw			
+TCGA-50-8459				Cisplatin				GDC_raw			
+TCGA-50-8459				Pemetrexed Disodium				GDC_raw			
+TCGA-95-A4VP				Paclitaxel				GDC_raw			
+TCGA-95-A4VP				Carboplatin				GDC_raw			
+TCGA-50-5066				Carboplatin				GDC_raw			
+TCGA-50-5066				Paclitaxel				GDC_raw			
+TCGA-50-5066				Bevacizumab				GDC_raw			
+TCGA-05-4398				Etoposide				GDC_raw			
+TCGA-05-4398				Carboplatin				GDC_raw			
+TCGA-55-A48X				Pemetrexed Disodium				GDC_raw			
+TCGA-55-A48X				Carboplatin				GDC_raw			
+TCGA-86-7701				Cisplatin				GDC_raw			
+TCGA-86-7701				Tyrosine Kinase Inhibitor				GDC_raw			
+TCGA-86-7701				Zoledronic Acid				GDC_raw			
+TCGA-86-7701				Docetaxel				GDC_raw			
+TCGA-86-7701				Gemcitabine				GDC_raw			
+TCGA-86-7701				Etoposide				GDC_raw			
+TCGA-44-7660				Recombinant PRAME Protein Plus AS15 Adjuvant GSK2302025A				GDC_raw			
+TCGA-L9-A743				Cisplatin				GDC_raw			
+TCGA-L9-A743				Docetaxel				GDC_raw			
+TCGA-50-5930				Docetaxel				GDC_raw			
+TCGA-55-7574				Carboplatin				GDC_raw			
+TCGA-55-7574				Bevacizumab				GDC_raw			
+TCGA-55-7574				Docetaxel				GDC_raw			
+TCGA-55-7574				Topotecan				GDC_raw			
+TCGA-75-6203				Vinorelbine Tartrate				GDC_raw			
+TCGA-75-6203				Cisplatin				GDC_raw			
+TCGA-MP-A4TD				Gemcitabine				GDC_raw			
+TCGA-MP-A4TD				Cisplatin				GDC_raw			
+TCGA-97-8171				Erlotinib Hydrochloride				GDC_raw			
+TCGA-55-7995				Carboplatin				GDC_raw			
+TCGA-55-7995				Paclitaxel				GDC_raw			
+TCGA-97-8547				Carboplatin				GDC_raw			
+TCGA-97-8547				Paclitaxel				GDC_raw			
+TCGA-97-8547				Erlotinib Hydrochloride				GDC_raw			
+TCGA-73-4675				Erlotinib Hydrochloride				GDC_raw			
+TCGA-73-4675				Carboplatin				GDC_raw			
+TCGA-73-4675				Bevacizumab				GDC_raw			
+TCGA-73-4675				Pemetrexed Disodium				GDC_raw			
+TCGA-73-4675				Docetaxel				GDC_raw			
+TCGA-73-4675				Cisplatin				GDC_raw			
+TCGA-73-4668				Gemcitabine				GDC_raw			
+TCGA-73-4668				Carboplatin				GDC_raw			
+TCGA-73-4668				Pemetrexed				GDC_raw			
+TCGA-55-7910				Cisplatin				GDC_raw			
+TCGA-05-5428				Cisplatin				GDC_raw			
+TCGA-05-5428				Vinorelbine				GDC_raw			
+TCGA-05-4390				Cisplatin				GDC_raw			
+TCGA-05-4390				Vinorelbine				GDC_raw			
+TCGA-55-8508				Pemetrexed				GDC_raw			
+TCGA-55-8508				Cisplatin				GDC_raw			
+TCGA-78-7535				Cisplatin				GDC_raw			
+TCGA-78-7535				Vinblastine				GDC_raw			
+TCGA-86-8671				Etoposide				GDC_raw			
+TCGA-86-8671				Cisplatin				GDC_raw			
+TCGA-64-1681				Erlotinib Hydrochloride				GDC_raw			
+TCGA-44-7669				Carboplatin				GDC_raw			
+TCGA-44-7669				Cisplatin				GDC_raw			
+TCGA-44-7669				Pemetrexed Disodium				GDC_raw			
+TCGA-44-7669				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-73-4666				Paclitaxel				GDC_raw			
+TCGA-73-4666				Carboplatin				GDC_raw			
+TCGA-44-6779				Paclitaxel				GDC_raw			
+TCGA-44-6779				Gemcitabine				GDC_raw			
+TCGA-44-6779				Carboplatin				GDC_raw			
+TCGA-44-6779				Docetaxel				GDC_raw			
+TCGA-38-4628				Carboplatin				GDC_raw			
+TCGA-38-4628				Paclitaxel				GDC_raw			
+TCGA-78-7145				Gemcitabine				GDC_raw			
+TCGA-78-7145				Cisplatin				GDC_raw			
+TCGA-78-7145				Gefitinib				GDC_raw			
+TCGA-78-7145				Docetaxel				GDC_raw			
+TCGA-49-4507				Paclitaxel				GDC_raw			
+TCGA-49-4507				Carboplatin				GDC_raw			
+TCGA-49-4507				Gemcitabine				GDC_raw			
+TCGA-86-A4D0				Cisplatin				GDC_raw			
+TCGA-86-A4D0				Etoposide				GDC_raw			
+TCGA-53-7624				Cisplatin				GDC_raw			
+TCGA-53-7624				Pemetrexed				GDC_raw			
+TCGA-53-7624				Irinotecan				GDC_raw			
+TCGA-53-7624				Bevacizumab				GDC_raw			
+TCGA-53-7624				Docetaxel				GDC_raw			
+TCGA-53-7624				Erlotinib				GDC_raw			
+TCGA-53-7624				Carboplatin				GDC_raw			
+TCGA-53-7624				Nab-paclitaxel				GDC_raw			
+TCGA-53-7624				Gemcitabine				GDC_raw			
+TCGA-53-7624				Vinorelbine				GDC_raw			
+TCGA-L9-A7SV				Cisplatin				GDC_raw			
+TCGA-L9-A7SV				Pemetrexed Disodium				GDC_raw			
+TCGA-50-5068				Paclitaxel				GDC_raw			
+TCGA-86-8280				Etoposide				GDC_raw			
+TCGA-86-8280				Cisplatin				GDC_raw			
+TCGA-97-7547				Cisplatin				GDC_raw			
+TCGA-97-7547				Vinorelbine				GDC_raw			
+TCGA-97-7547				Pemetrexed Disodium				GDC_raw			
+TCGA-56-8625				Cisplatin				GDC_raw			
+TCGA-56-8625				Carboplatin				GDC_raw			
+TCGA-56-8625				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-56-8624				Carboplatin				GDC_raw			
+TCGA-56-8624				Paclitaxel				GDC_raw			
+TCGA-63-7023				Vinorelbine Tartrate				GDC_raw			
+TCGA-63-7023				Cisplatin				GDC_raw			
+TCGA-60-2720				Paclitaxel				GDC_raw			
+TCGA-60-2720				Carboplatin				GDC_raw			
+TCGA-63-A5MI				MAGE-A3 Peptide Vaccine				GDC_raw			
+TCGA-63-A5MI				Cisplatin				GDC_raw			
+TCGA-63-A5MI				Vinorelbine				GDC_raw			
+TCGA-63-A5MJ				Cisplatin				GDC_raw			
+TCGA-63-A5MJ				Carboplatin				GDC_raw			
+TCGA-63-A5MJ				Vinorelbine				GDC_raw			
+TCGA-NC-A5HI				Cisplatin				GDC_raw			
+TCGA-NC-A5HI				Vinorelbine Tartrate				GDC_raw			
+TCGA-43-6647				Carboplatin				GDC_raw			
+TCGA-43-6647				Paclitaxel				GDC_raw			
+TCGA-NC-A5HO				Vinorelbine Tartrate				GDC_raw			
+TCGA-NC-A5HO				Carboplatin				GDC_raw			
+TCGA-MF-A522				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-MF-A522				Docetaxel				GDC_raw			
+TCGA-MF-A522				Cisplatin				GDC_raw			
+TCGA-33-4587				Cyclophosphamide				GDC_raw			
+TCGA-33-4587				Topotecan				GDC_raw			
+TCGA-33-4587				Carboplatin				GDC_raw			
+TCGA-33-4587				Doxorubicin Hydrochloride				GDC_raw			
+TCGA-33-4587				Etoposide				GDC_raw			
+TCGA-33-4587				Vincristine				GDC_raw			
+TCGA-NC-A5HQ				Vinorelbine Tartrate				GDC_raw			
+TCGA-NC-A5HQ				Carboplatin				GDC_raw			
+TCGA-60-2707				Gemcitabine				GDC_raw			
+TCGA-56-A4BW				Carboplatin				GDC_raw			
+TCGA-56-A4BW				Paclitaxel				GDC_raw			
+TCGA-94-A5I6				Cisplatin				GDC_raw			
+TCGA-94-A5I6				Docetaxel				GDC_raw			
+TCGA-85-A4CN				Erlotinib				GDC_raw			
+TCGA-58-8387				Cisplatin				GDC_raw			
+TCGA-58-8387				Vinorelbine Tartrate				GDC_raw			
+TCGA-56-7823				Cisplatin				GDC_raw			
+TCGA-56-7823				Gemcitabine				GDC_raw			
+TCGA-43-5670				Docetaxel				GDC_raw			
+TCGA-43-5670				Cisplatin				GDC_raw			
+TCGA-37-A5EL				Temozolomide				GDC_raw			
+TCGA-63-A5MB				Cisplatin				GDC_raw			
+TCGA-63-A5MB				Vinorelbine				GDC_raw			
+TCGA-52-7812				Erlotinib				GDC_raw			
+TCGA-52-7812				Paclitaxel				GDC_raw			
+TCGA-66-2771				Vinorelbine				GDC_raw			
+TCGA-66-2771				Carboplatin				GDC_raw			
+TCGA-NC-A5HR				Carboplatin				GDC_raw			
+TCGA-NC-A5HR				Vinorelbine Tartrate				GDC_raw			
+TCGA-85-A50Z				Cisplatin				GDC_raw			
+TCGA-85-A50Z				Etoposide				GDC_raw			
+TCGA-NC-A5HT				Paclitaxel				GDC_raw			
+TCGA-NC-A5HT				Carboplatin				GDC_raw			
+TCGA-NC-A5HT				Gemcitabine				GDC_raw			
+TCGA-33-AASI				Docetaxel				GDC_raw			
+TCGA-33-AASI				Gemcitabine				GDC_raw			
+TCGA-34-5240				Docetaxel				GDC_raw			
+TCGA-34-5240				Cisplatin				GDC_raw			
+TCGA-18-3415				Vinorelbine Tartrate				GDC_raw			
+TCGA-18-3415				Cisplatin				GDC_raw			
+TCGA-18-3415				Carboplatin				GDC_raw			
+TCGA-85-6561				Vinorelbine				GDC_raw			
+TCGA-85-6561				Cisplatin				GDC_raw			
+TCGA-85-6561				Carboplatin				GDC_raw			
+TCGA-85-6561				Etoposide				GDC_raw			
+TCGA-66-2757				Gemcitabine				GDC_raw			
+TCGA-66-2757				Vinorelbine				GDC_raw			
+TCGA-66-2757				Carboplatin				GDC_raw			
+TCGA-46-3769				Cisplatin				GDC_raw			
+TCGA-46-3769				Etoposide				GDC_raw			
+TCGA-66-2778				Cisplatin				GDC_raw			
+TCGA-66-2778				Vinorelbine				GDC_raw			
+TCGA-58-8391				Gemcitabine				GDC_raw			
+TCGA-58-8391				Carboplatin				GDC_raw			
+TCGA-22-5483				Paclitaxel				GDC_raw			
+TCGA-22-5483				Cisplatin				GDC_raw			
+TCGA-85-6798				Etoposide				GDC_raw			
+TCGA-85-6798				Cisplatin				GDC_raw			
+TCGA-43-A56V				Docetaxel				GDC_raw			
+TCGA-43-A56V				Carboplatin				GDC_raw			
+TCGA-85-A512				Cisplatin				GDC_raw			
+TCGA-85-A512				Etoposide				GDC_raw			
+TCGA-39-5037				Cisplatin				GDC_raw			
+TCGA-39-5037				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-22-4591				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-68-7756				Carboplatin				GDC_raw			
+TCGA-18-3412				Cisplatin				GDC_raw			
+TCGA-18-3412				Erlotinib Hydrochloride				GDC_raw			
+TCGA-18-3412				Vinorelbine				GDC_raw			
+TCGA-NC-A5HJ				Pemetrexed Disodium				GDC_raw			
+TCGA-NC-A5HJ				Cisplatin				GDC_raw			
+TCGA-LA-A7SW				Cisplatin				GDC_raw			
+TCGA-LA-A7SW				Docetaxel				GDC_raw			
+TCGA-85-7699				Zoledronic Acid				GDC_raw			
+TCGA-85-7699				Docetaxel				GDC_raw			
+TCGA-85-7699				Etoposide				GDC_raw			
+TCGA-85-7699				Cisplatin				GDC_raw			
+TCGA-92-8064				Vinorelbine Tartrate				GDC_raw			
+TCGA-92-8064				Cisplatin				GDC_raw			
+TCGA-66-2758				Cisplatin				GDC_raw			
+TCGA-66-2758				Vinorelbine				GDC_raw			
+TCGA-58-A46J				Carboplatin				GDC_raw			
+TCGA-58-A46J				Vinorelbine Tartrate				GDC_raw			
+TCGA-J2-8194				Carboplatin				GDC_raw			
+TCGA-J2-8194				Pemetrexed Disodium				GDC_raw			
+TCGA-J2-8194				Docetaxel				GDC_raw			
+TCGA-J2-8194				Gemcitabine				GDC_raw			
+TCGA-J2-8194				Erlotinib				GDC_raw			
+TCGA-05-4427				Vinorelbine				GDC_raw			
+TCGA-05-4427				Cisplatin				GDC_raw			
+TCGA-49-AAR4				Carboplatin				GDC_raw			
+TCGA-49-AAR4				Paclitaxel				GDC_raw			
+TCGA-50-5051				Paclitaxel				GDC_raw			
+TCGA-50-5051				Carboplatin				GDC_raw			
+TCGA-NJ-A7XG				Pemetrexed				GDC_raw			
+TCGA-NJ-A7XG				Cisplatin				GDC_raw			
+TCGA-NJ-A7XG				Carboplatin				GDC_raw			
+TCGA-55-7576				Pemetrexed Disodium				GDC_raw			
+TCGA-55-7576				Cisplatin				GDC_raw			
+TCGA-86-8669				Cisplatin				GDC_raw			
+TCGA-86-8669				Etoposide				GDC_raw			
+TCGA-97-8177				Erlotinib Hydrochloride				GDC_raw			
+TCGA-97-8177				Carboplatin				GDC_raw			
+TCGA-97-8177				Pemetrexed Disodium				GDC_raw			
+TCGA-78-7539				Carboplatin				GDC_raw			
+TCGA-78-7539				Vinorelbine				GDC_raw			
+TCGA-78-7539				Paclitaxel				GDC_raw			
+TCGA-78-7539				Cisplatin				GDC_raw			
+TCGA-MP-A4T8				Vinorelbine Tartrate				GDC_raw			
+TCGA-MP-A4T8				Cisplatin				GDC_raw			
+TCGA-53-A4EZ				Vinorelbine Tartrate				GDC_raw			
+TCGA-53-A4EZ				Cisplatin				GDC_raw			
+TCGA-55-6970				Docetaxel				GDC_raw			
+TCGA-55-6970				Cisplatin				GDC_raw			
+TCGA-55-6970				Etoposide				GDC_raw			
+TCGA-86-7955				Cisplatin				GDC_raw			
+TCGA-86-7955				Gemcitabine				GDC_raw			
+TCGA-86-7955				Etoposide				GDC_raw			
+TCGA-86-8054				Cisplatin				GDC_raw			
+TCGA-86-8054				Paclitaxel				GDC_raw			
+TCGA-64-1679				Gemcitabine				GDC_raw			
+TCGA-64-1679				Cisplatin				GDC_raw			
+TCGA-50-6595				Carboplatin				GDC_raw			
+TCGA-55-A48Y				Pemetrexed Disodium				GDC_raw			
+TCGA-55-A48Y				Carboplatin				GDC_raw			
+TCGA-78-7161				Vinorelbine				GDC_raw			
+TCGA-78-7161				Cisplatin				GDC_raw			
+TCGA-55-A48Z				Pemetrexed Disodium				GDC_raw			
+TCGA-55-A48Z				Cisplatin				GDC_raw			
+TCGA-86-8075				Etoposide				GDC_raw			
+TCGA-86-8075				Gefitinib				GDC_raw			
+TCGA-86-8075				Cisplatin				GDC_raw			
+TCGA-69-7760				Carboplatin				GDC_raw			
+TCGA-69-7760				Pemetrexed Disodium				GDC_raw			
+TCGA-97-8174				Vinorelbine				GDC_raw			
+TCGA-97-8174				Cisplatin				GDC_raw			
+TCGA-64-5778				Erlotinib Hydrochloride				GDC_raw			
+TCGA-55-8205				Carboplatin				GDC_raw			
+TCGA-55-8205				Pemetrexed Disodium				GDC_raw			
+TCGA-55-8205				Erlotinib Hydrochloride				GDC_raw			
+TCGA-44-5643				Paclitaxel				GDC_raw			
+TCGA-44-5643				Erlotinib Hydrochloride				GDC_raw			
+TCGA-44-5643				Carboplatin				GDC_raw			
+TCGA-73-A9RS				Pemetrexed				GDC_raw			
+TCGA-73-A9RS				Paclitaxel				GDC_raw			
+TCGA-73-A9RS				Gemcitabine				GDC_raw			
+TCGA-73-A9RS				Carboplatin				GDC_raw			
+TCGA-73-A9RS				Docetaxel				GDC_raw			
+TCGA-73-A9RS				Bevacizumab				GDC_raw			
+TCGA-55-5899				Paclitaxel				GDC_raw			
+TCGA-55-5899				Carboplatin				GDC_raw			
+TCGA-86-7711				Etoposide				GDC_raw			
+TCGA-86-7711				Cisplatin				GDC_raw			
+TCGA-93-A4JP				Carboplatin				GDC_raw			
+TCGA-93-A4JN				Belinostat				GDC_raw			
+TCGA-93-A4JN				Carboplatin				GDC_raw			
+TCGA-69-8453				Paclitaxel				GDC_raw			
+TCGA-69-8453				Carboplatin				GDC_raw			
+TCGA-69-8453				Pemetrexed Disodium				GDC_raw			
+TCGA-78-7150				Paclitaxel				GDC_raw			
+TCGA-78-7150				Gemcitabine				GDC_raw			
+TCGA-78-7150				Carboplatin				GDC_raw			
+TCGA-44-6774				Carboplatin				GDC_raw			
+TCGA-44-6774				Cisplatin				GDC_raw			
+TCGA-44-6774				Pemetrexed Disodium				GDC_raw			
+TCGA-49-6743				Bevacizumab				GDC_raw			
+TCGA-49-6743				Pemetrexed				GDC_raw			
+TCGA-49-6743				Cisplatin				GDC_raw			
+TCGA-55-8513				Pemetrexed Disodium				GDC_raw			
+TCGA-55-8513				Erlotinib Hydrochloride				GDC_raw			
+TCGA-55-6982				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-55-6982				Erlotinib Hydrochloride				GDC_raw			
+TCGA-55-6982				Vinorelbine Tartrate				GDC_raw			
+TCGA-64-5815				Gemcitabine Hydrochloride				GDC_raw			
+TCGA-64-5815				Carboplatin				GDC_raw			
+TCGA-64-5815				Pemetrexed Disodium				GDC_raw			
+TCGA-64-5815				Gemcitabine				GDC_raw			
+TCGA-86-8278				Etoposide				GDC_raw			
+TCGA-86-8278				Gefitinib				GDC_raw			
+TCGA-86-8278				Cisplatin				GDC_raw			
+TCGA-97-7554				Pemetrexed Disodium				GDC_raw			
+TCGA-97-7554				Carboplatin				GDC_raw			
+TCGA-95-7567				Cisplatin				GDC_raw			
+TCGA-95-7567				Docetaxel				GDC_raw			
+TCGA-44-3396				Pemetrexed Disodium				GDC_raw			
+TCGA-44-3396				Carboplatin				GDC_raw			
+TCGA-69-7974				Carboplatin				GDC_raw			
+TCGA-69-7974				Pemetrexed				GDC_raw			
+TCGA-69-7974				Cisplatin				GDC_raw			
+TCGA-55-8301				Paclitaxel				GDC_raw			
+TCGA-55-8301				Carboplatin				GDC_raw			
+TCGA-64-5781				Bevacizumab				GDC_raw			
+TCGA-64-5781				Gemcitabine				GDC_raw			
+TCGA-64-5781				Cisplatin				GDC_raw			
+TCGA-55-A490				Carboplatin				GDC_raw			
+TCGA-55-A490				Pemetrexed Disodium				GDC_raw			
+TCGA-53-7813				Cisplatin				GDC_raw			
+TCGA-53-7813				Carboplatin				GDC_raw			
+TCGA-53-7813				Docetaxel				GDC_raw			
+TCGA-53-7813				Paclitaxel				GDC_raw			
+TCGA-69-8253				Pemetrexed				GDC_raw			
+TCGA-69-8253				Cisplatin				GDC_raw			
+TCGA-69-7765				Carboplatin				GDC_raw			
+TCGA-69-7765				Pemetrexed				GDC_raw			
+TCGA-71-6725				Cisplatin				GDC_raw			
+TCGA-71-6725				Etoposide				GDC_raw			
+TCGA-50-5055				Pemetrexed Disodium				GDC_raw			
+TCGA-50-5055				Paclitaxel				GDC_raw			
+TCGA-50-5055				Carboplatin				GDC_raw			
+TCGA-50-5055				Erlotinib Hydrochloride				GDC_raw			
+TCGA-50-5055				Docetaxel				GDC_raw			
+TCGA-55-7227				Pemetrexed				GDC_raw			
+TCGA-55-7227				Carboplatin				GDC_raw			
+TCGA-86-7713				Cisplatin				GDC_raw			
+TCGA-86-7713				Etoposide				GDC_raw			
+TCGA-78-7158				Paclitaxel				GDC_raw			
+TCGA-78-7158				Carboplatin				GDC_raw			
+TCGA-44-2662				Carboplatin				GDC_raw			
+TCGA-44-2662				Paclitaxel				GDC_raw			
+TCGA-55-7283				Carboplatin				GDC_raw			
+TCGA-55-7283				Pemetrexed Disodium				GDC_raw			
+TCGA-73-4659				Gemcitabine				GDC_raw			
+TCGA-73-4659				Cisplatin				GDC_raw			
+TCGA-73-4659				Paclitaxel				GDC_raw			
+TCGA-73-4659				Erlotinib				GDC_raw			
+TCGA-73-4659				Pemetrexed Disodium				GDC_raw			
+TCGA-73-4659				Vinorelbine				GDC_raw			
+TCGA-73-4659				Docetaxel				GDC_raw			
+TCGA-73-4659				Aurora Kinase/VEGFR2 Inhibitor CYC116				GDC_raw			
+TCGA-95-A4VK				Pemetrexed Disodium				GDC_raw			
+TCGA-95-A4VK				Cisplatin				GDC_raw			
+TCGA-53-7626				Cisplatin				GDC_raw			
+TCGA-53-7626				Docetaxel				GDC_raw			
+TCGA-62-A46Y				Cisplatin				GDC_raw			
+TCGA-62-A46Y				Vinorelbine Tartrate				GDC_raw			
+TCGA-67-6215				Cisplatin				GDC_raw			
+TCGA-67-6215				Pemetrexed Disodium				GDC_raw			
+TCGA-69-7973				Docetaxel				GDC_raw			
+TCGA-69-7973				Cisplatin				GDC_raw			
+TCGA-69-7973				Pemetrexed				GDC_raw			
+TCGA-86-6562				Vinblastine				GDC_raw			
+TCGA-86-6562				Cisplatin				GDC_raw			
+TCGA-86-A4P8				Pemetrexed Disodium				GDC_raw			
+TCGA-86-A4P8				Cisplatin				GDC_raw			
+TCGA-55-7281				Carboplatin				GDC_raw			
+TCGA-55-7281				Pemetrexed Disodium				GDC_raw			
+TCGA-55-7281				Bevacizumab				GDC_raw			
+TCGA-55-7281				Paclitaxel				GDC_raw			
+TCGA-05-4424				Erlotinib				GDC_raw			
+TCGA-55-7994				Paclitaxel				GDC_raw			
+TCGA-55-7994				Carboplatin				GDC_raw			
+TCGA-69-A59K				Pemetrexed				GDC_raw			
+TCGA-69-A59K				Cisplatin				GDC_raw			
+TCGA-44-4112				Cisplatin				GDC_raw			
+TCGA-44-4112				Pemetrexed Disodium				GDC_raw			
+TCGA-05-4425				Vinorelbine				GDC_raw			
+TCGA-05-4425				Cisplatin				GDC_raw			
+TCGA-49-4490				Cisplatin				GDC_raw			
+TCGA-44-8117				Cisplatin				GDC_raw			
+TCGA-44-8117				Docetaxel				GDC_raw			
+TCGA-44-3918				Pemetrexed Disodium				GDC_raw			
+TCGA-44-3918				Carboplatin				GDC_raw			
+TCGA-75-7030				Cisplatin				GDC_raw			
+TCGA-75-7030				Vinorelbine Tartrate				GDC_raw			
+TCGA-62-A46S				Erlotinib Hydrochloride				GDC_raw			
+TCGA-05-4432				Cisplatin				GDC_raw			
+TCGA-05-4432				Vinorelbine				GDC_raw			
+TCGA-50-5936				Paclitaxel				GDC_raw			
+TCGA-55-6712				Paclitaxel				GDC_raw			
+TCGA-55-6712				Carboplatin				GDC_raw			
+TCGA-50-5941				Docetaxel				GDC_raw			
+TCGA-50-5941				Cisplatin				GDC_raw			
+TCGA-97-8175				Cisplatin				GDC_raw			
+TCGA-97-8175				Pemetrexed Disodium				GDC_raw			
+TCGA-55-8505				Pemetrexed Disodium				GDC_raw			
+TCGA-55-8505				Cisplatin				GDC_raw			
+TCGA-44-A47F				Cisplatin				GDC_raw			
+TCGA-44-A47F				Pemetrexed Disodium				GDC_raw			
+TCGA-64-1678				Carboplatin				GDC_raw			
+TCGA-64-1678				Paclitaxel				GDC_raw			
+TCGA-49-AAR2				Paclitaxel				GDC_raw			
+TCGA-44-2665				Pemetrexed Disodium				GDC_raw			
+TCGA-44-2665				Cisplatin				GDC_raw			
+TCGA-44-2665				Bevacizumab				GDC_raw			
+TCGA-78-7155				Gemcitabine				GDC_raw			
+TCGA-78-7155				Carboplatin				GDC_raw			

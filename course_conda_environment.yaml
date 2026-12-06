@@ -1,0 +1,32 @@
+# =============================================================================
+# course_conda_environment.yaml (BMLB 2026-2027, conda-forge path)
+# -----------------------------------------------------------------------------
+# Parity : pyproject.toml is the SINGLE SOURCE OF TRUTH. The pip section below
+#          installs the exact uv.lock versions via an exported requirements
+#          file, so the conda env and the uv .venv resolve to the SAME set of
+#          package versions on every platform.
+#
+# REGENERATE requirements_conda.txt after ANY change to pyproject.toml:
+#   uv export --group dev --format requirements-txt \
+#       --no-hashes --no-emit-project > requirements_conda.txt
+#
+# Create:  conda env create -f course_conda_environment.yaml
+# Update:  conda env update -n bmlb2627 -f course_conda_environment.yaml --prune
+# =============================================================================
+
+name: bmlb2627
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+
+  # System binaries with no reliable PyPI wheel — conda-only (deliberate
+  # divergence from the uv path; see reports/ws3/env_proposal.md §Conda-vs-uv):
+  - graphviz   # required by keras.utils.plot_model (via pydot)
+  - pandoc     # teacher tooling: markdown -> pdf
+  - tectonic   # teacher tooling: LaTeX -> pdf
+
+  # Everything else comes from the uv lockfile, verbatim:
+  - pip:
+      - -r requirements_conda.txt

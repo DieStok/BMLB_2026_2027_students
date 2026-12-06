@@ -1,0 +1,119 @@
+[project]
+name = "BMLB2025_2026"
+version = "0.1"
+description = "Course environment for BMLB 2025/2026"
+requires-python = ">=3.11,<3.12"
+# NOTE (2026-08-04): the Python pin is clamped for the current course year.
+# REVISIT EVERY YEAR during the annual course refresh (see plans/03_environments_and_cicd.md §6).
+
+
+dependencies = [
+  # Core scientific stack
+  "numpy",
+  "scipy",
+  "pandas",
+  "scikit-learn",
+  "statsmodels",
+  # Viz & notebooks
+  "matplotlib",
+  "seaborn",
+  "jupyterlab",
+  "ipykernel",
+  "ipympl",
+  # ML libraries
+  "keras>=3",
+  "imbalanced-learn",
+  "scikeras",
+  # Utilities
+  "tqdm",
+  # Experiment tracking
+  "mlflow",
+  # Notebook cleaning / merge friendliness
+  "nbdev>=2.3.0",
+  "gitpython",
+  # Pip-only packages (PyTorch, default CPU wheels)
+  "torch",
+  "torchvision",
+  "plotly>=6.9.0",
+  "pandas-plink>=2.2.9",
+  "biopython>=1.87",
+  "pydot>=4.0.1",
+]
+
+[tool.uv]
+# Repo is notebooks/scripts, never a wheel - uv must not editable-install the project
+package = false
+# Create a project-local virtual environment in .venv by default (nice for students)
+default-groups = []
+
+[tool.ruff]
+# Lint + format all Python: Scripts/, marimo twins, and notebook code cells.
+# Glob mirrors the real repo layout (KTD1) — no nbs//src//marimo/ dirs here.
+line-length = 100
+target-version = "py311"
+extend-include = ["*.ipynb"]
+extend-exclude = [".ipynb_checkpoints", "reports", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "C4", "NPY", "PD", "RUF"]
+# E501: line length is the formatter's job; PD901 removed from ruff entirely
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Educational notebooks: relax rules that fight teaching style (teacher-confirmed,
+# R2). SIM115 is deliberately NOT relaxed — its 3 occurrences are code smell.
+"Day*/**/*.ipynb" = ["E402", "F401", "F811", "E741", "B018", "B007", "F841"]
+"IntroductoryMaterialNumpyFunctionWriting/**/*.ipynb" = ["E402", "F401", "F811", "E741", "B018", "B007", "F841"]
+# STUDENT notebook twins (non-Answers): F821 = answer-stripping contract — every
+# undefined name is a '# Your answer here' cell the student must fill (triage
+# deleg_f94cca27, 2026-08-05: regeneration reproduces identical F821 sets; all
+# *_Answers.ipynb twins are F821-clean). Answers .ipynb KEEP F821 active — it
+# caught the Day3 use-before-def real bug.
+"Day*/**/*[!_Answers].ipynb" = ["F821"]
+"IntroductoryMaterialNumpyFunctionWriting/**/*[!_Answers].ipynb" = ["F821"]
+# marimo twin .py files (Answers + student) + legacy InteractiveQuestion*.py:
+# ruff cannot see marimo's cross-cell global graph — F821 here is cell-order
+# noise (names bound in setup cells); marimo check --strict (KTD4) is the real
+# graph gate. InteractiveQuestion*.py run via %run -i from notebooks that
+# import ipywidgets first (triage: 12/12 false positives).
+"Day*/**/*.py" = ["B018", "F401", "E402", "F821"]
+"IntroductoryMaterialNumpyFunctionWriting/**/*.py" = ["B018", "F401", "E402", "F821"]
+# Scripts stay strict (no ignores)
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[dependency-groups]
+# Optional tools for testing and pre-commit hooks (PEP 735; uv >= 0.9 requires the
+# top-level table — the legacy [tool.uv.dependency-groups] form no longer parses)
+dev = [
+  "pre-commit",
+  "pytest",
+  # Notebook execution / validation toolchain
+  "pytest-notebook",
+  "nbval",
+  "papermill",
+  "nbclient",
+  "nbconvert",
+  "nbdime",
+  "jupytext",
+  "nbqa",
+  "nbformat",
+  # marimo (interactive notebook runtime + converter)
+  "marimo",
+  "setuptools<81",
+  "ruff>=0.16.1",
+  "yamllint>=1.38.0",
+  "check-jsonschema>=0.37.4",
+  "nbdev>=3.3.4",
+]
+
+# Teacher-only tooling (generation, EDA reports) — NEVER installed for students.
+# Install into a dedicated generation venv: `uv sync --group teacher` there.
+# NOTE: ydata-profiling pins numba<0.63 + numpy<2.4, so this group cannot share
+# the main env's numpy>=2.4 stack — keep it in its own venv (see TASK_LIST §9).
+teacher = [
+  "ydata-profiling",
+  "umap-learn",
+  "wordcloud",
+]

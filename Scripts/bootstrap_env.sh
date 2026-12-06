@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# BMLB 2026-2027 environment bootstrap - macOS / Linux
+#
+# Guarantees: bash (present), Homebrew (macOS) / apt (Linux), uv - then runs
+# the Python setup which owns git/graphviz install + env creation + kernel.
+#
+# Usage (from the repo root):
+#   bash Scripts/bootstrap_env.sh [--ci]
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+echo "=== BMLB 2026-2027 environment bootstrap ($(uname -s)) ==="
+cd "$REPO_ROOT"
+
+OS="$(uname -s)"
+case "$OS" in
+  Darwin)
+    # ---- Homebrew (macOS) ----
+    if ! command -v brew >/dev/null 2>&1; then
+      echo "[1/2] Installing Homebrew (official installer, pinned commit)..."
+      # KTD8: pinned commit + SHA-256 verified before execution.
+      BREW_INSTALL_URL="https://raw.githubusercontent.com/Homebrew/install/24173182915f24bdd52a22fd073e421953b2a252/install.sh"
+      BREW_INSTALL_SHA="12479a24be3f5307eecac7cde670fad7118640f031229e964f544b1367b52a41"
+      BREW_TMP="$(mktemp)"
+      curl -fsSL -o "$BREW_TMP" "$BREW_INSTALL_URL"
+      echo "$BREW_INSTALL_SHA  $BREW_TMP" | shasum -a 256 -c - || {
+        echo "ERROR: Homebrew installer SHA-256 mismatch; refusing to run." >&2
+        rm -f "$BREW_TMP"
+        exit 1
+      }
+      # R3/KTD2: NONINTERACTIVE=1 - no "Press RETURN/ENTER" prompt.
+      NONINTERACTIVE=1 /bin/bash "$BREW_TMP"
+      rm -f "$BREW_TMP"
+      # Refresh PATH for the current shell (KTD13).
+      if [ -x /opt/homebrew/bin/brew ]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+      elif [ -x /usr/local/bin/brew ]; then
+        eval "$(/usr/local/bin/brew shellenv)"
+      fi
+    fi
+    ;;
+  Linux)
+    if ! command -v apt-get >/dev/null 2>&1; then
+      echo "WARNING: apt-get not found (non-Debian distro?). System deps will be handled by the Python setup where possible." >&2
+    fi
+    ;;
+  *)
+    echo "ERROR: unsupported OS '$OS' - this launcher is for macOS/Linux." >&2
+    echo "On Windows use:  powershell -ExecutionPolicy Bypass -File Scripts/bootstrap_env.ps1" >&2
+    exit 1
+    ;;
+esac
+
+# ---- uv (preferred env manager) ----
+# On the conda path (BMLB_ENV_PATH=conda) skip uv entirely - the Python setup
+# uses the conda env.
+if [ "${BMLB_ENV_PATH:-}" != "conda" ]; then
+if ! command -v uv >/dev/null 2>&1; then
+  echo "[2/2] Installing uv v0.12.1 (pinned, checksum-verified)..."
+  # KTD8: pinned version + SHA-256 verified before execution.
+  UV_INSTALL_URL="https://github.com/astral-sh/uv/releases/download/0.12.1/uv-installer.sh"
+  UV_INSTALL_SHA="d3f5412d38c99f9d024901843bf98206f0d2c6dbe64df40d0b740e2751ca62c1"
+  UV_TMP="$(mktemp)"
+  curl -fsSL -o "$UV_TMP" "$UV_INSTALL_URL"
+  echo "$UV_INSTALL_SHA  $UV_TMP" | shasum -a 256 -c - || {
+    echo "ERROR: uv installer SHA-256 mismatch; refusing to run." >&2
+    rm -f "$UV_TMP"
+    exit 1
+  }
+  sh "$UV_TMP"
+  rm -f "$UV_TMP"
+  # Refresh PATH for the current shell (uv installs to ~/.local/bin or ~/.cargo/bin).
+  for cand in "$HOME/.local/bin" "$HOME/.cargo/bin"; do
+    if [ -d "$cand" ] && [[ ":$PATH:" != *":$cand:"* ]]; then
+      export PATH="$cand:$PATH"
+    fi
+  done
+fi
+fi
+
+# ---- create the course env + run the Python setup ----
+echo "Creating the course environment and running the student setup..."
+if [ "${BMLB_ENV_PATH:-}" = "conda" ]; then
+  # conda path: no uv - the Python script handles conda env create/update.
+  python Scripts/setup_student_env.py "$@"
+else
+  uv sync --group dev
+  uv run python Scripts/setup_student_env.py "$@"
+fi
+
+echo "=== Bootstrap complete. Select the 'Python 3.11 (bmlb2627)' kernel in JupyterLab. ==="
