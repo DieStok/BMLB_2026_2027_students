@@ -30,8 +30,8 @@ all in one command.
 
 **Option A — git (recommended for the daily-update workflow):**
 ```bash
-git clone <REPO_URL>
-cd <REPO_DIR>
+git clone https://github.com/DieStok/BMLB_2026_2027_students.git
+cd BMLB_2026_2027_students
 ```
 
 **Option B — ZIP download (no git needed):**
