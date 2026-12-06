@@ -34,3 +34,7 @@ Project/~$LB_Project_description_and_instruction_2025.docx
 /Exam/actual_exam/*
 /Exam/actual_exam
 /Project/StudentProjects_2025_2026*
+# Day0 slides are shipped as .pptx
+!Day0/Presentations/*.pptx
+# Office lock files
+~$*
