@@ -426,11 +426,34 @@ def verify_stack() -> None:
     print()
 
 
+def _report_in_env(python: str | None) -> None:
+    """Run the device report inside the course env's interpreter.
+
+    On the conda path this script runs under a launcher Python that does not
+    have the course packages, so an in-process import would wrongly report
+    torch as missing. Re-invoke the script with the env's python instead.
+    """
+    if python and os.path.exists(python) and os.path.realpath(python) != os.path.realpath(sys.executable):
+        sys.stdout.flush()  # keep output order when piped (e.g. CI tee)
+        env = {**os.environ, "KERAS_BACKEND": "torch"}
+        subprocess.run([python, os.path.abspath(__file__), "--report-only"], check=False, env=env)
+    else:
+        verify_stack()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="BMLB 2026-2027 student environment setup")
     ap.add_argument("--ci", "--yes", action="store_true", help="non-interactive mode: no prompts")
+    ap.add_argument(
+        "--report-only",
+        action="store_true",
+        help="only print the device report (used internally to run it inside the course env)",
+    )
     args = ap.parse_args()
     ci = args.ci
+    if args.report_only:
+        verify_stack()
+        return
 
     print(f"=== BMLB 2026-2027 student environment setup ({ENV_NAME}) ===\n")
     preflight(ci)
@@ -443,21 +466,13 @@ def main() -> None:
     print(f"[GPU] detection: {device} ({info})\n")
     if device == "mps":
         print("      Apple Silicon detected - MPS is built into the stock wheel, nothing to install.")
-        try:
-            import torch  # type: ignore
-
-            if torch.backends.mps.is_available():
-                print("      MPS verified available - GPU training works out of the box.\n")
-            else:
-                print("      WARNING: MPS not available in this torch build.\n")
-        except ImportError:
-            print("      (torch not importable yet - run the bootstrap first)\n")
+        print("      (the device report below confirms whether MPS is available)\n")
     elif device == "cuda":
         offer_cuda_upgrade(info, ci)
     else:
         print("      No NVIDIA GPU detected - CPU-only training. Fine for this course;")
         print("      deep-learning exercises are sized for CPU. Re-run after a GPU upgrade.\n")
-    verify_stack()
+    _report_in_env(python)
     print("=== Setup complete. Select the 'Python 3.11 (bmlb2627)' kernel and enjoy! ===")
 
 
