@@ -2,6 +2,7 @@
 The 2026-2027 version of the two-week Basic Machine Learning for Bioinformatics course taught at the University of Utrecht.
 
 # Topics covered per day (lectures and practicals)
+* Day 0: What is going on in AI, and a quick look at a frontier AI model (Kimi K3)
 * Day 1: Linear regression, gradient descent, introduction to linear algebra
 * Day 2: Logistic regression, regularisation, ROC curve, introduction to neural networks (NNs)
 * Day 3: NN backpropagation algorithm, convolutional neural networks explained
