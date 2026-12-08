@@ -8,7 +8,10 @@
 #
 # REGENERATE requirements_conda.txt after ANY change to pyproject.toml:
 #   uv export --group dev --format requirements-txt \
-#       --no-hashes --no-emit-project > requirements_conda.txt
+#       --no-hashes --no-emit-project --no-emit-package pandas-plink \
+#       > requirements_conda.txt
+# (pandas-plink declares numpy<2, which uv overrides but pip cannot; the setup
+#  script installs it with `pip install --no-deps` after creating the env.)
 #
 # Create:  conda env create -f course_conda_environment.yaml
 # Update:  conda env update -n bmlb2627 -f course_conda_environment.yaml --prune

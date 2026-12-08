@@ -35,6 +35,26 @@ git clone https://github.com/DieStok/BMLB_2026_2027_students.git
 cd BMLB_2026_2027_students
 ```
 
+> **Windows: where to put the folder.** Use a short path that is **not inside
+> OneDrive**, e.g. `C:\BMLB` (run `cd C:\` first, then the `git clone`).
+> Deep folders like `C:\Users\<you>\OneDrive\Documenten\...` exceed Windows'
+> 260-character path limit for some environment files, which breaks the
+> interactive widgets (sliders/checkboxes, "ChunkLoadError"), and OneDrive
+> locks files while syncing. The bootstrap checks this and tells you the fix.
+
+**`git: command not found` (or a pop-up asking to install developer tools)?**
+Install git with one line, then open a **new** terminal and run the `git clone` again:
+
+| System | One-line git install |
+|---|---|
+| macOS (simplest) | `xcode-select --install` (click *Install* in the pop-up; ~5 min) |
+| macOS (via Homebrew) | `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" && eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null \|\| /usr/local/bin/brew shellenv)" && brew install git` |
+| Windows (PowerShell) | `winget install --id Git.Git -e --source winget` |
+| Ubuntu / Debian | `sudo apt update && sudo apt install -y git` |
+| Fedora | `sudo dnf install -y git` |
+
+No luck? Use Option B (ZIP) below.
+
 **Option B — ZIP download (no git needed):**
 Go to the GitHub page → green **Code** button → **Download ZIP** → extract the
 folder → open a terminal in that folder.
@@ -59,11 +79,23 @@ will use (CUDA / MPS / CPU) and a "Setup complete" line.
 
 ### 3) Launch JupyterLab
 
+From the course folder:
+
+**macOS / Linux:**
 ```bash
-# from the repo root, same terminal as the bootstrap
-uv run jupyter lab
+bash Scripts/start_jupyter.sh
+```
+**Windows (PowerShell):**
+```powershell
+powershell -ExecutionPolicy Bypass -File Scripts\start_jupyter.ps1
 ```
 Select the kernel **"Python 3.11 (bmlb2627)"**.
+
+The start script finds the environment the bootstrap made (uv `.venv` or the
+conda env `bmlb2627`) and works even when `uv` is not yet known in your
+terminal. `uv run jupyter lab` also works, but only in a **new** terminal
+opened after the bootstrap (and it resets an optional CUDA torch to the CPU
+build).
 
 > **Note:** PyTorch installed via `pip` is **CPU-only** by default unless you
 > have an NVIDIA GPU and accepted the CUDA upgrade prompt. GPU support is
@@ -73,8 +105,8 @@ Select the kernel **"Python 3.11 (bmlb2627)"**.
 Verify the launcher you downloaded before running it (they execute third-party
 installers with admin rights):
 ```
-Scripts/bootstrap_env.sh   — 2a6a91ae280bf323a78b737d4e39a8e5b2604a3c1ff4ede2a6473694e4dc851d
-Scripts/bootstrap_env.ps1  — 47ccdca19a169301d51e8c5744d976c57dd07d1fa60688ad92c121b0876e9c1b
+Scripts/bootstrap_env.sh   — f913521a4f6b00fd05d3af39ab75fdf4b0caa1a6e5d327170834420bab39d9f3
+Scripts/bootstrap_env.ps1  — a26f679ef22debe3b9282e7f62c4fd9823b1d28a9f869a1e0e0161e25d0a0b78
 ```
 macOS: `shasum -a 256 Scripts/bootstrap_env.sh` · Linux: `sha256sum` ·
 Windows (PowerShell): `Get-FileHash Scripts/bootstrap_env.ps1 -Algorithm SHA256`.
@@ -83,12 +115,24 @@ Windows (PowerShell): `Get-FileHash Scripts/bootstrap_env.ps1 -Algorithm SHA256`
 
 ## Updating later (if the environment files change)
 
-**Git users** — pull the latest materials while keeping your work:
+**Git users** — pull the latest materials while keeping your work.
+Close Word/PowerPoint files from the course folder first (open files block git
+on Windows).
+
+macOS / Linux (bash/zsh):
 ```bash
 git stash push -u -m "my-lab-work-$(date +%F)"
 git pull --rebase
 git stash pop
 ```
+Windows (PowerShell):
+```powershell
+git stash push -u -m "my-lab-work-$(Get-Date -Format yyyy-MM-dd)"
+git pull --rebase
+git stash pop
+```
+If `git stash pop` reports a conflict, your work is still safe in the stash
+(`git stash list`) — ask the teacher.
 Then re-run the bootstrap once to update the environment:
 ```bash
 bash Scripts/bootstrap_env.sh        # or the PowerShell command on Windows
@@ -107,8 +151,23 @@ BMLB_ENV_PATH=conda bash Scripts/bootstrap_env.sh     # macOS / Linux
 # or set the env var in PowerShell, then run the .ps1
 ```
 This creates/updates the `bmlb2627` env from `course_conda_environment.yaml`.
+On Windows: `$env:BMLB_ENV_PATH = "conda"` in PowerShell, then run the `.ps1`.
+Start JupyterLab with the same start script as above (it detects the conda
+env), or `conda activate bmlb2627` then `jupyter lab` — **not** `uv run`.
 
 ---
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `uv: command not found` / `'uv' is not recognized` right after the bootstrap | uv was just installed; only **new** terminals know it | Close the terminal, open a new one in the course folder. Or use the start script (step 3), which does not need `uv`. |
+| `uv run jupyter lab` fails but the bootstrap said it used **conda** | The env is a conda env, not `.venv` | Use the start script, or `conda activate bmlb2627` then `jupyter lab`. |
+| Widgets show "Javascript error … ChunkLoadError / Failed to load model class 'VBoxModel'" (Windows) | Course folder path too long (Windows 260-char limit), often inside OneDrive | Move the folder to e.g. `C:\BMLB` and re-run the bootstrap, **or** enable long paths (the bootstrap prints the one-line admin command) and re-run the bootstrap. |
+| Intel Mac: "no wheel for torch==2.13.0 … darwin" | PyTorch has no Intel-Mac builds after 2.2.2 | Fixed in the environment files (Intel Macs get torch 2.2.2): `git pull`, re-run the bootstrap. |
+| Build error mentioning `pandas_plink` / a C compiler | Old `pandas-plink` needed compiling | Fixed (prebuilt wheels now): `git pull`, re-run the bootstrap. |
+| GPU step: `No module named pip` | Old setup script | Fixed: `git pull`, re-run the bootstrap. GPU is optional. |
+| `The port 8888 is already in use` | Old JupyterLab servers still running | Harmless; close old JupyterLab terminal windows to tidy up. |
 
 ## Can't install anything? (fallback)
 

@@ -31,12 +31,25 @@ dependencies = [
   # Notebook cleaning / merge friendliness
   "nbdev>=2.3.0",
   "gitpython",
-  # Pip-only packages (PyTorch, default CPU wheels)
-  "torch",
-  "torchvision",
+  # pip inside the env (uv venvs ship without it): lets students/scripts run
+  # `python -m pip` (e.g. the optional CUDA torch upgrade) without crashing.
+  "pip",
+  # PyTorch (default CPU wheels). Intel Macs: PyTorch's last x86_64 macOS
+  # wheels are 2.2.2 / torchvision 0.17.2 (built against numpy 1.x), so they
+  # get a separate pin + numpy<2 (see [tool.uv] override-dependencies).
+  "torch; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "torchvision; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "torch==2.2.2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "torchvision==0.17.2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "plotly>=6.9.0",
-  "pandas-plink>=2.2.9",
-  "biopython>=1.87",
+  # pandas-plink >=2.3.2 ships prebuilt wheels for every OS (2.2.9 was
+  # sdist-only -> needed a C compiler on student machines). Its numpy<2 cap is
+  # overly strict (verified identical genotype reads on numpy 2.x) and is
+  # lifted by the numpy override in [tool.uv].
+  "pandas-plink>=2.3.2",
+  "biopython>=1.87; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  # biopython 1.87+ has no Intel-Mac wheels
+  "biopython>=1.85; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "pydot>=4.0.1",
 ]
 
@@ -45,6 +58,21 @@ dependencies = [
 package = false
 # Create a project-local virtual environment in .venv by default (nice for students)
 default-groups = []
+# Overrides REPLACE every package's numpy requirement. Needed because
+# pandas-plink 2.3.x declares numpy<2 (overly strict); keep the range tight to
+# what the rest of the stack was locked/tested with.
+override-dependencies = [
+  "numpy>=2.3.5,<2.4; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "numpy>=1.26,<2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+# Lock must contain installable wheels for every student platform (incl.
+# Intel Macs, which PyTorch dropped after 2.2.2).
+required-environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
 
 [tool.ruff]
 # Lint + format all Python: Scripts/, marimo twins, and notebook code cells.

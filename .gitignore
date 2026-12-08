@@ -38,3 +38,6 @@ Project/~$LB_Project_description_and_instruction_2025.docx
 !Day0/Presentations/*.pptx
 # Office lock files
 ~$*
+
+# which env the bootstrap created (read by Scripts/start_jupyter.*)
+.bmlb_env

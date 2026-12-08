@@ -164,10 +164,35 @@ def ensure_toolchain(pkg_mgr: str) -> None:
             run(["sudo", "apt-get", "update"], check=False)
             run(["sudo", "apt-get", "install", "-y", "git", "graphviz"], check=False)
 
+    if sys_name == "Windows" and not which("dot"):
+        _windows_add_graphviz_to_path()
+
     if not which("git"):
         print("      WARNING: git still not found after install attempt — daily `git pull` workflow will not work.")
     if not which("dot"):
         print("      NOTE: graphviz not available — keras.utils.plot_model (Day6) will warn; this is tolerated (KTD4).")
+
+
+def _windows_add_graphviz_to_path() -> None:
+    """winget's Graphviz installer does not put `dot` on PATH; find it and add it (user PATH)."""
+    candidates = [
+        os.path.join(os.environ.get(var, ""), "Graphviz", "bin")
+        for var in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA")
+        if os.environ.get(var)
+    ]
+    gv_bin = next((c for c in candidates if os.path.exists(os.path.join(c, "dot.exe"))), None)
+    if not gv_bin:
+        return
+    os.environ["PATH"] = gv_bin + os.pathsep + os.environ.get("PATH", "")
+    print(f"      Graphviz found at {gv_bin} (not on PATH) - adding it to your user PATH...")
+    ps = (
+        "$parts = @(([Environment]::GetEnvironmentVariable('Path','User') -split ';') | Where-Object { $_ }); "
+        f"if ($parts -notcontains '{gv_bin}') "
+        f"{{ [Environment]::SetEnvironmentVariable('Path', (($parts + '{gv_bin}') -join ';'), 'User') }}"
+    )
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=False)
+    if r.returncode == 0:
+        print("      done (takes effect in NEW terminals / JupyterLab sessions).")
 
 
 def ensure_env(ci: bool) -> str:
@@ -186,7 +211,13 @@ def ensure_env(ci: bool) -> str:
         else:
             print(f"      conda/micromamba found at {conda}; using the conda path.")
             _ensure_conda_env()
-            return _conda_python()
+            py = _conda_python()
+            py_dir = os.path.dirname(py)
+            env_dir = os.path.dirname(py_dir) if os.path.basename(py_dir) in ("bin", "Scripts") else py_dir
+            _write_env_marker(f"conda:{env_dir}")
+            print("      NOTE: this is a CONDA install - start JupyterLab with Scripts/start_jupyter")
+            print(f"      (or `conda activate {ENV_NAME}` then `jupyter lab`), NOT `uv run jupyter lab`.")
+            return py
     else:
         if not uv:
             print("      uv not found; installing v0.12.1 (pinned, checksum-verified)...")
@@ -203,7 +234,18 @@ def ensure_env(ci: bool) -> str:
             if not uv:
                 print("      WARNING: uv install did not complete; trying `uv run` anyway.")
         _ensure_uv_env()
+        _write_env_marker("uv")
         return sys.executable
+
+
+def _write_env_marker(value: str) -> None:
+    """Record which env this install uses (read by Scripts/start_jupyter.*; gitignored)."""
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        with open(os.path.join(repo, ".bmlb_env"), "w", encoding="utf-8") as fh:
+            fh.write(value + "\n")
+    except OSError:
+        pass
 
 
 def _ensure_uv_env() -> None:
@@ -229,6 +271,28 @@ def _ensure_conda_env() -> None:
     else:
         print(f"      creating conda env '{ENV_NAME}'...")
         run([exe, "env", "create", "-f", "course_conda_environment.yaml"], check=False)
+    # pandas-plink declares numpy<2 (overly strict; uv lifts it with an
+    # override). pip has no overrides, so it is left out of
+    # requirements_conda.txt and installed here without its dependency pins
+    # (its real dependencies are all in requirements_conda.txt).
+    py = _conda_python()
+    ver = _locked_version("pandas-plink")
+    if os.path.exists(py):
+        spec = f"pandas-plink=={ver}" if ver else "pandas-plink>=2.3.2"
+        run([py, "-m", "pip", "install", "--no-deps", spec], check=False)
+
+
+def _locked_version(name: str) -> str | None:
+    """Version of <name> pinned in uv.lock (single source of truth), or None."""
+    lock = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "uv.lock")
+    try:
+        lines = open(lock, encoding="utf-8").read().splitlines()
+    except OSError:
+        return None
+    for i, line in enumerate(lines):
+        if line == f'name = "{name}"' and i + 1 < len(lines) and lines[i + 1].startswith("version = "):
+            return lines[i + 1].split('"')[1]
+    return None
 
 
 def _conda_python() -> str:
@@ -275,13 +339,29 @@ def register_kernel(python: str | None = None) -> None:
     print("      done - select the 'Python 3.11 (bmlb2627)' kernel in JupyterLab.\n")
 
 
-def install_nbdev_hooks() -> None:
+def install_nbdev_hooks(python: str | None = None) -> None:
     """nbdev-install-hooks: auto-clean notebooks on save + human-readable merge driver."""
     print("[5/6] Installing nbdev git/Jupyter hooks (clean diffs, notebook merge driver)...")
-    if which("nbdev") is None:
-        print("      nbdev not on PATH - skipping (hooks are optional; `uv sync --group dev` installs it).\n")
+    # nbdev's console script is `nbdev-install-hooks` (nbdev 3) / `nbdev_install_hooks`
+    # (nbdev 2); look next to the env's interpreter first, then on PATH.
+    env_bin = os.path.dirname(python or sys.executable)
+    names = ("nbdev-install-hooks", "nbdev_install_hooks")
+    exe = next(
+        (
+            p
+            for n in names
+            for p in (shutil.which(n, path=env_bin), which(n))
+            if p
+        ),
+        None,
+    )
+    if exe is None:
+        print("      nbdev-install-hooks not found - skipping (hooks are optional).\n")
         return
-    r = run(["nbdev", "install-hooks"], check=False)
+    if not os.path.isdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".git")):
+        print("      not a git checkout (ZIP download?) - skipping (hooks are optional).\n")
+        return
+    r = run([exe], check=False)
     if r.returncode != 0:
         print("      hook installation reported a problem - see output above; continuing anyway.\n")
     else:
@@ -312,81 +392,164 @@ def detect_device() -> tuple[str, dict]:
         except Exception:
             info["driver"] = "?"
         try:
+            import re
+
             out = subprocess.run(["nvidia-smi"], capture_output=True, text=True, timeout=10)
-            m = [l for l in out.stdout.splitlines() if "CUDA Version" in l]
-            info["cuda_version"] = m[0].split(":")[-1].strip() if m else "?"
+            # header wording varies by driver ("CUDA Version: 13.1 |", "CUDA Driver Version: ...")
+            m = re.search(r"CUDA[^:|\n]*Version\s*:\s*(\d+\.\d+)", out.stdout or "")
+            info["cuda_version"] = m.group(1) if m else _cuda_from_driver(info.get("driver", "?"))
         except Exception:
-            info["cuda_version"] = "?"
+            info["cuda_version"] = _cuda_from_driver(info.get("driver", "?"))
         return "cuda", info
 
     return "cpu", info
 
 
-def choose_cuda_wheel(cuda_version: str) -> str:
-    """Pick the highest PyTorch cuXXX wheel the driver supports."""
+def _cuda_from_driver(driver: str) -> str:
+    """Highest CUDA runtime a driver supports (NVIDIA's driver-version table), '?' if unknown."""
     try:
-        major_minor = cuda_version.split(".")[0:2]
-        major = int(major_minor[0])
-        minor = int(major_minor[1]) if len(major_minor) > 1 else 0
+        major = int(driver.split(".")[0])
     except (ValueError, IndexError):
-        return "cu128"
-
-    if major > 12 or (major == 12 and minor >= 8):
-        return "cu128"
-    if major == 12 and minor >= 6:
-        return "cu126"
-    if major == 12 and minor >= 4:
-        return "cu124"
-    if major == 12 and minor >= 1:
-        return "cu121"
-    if major == 11:
-        return "cu118"
-    return "cu128"
+        return "?"
+    for min_driver, cuda in ((580, "13.0"), (570, "12.8"), (560, "12.6"), (550, "12.4"), (530, "12.1"), (450, "11.8")):
+        if major >= min_driver:
+            return cuda
+    return "?"
 
 
-def offer_cuda_upgrade(info: dict, ci: bool) -> None:
-    """Offer the CUDA-wheel reinstall (2.5 GB) with confirmation; skipped in --ci."""
-    cuda_ver = info.get("cuda_version", "?")
-    wheel = choose_cuda_wheel(cuda_ver)
-    print(f"      detected NVIDIA GPU; driver CUDA version: {cuda_ver} -> wheel: {wheel}")
+# PyTorch CUDA wheel indexes, newest first, with the CUDA runtime each needs.
+CUDA_TAGS = (
+    ("cu132", (13, 2)),
+    ("cu130", (13, 0)),
+    ("cu129", (12, 9)),
+    ("cu128", (12, 8)),
+    ("cu126", (12, 6)),
+    ("cu124", (12, 4)),
+    ("cu121", (12, 1)),
+    ("cu118", (11, 8)),
+)
+TORCH_INDEX = "https://download.pytorch.org/whl"
+
+
+def _env_torch(python: str) -> dict | None:
+    """torch facts from INSIDE the course env (not this launcher's interpreter)."""
+    import json
+
+    code = (
+        "import json, torch, torchvision; "
+        "print(json.dumps({'torch': torch.__version__, 'torchvision': torchvision.__version__, "
+        "'cuda': torch.version.cuda, 'available': torch.cuda.is_available(), "
+        "'name': torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}))"
+    )
+    try:
+        out = subprocess.run([python, "-c", code], capture_output=True, text=True, timeout=300)
+        return json.loads(out.stdout.strip().splitlines()[-1])
+    except Exception:
+        return None
+
+
+def _pick_cuda_tag(torch_ver: str, cuda_version: str) -> str | None:
+    """Newest PyTorch cuXXX index that (a) the driver supports and (b) actually hosts
+    torch==<torch_ver> for this OS/Python. PyTorch publishes only a few CUDA builds per
+    release (e.g. 2.13.0: cu126/cu130/cu132 - no cu128), so the index is checked live."""
+    import urllib.request
 
     try:
-        import torch  # type: ignore
+        drv = tuple(int(x) for x in cuda_version.split(".")[:2])
+    except ValueError:
+        drv = (12, 6)  # unknown driver: only offer builds old drivers can run
+    plat_re = "win_amd64" if platform.system() == "Windows" else r"linux[^\"'<>]*x86_64"
+    py_tag = "cp311"  # course env is pinned to Python 3.11 (pyproject requires-python)
+    for tag, need in CUDA_TAGS:
+        if need > drv:
+            continue
+        try:
+            with urllib.request.urlopen(f"{TORCH_INDEX}/{tag}/torch/", timeout=30) as r:
+                page = r.read().decode("utf-8", "replace")
+        except Exception:
+            continue
+        import re
 
-        if torch.version.cuda:
-            ok = torch.cuda.is_available()
-            print(f"      torch already has CUDA ({torch.version.cuda}); device available: {ok}")
-            return
-    except ImportError:
-        pass
+        pat = rf"torch-{re.escape(torch_ver)}(?:\+|%2B){tag}-{py_tag}-{py_tag}-[^\"'<>]*{plat_re}"
+        if re.search(pat, page):
+            return tag
+    return None
 
+
+def _is_uv_venv(python: str) -> bool:
+    cfg = os.path.join(os.path.dirname(os.path.dirname(python)), "pyvenv.cfg")
+    if not os.path.exists(cfg) and platform.system() == "Windows":
+        cfg = os.path.join(os.path.dirname(python), "..", "pyvenv.cfg")
+    try:
+        return "uv =" in open(cfg, encoding="utf-8").read()
+    except OSError:
+        return False
+
+
+def offer_cuda_upgrade(info: dict, ci: bool, python: str | None = None) -> None:
+    """Offer the CUDA build of torch/torchvision (~2.5 GB) with confirmation; skipped in --ci.
+
+    Never fatal: any failure prints guidance and the setup continues on CPU.
+    """
+    py = python or sys.executable
+    cuda_ver = info.get("cuda_version", "?")
+    print(f"      detected NVIDIA GPU; driver supports CUDA {cuda_ver}")
+
+    facts = _env_torch(py)
+    if not facts:
+        print("      could not import torch in the course env - skipping the GPU step.\n")
+        return
+    if facts["cuda"] and facts["available"]:
+        print(f"      torch already has CUDA ({facts['cuda']}) and sees: {facts['name']} - nothing to do.\n")
+        return
+
+    torch_ver = facts["torch"].split("+")[0]
+    tv_ver = facts["torchvision"].split("+")[0]
+    tag = _pick_cuda_tag(torch_ver, cuda_ver)
+    if not tag:
+        print(f"      no CUDA build of torch {torch_ver} found that your driver (CUDA {cuda_ver}) supports.")
+        print("      Update the NVIDIA driver and re-run the bootstrap - or just use CPU (fine for this course).\n")
+        return
     if ci:
-        print("      CUDA install skipped in CI mode")
+        print(f"      CUDA install skipped in CI mode (would use {tag})")
         return
 
     answer = input(
-        f"\n      Install the CUDA build of torch/torchvision (~2.5 GB download)?\n"
-        f"      This replaces the CPU-only wheels so GPU training works.\n"
+        f"\n      Install the CUDA build ({tag}) of torch {torch_ver} (~2.5 GB download)?\n"
+        f"      This replaces the CPU-only wheels so GPU training works. GPU is NOT required.\n"
         f"      [y/N] "
     ).strip().lower()
     if answer not in ("y", "yes"):
-        print("      skipped - training will run on CPU only. Re-run this script any time to upgrade.\n")
+        print("      skipped - training will run on CPU only. Re-run the bootstrap any time to upgrade.\n")
         return
 
-    index = f"https://download.pytorch.org/whl/{wheel}"
+    pins = [f"torch=={torch_ver}+{tag}", f"torchvision=={tv_ver}+{tag}"]
+    index = f"{TORCH_INDEX}/{tag}"
+    if which("uv") and _is_uv_venv(py):
+        # uv venvs have no pip of their own; `uv pip` installs into them directly.
+        cmd = ["uv", "pip", "install", "--python", py, "--index", index, *pins]
+    else:
+        cmd = [py, "-m", "pip", "install", "--index-url", index,
+               "--extra-index-url", "https://pypi.org/simple", *pins]
     print(f"      installing from {index} ...")
-    run([sys.executable, "-m", "pip", "install", "--index-url", index, "torch", "torchvision"])
     try:
-        import torch  # type: ignore
-
-        if torch.cuda.is_available():
-            print(f"      CUDA ready: {torch.cuda.get_device_name(0)}")
-        else:
-            print("      WARNING: torch installed but torch.cuda.is_available() is False -")
-            print("      driver may be too old for this wheel; try `nvidia-smi` and a lower cuXXX.")
-    except ImportError as e:  # pragma: no cover
-        print(f"      WARNING: import torch failed after install: {e}")
-    print()
+        r = run(cmd, check=False)
+    except OSError as e:
+        r = None
+        print(f"      could not start the installer: {e}")
+    if r is None or r.returncode != 0:
+        print("      WARNING: the CUDA install failed - the CPU build is still installed and works.")
+        print("      Send the output above to the teacher if you want GPU support.\n")
+        return
+    facts = _env_torch(py)
+    if facts and facts["available"]:
+        print(f"      CUDA ready: {facts['name']} (torch {facts['torch']})")
+    else:
+        print("      WARNING: CUDA torch installed but no GPU visible - the driver may be too old;")
+        print("      check `nvidia-smi`. CPU still works.")
+    print("      NOTE: `uv sync` / `uv run` reset torch to the CPU build in the lock file. Start")
+    print("      JupyterLab with Scripts/start_jupyter (it does not re-sync); after a course update,")
+    print("      re-run the bootstrap and answer y again (re-uses the download cache).\n")
 
 
 def verify_stack() -> None:
@@ -441,6 +604,121 @@ def _report_in_env(python: str | None) -> None:
         verify_stack()
 
 
+# Longest file path inside the course env, relative to the repo root (measured:
+# .venv/share/jupyter/labextensions/@jupyter-widgets/jupyterlab-manager/static/
+# vendors-...js.map = 205 chars). Windows' classic MAX_PATH is 260 incl. the
+# terminator, so the repo folder may be at most ~53 characters long unless
+# long paths are enabled.
+LONGEST_ENV_RELPATH = 206
+WIN_MAX_PATH = 259
+LONG_PATHS_FIX = (
+    "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile -Command "
+    "New-ItemProperty -Path HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem "
+    "-Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force'"
+)
+
+
+def _windows_long_paths_enabled() -> bool:
+    try:
+        import winreg  # type: ignore
+
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\FileSystem") as k:
+            return winreg.QueryValueEx(k, "LongPathsEnabled")[0] == 1
+    except Exception:
+        return False
+
+
+def windows_path_guidance(repo: str) -> str:
+    """Guidance text for a too-long (or OneDrive) repo folder on Windows."""
+    return (
+        f"      Your course folder is {len(repo)} characters long:\n"
+        f"        {repo}\n"
+        f"      Some files in the environment then exceed Windows' 260-character path limit,\n"
+        f"      which breaks JupyterLab widgets (sliders, checkboxes: 'ChunkLoadError').\n"
+        f"      Fix it in ONE of two ways:\n"
+        f"        A) Move the folder to a short path such as C:\\BMLB (not inside OneDrive),\n"
+        f"           then re-run the bootstrap from there, or\n"
+        f"        B) Enable long paths (one admin/UAC prompt) by running this in PowerShell:\n"
+        f"             {LONG_PATHS_FIX}\n"
+        f"           then re-run the bootstrap (it then reinstalls the affected files).\n"
+    )
+
+
+# JupyterLab extension folder -> the Python package that ships it.
+LABEXT_PACKAGES = {
+    "@jupyter-widgets/jupyterlab-manager": "jupyterlab-widgets",
+    "jupyter-matplotlib": "ipympl",
+    "nbdime-jupyterlab": "nbdime",
+    "jupyterlab-jupytext": "jupytext",
+    "@jupyter-notebook/lab-extension": "notebook",
+    "@jupyter-server/resource-usage": "jupyter-resource-usage",
+    "jupyterlab_pygments": "jupyterlab-pygments",
+    "jupyterlab-plotly": "plotly",
+}
+
+
+def _labext_name(env_root: str, path: str) -> str:
+    rel = os.path.relpath(path, os.path.join(env_root, "share", "jupyter", "labextensions"))
+    parts = rel.replace("\\", "/").split("/")
+    return "/".join(parts[:2]) if parts[0].startswith("@") else parts[0]
+
+
+def _unreadable_labext_files(env_root: str) -> list[str]:
+    labext = os.path.join(env_root, "share", "jupyter", "labextensions")
+    broken = []
+    for dirpath, _dirs, files in os.walk(labext):
+        for f in files:
+            full = os.path.join(dirpath, f)
+            try:
+                with open(full, "rb"):
+                    pass
+            except OSError:
+                broken.append(full)
+    return broken
+
+
+def check_windows_paths(python: str | None) -> None:
+    """Windows only: verify every JupyterLab extension file in the env can be opened;
+    explain the long-path / OneDrive fix when not (root cause of 'ChunkLoadError')."""
+    if platform.system() != "Windows":
+        return
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if "onedrive" in repo.lower():
+        print("      WARNING: the course folder is inside OneDrive. OneDrive syncing/locking of the")
+        print("      environment's ~100k files causes 'Unlink of file failed' git errors and slow,")
+        print("      broken installs. Move the folder to e.g. C:\\BMLB and re-run the bootstrap.")
+    py = python or sys.executable
+    py_dir = os.path.dirname(py)
+    # uv venv: .venv\Scripts\python.exe ; conda env: <env>\python.exe
+    env_root = os.path.dirname(py_dir) if os.path.basename(py_dir).lower() == "scripts" else py_dir
+    broken = _unreadable_labext_files(env_root)
+    long_ok = _windows_long_paths_enabled()
+    if broken and long_ok:
+        # long paths were just enabled: (re)write the affected packages' files
+        pkgs = sorted({LABEXT_PACKAGES.get(_labext_name(env_root, b), "") for b in broken} - {""})
+        if which("uv") and _is_uv_venv(py) and pkgs:
+            print(f"      long paths are enabled now - reinstalling {', '.join(pkgs)} ...")
+            args = [a for p in pkgs for a in ("--reinstall-package", p)]
+            run(["uv", "sync", "--group", "dev", *args], check=False)
+            broken = _unreadable_labext_files(env_root)
+    too_long = len(repo) + LONGEST_ENV_RELPATH > WIN_MAX_PATH and not long_ok
+    if broken or too_long:
+        print("\n      !!! PATH-LENGTH PROBLEM !!!")
+        if broken:
+            print(f"      {len(broken)} JupyterLab extension file(s) cannot be opened, e.g.:")
+            print(f"        {broken[0]}")
+        print(windows_path_guidance(repo))
+    elif long_ok and len(repo) + LONGEST_ENV_RELPATH > WIN_MAX_PATH:
+        print("      long paths are enabled - long folder path is OK.")
+
+
+def launch_hint(python: str | None) -> str:
+    """The command that starts JupyterLab for THIS install (uv .venv or conda env)."""
+    if platform.system() == "Windows":
+        return "powershell -ExecutionPolicy Bypass -File Scripts\\start_jupyter.ps1"
+    return "bash Scripts/start_jupyter.sh"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="BMLB 2026-2027 student environment setup")
     ap.add_argument("--ci", "--yes", action="store_true", help="non-interactive mode: no prompts")
@@ -461,19 +739,24 @@ def main() -> None:
     ensure_toolchain(pkg_mgr)
     python = ensure_env(ci)
     register_kernel(python)
-    install_nbdev_hooks()
+    check_windows_paths(python)
+    install_nbdev_hooks(python)
     device, info = detect_device()
     print(f"[GPU] detection: {device} ({info})\n")
     if device == "mps":
         print("      Apple Silicon detected - MPS is built into the stock wheel, nothing to install.")
         print("      (the device report below confirms whether MPS is available)\n")
     elif device == "cuda":
-        offer_cuda_upgrade(info, ci)
+        offer_cuda_upgrade(info, ci, python)
     else:
         print("      No NVIDIA GPU detected - CPU-only training. Fine for this course;")
         print("      deep-learning exercises are sized for CPU. Re-run after a GPU upgrade.\n")
     _report_in_env(python)
-    print("=== Setup complete. Select the 'Python 3.11 (bmlb2627)' kernel and enjoy! ===")
+    print("=== Setup complete. ===")
+    print("    Start JupyterLab (from the course folder) with:")
+    print(f"        {launch_hint(python)}")
+    print("    and pick the 'Python 3.11 (bmlb2627)' kernel. If this setup just installed uv,")
+    print("    open a NEW terminal window first (the old one does not know the new PATH).")
 
 
 if __name__ == "__main__":

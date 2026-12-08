@@ -11,6 +11,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
+# PATH of the terminal that launched us - used at the end to tell whether `uv`
+# will work there (the uv installer only updates PATH for NEW terminals).
+ORIG_PATH="$PATH"
+
 echo "=== BMLB 2026-2027 environment bootstrap ($(uname -s)) ==="
 cd "$REPO_ROOT"
 
@@ -84,10 +88,22 @@ fi
 echo "Creating the course environment and running the student setup..."
 if [ "${BMLB_ENV_PATH:-}" = "conda" ]; then
   # conda path: no uv - the Python script handles conda env create/update.
-  python Scripts/setup_student_env.py "$@"
+  PY="$(command -v python || command -v python3 || true)"
+  if [ -z "$PY" ]; then echo "ERROR: BMLB_ENV_PATH=conda but no python found (activate conda first: conda activate base)" >&2; exit 1; fi
+  "$PY" Scripts/setup_student_env.py "$@"
 else
   uv sync --group dev
   uv run python Scripts/setup_student_env.py "$@"
 fi
 
-echo "=== Bootstrap complete. Select the 'Python 3.11 (bmlb2627)' kernel in JupyterLab. ==="
+echo ""
+echo "=== Bootstrap complete. ==="
+echo "Start JupyterLab (from this folder) with:"
+echo "    bash Scripts/start_jupyter.sh"
+echo "and pick the 'Python 3.11 (bmlb2627)' kernel."
+if [ "${BMLB_ENV_PATH:-}" != "conda" ] && ! PATH="$ORIG_PATH" command -v uv >/dev/null 2>&1; then
+  echo ""
+  echo "NOTE: uv was just installed (at $(command -v uv || echo '~/.local/bin/uv')), but THIS terminal"
+  echo "      does not know it yet. Close this window and open a NEW terminal before typing"
+  echo "      'uv ...' commands. (bash Scripts/start_jupyter.sh works in this window already.)"
+fi
