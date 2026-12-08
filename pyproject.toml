@@ -21,7 +21,9 @@ dependencies = [
   "ipykernel",
   "ipympl",
   # ML libraries
-  "keras>=3",
+  "keras>=3; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  # Intel Macs: keras>=3.12 needs the torch>=2.3 pytree API (flatten_with_keys_fn)
+  "keras>=3,<3.12; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "imbalanced-learn",
   "scikeras",
   # Utilities
@@ -49,7 +51,7 @@ dependencies = [
   "pandas-plink>=2.3.2",
   "biopython>=1.87; sys_platform != 'darwin' or platform_machine != 'x86_64'",
   # biopython 1.87+ has no Intel-Mac wheels
-  "biopython>=1.85; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "biopython>=1.85,<1.87; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "pydot>=4.0.1",
 ]
 
@@ -64,6 +66,11 @@ default-groups = []
 override-dependencies = [
   "numpy>=2.3.5,<2.4; sys_platform != 'darwin' or platform_machine != 'x86_64'",
   "numpy>=1.26,<2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+# Intel Macs: cryptography 49 (via mlflow) has no x86_64 macOS wheel -> would
+# need a Rust toolchain; 48.x still ships universal2 wheels.
+constraint-dependencies = [
+  "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
 # Lock must contain installable wheels for every student platform (incl.
 # Intel Macs, which PyTorch dropped after 2.2.2).

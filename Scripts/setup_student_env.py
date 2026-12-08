@@ -334,6 +334,9 @@ def register_kernel(python: str | None = None) -> None:
             "--env",
             "KERAS_BACKEND",
             "torch",
+            # macOS: let torch fall back to CPU for ops MPS lacks (Intel Macs with
+            # AMD GPUs expose MPS but miss e.g. aten::_foreach_mul_ used by keras)
+            *(["--env", "PYTORCH_ENABLE_MPS_FALLBACK", "1"] if platform.system() == "Darwin" else []),
         ]
     )
     print("      done - select the 'Python 3.11 (bmlb2627)' kernel in JupyterLab.\n")
@@ -557,6 +560,7 @@ def verify_stack() -> None:
     # Keras 3 needs the backend env var set BEFORE import; the kernelspec sets
     # it for notebooks, so set it here too for the in-process check.
     os.environ.setdefault("KERAS_BACKEND", "torch")
+    os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
     print("[6/6] Device report (what keras will use):")
     try:
         import torch  # type: ignore
@@ -598,7 +602,7 @@ def _report_in_env(python: str | None) -> None:
     """
     if python and os.path.exists(python) and os.path.realpath(python) != os.path.realpath(sys.executable):
         sys.stdout.flush()  # keep output order when piped (e.g. CI tee)
-        env = {**os.environ, "KERAS_BACKEND": "torch"}
+        env = {**os.environ, "KERAS_BACKEND": "torch", "PYTORCH_ENABLE_MPS_FALLBACK": "1"}
         subprocess.run([python, os.path.abspath(__file__), "--report-only"], check=False, env=env)
     else:
         verify_stack()

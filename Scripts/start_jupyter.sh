@@ -16,6 +16,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 export KERAS_BACKEND=torch
+export PYTORCH_ENABLE_MPS_FALLBACK=1   # CPU fallback for ops MPS lacks (macOS)
 ENV_NAME=bmlb2627
 
 # Which env did the bootstrap create? (written by setup_student_env.py)
