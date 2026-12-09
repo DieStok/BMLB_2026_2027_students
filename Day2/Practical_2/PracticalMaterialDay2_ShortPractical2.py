@@ -266,7 +266,7 @@ def _(mo):
     mo.md(r"""
     ## Testing your regularised logistic regression on real omics data: TCGA
 
-    To test the mettle of regularised logistic regression, we will be looking at our first omics-data based classifier. In particular, let us look at the TCGA data, a big atlas of cancer data painstakingly catalogued and rich in both clinical and omics data. It includes histopathological slices, mutation calling/SNPs, epigenetic modifications, and gene expression data of many primary and metastatic tumors. (cite: Tomczak, K., Czerwińska, P., & Wiznerowicz, M. (2015). Review The Cancer Genome Atlas (TCGA): an immeasurable source of knowledge. Contemporary Oncology/Współczesna Onkologia, 2015(1), 68-77.)
+    To test the mettle of regularised logistic regression, we will be looking at our first omics-data based classifier. In particular, let us look at the TCGA data, a big atlas of cancer data painstakingly catalogued and rich in both clinical and omics data. It includes histopathological slices, mutation calling/SNPs, epigenetic modifications, and gene expression data of many primary and metastatic tumors. ([Tomczak, Czerwińska & Wiznerowicz, 2015](https://doi.org/10.5114/wo.2014.47136))
 
     We will be looking at two tumor types: **LUAD** and **LUSC**.
 
@@ -288,8 +288,7 @@ def _(mo):
 
     1. **Missing data.** Which columns have missing values, and how many? Is any column completely empty? What would you do with such columns before training a model, and why can't you simply feed them in? (Tip: `tcgaClinical.isna().mean()`.)
     2. **Are the labels right?** The `histology` column holds the pathologist's tumour code (codes starting with 80.. are squamous cell carcinomas, codes 81.. and higher are adenocarcinomas). Make a `pd.crosstab` of `cancer_type` against `histology`. Is there a sample whose histology does not match its label? What would you do with it before training a classifier?
-
-    (Curious? A full interactive profile of the clinical metadata, made with ydata-profiling, is in [`TCGA_data/TCGA_LUAD_LUSC_ydata_report.html`](TCGA_data/TCGA_LUAD_LUSC_ydata_report.html). This is optional.)
+    3. **explore the data interactively here:** [`TCGA_data/TCGA_LUAD_LUSC_ydata_report.html`](TCGA_data/TCGA_LUAD_LUSC_ydata_report.html). What else do you spot that is interesting/unexpected to you?  Note: don't spend too long on this. Just find anything that stands out.
     """)
     return
 
@@ -297,9 +296,8 @@ def _(mo):
 @app.cell
 def _(Path, display, pd):
     # If you see a FileNotFoundError below, your kernel is running from the wrong folder.
-    # JupyterLab launches kernels from the notebook's folder (fine); VS Code and
-    # command-line papermill use the shell/workspace folder. Fix: cd into the
-    # practical folder (Day2/Practical_2) or set notebookFileRoot accordingly.
+    # JupyterLab launches kernels from the notebook's folder (fine)
+    # The fix: cd into the practical folder (Day2/Practical_2) or set notebookFileRoot.
     import os
     if not os.path.exists(Path(__file__).parent / "TCGA_data" / "TCGA_LUAD_LUSC_clinical.tsv"):
         raise FileNotFoundError(
@@ -331,9 +329,9 @@ def _(mo):
     mo.md(r"""
     ## The samples we are going to classify
 
-    The interactive plots below show all 994 LUAD + LUSC samples with expression data. UMAP and PCA were computed with fixed random seeds (the code that generated them is in `generate_UMAP_PCA_and_EDA_data.ipynb` in this folder, if you are curious). **Use the dropdown to colour by different clinical variables; hover the dots.**
+    The interactive plots below show all 994 LUAD + LUSC samples with expression data. We will discuss UMAP and PCA more in detail later. **Use the dropdown to colour by different clinical variables**
 
-    3. Colour the UMAP by cancer type. Do LUAD and LUSC separate? A few samples sit in the "wrong" group: hover over some of them. What could explain them, and what does this tell you about how hard this classification task will be? (Optional: why are the two types less clearly separated in the PCA plot?)
+    3. Colour the UMAP by cancer type. Do LUAD and LUSC separate? A few samples sit in the "wrong" group: hover over some of them. What could explain them, and what does this tell you about how hard this classification task will be?
     """)
     return
 
@@ -369,10 +367,9 @@ def _(Path, display, np, pd):
             cmap = {c: _PALETTE[(off + i) % len(_PALETTE)] for i, c in enumerate(cats)}
     # shared helper for the interactive scatter plots
     # NOTE: n_treatments in the npz uses -1 as "missing" (the generation notebook saves fillna(-1));
-    # the clinical TSV itself has blanks - that is exactly the kind of inconsistency to notice!
+    # the clinical TSV itself has blanks.
             vis = []
-    # one palette slot-offset per column so 2-category variables get DIFFERENT colours from
-    # the default cancer_type view (Set1[0]/Set1[1]) instead of reusing the same two hues
+
             for cat in cats:
                 mask = (embDf[col] == cat).values
                 _fig.add_trace(go.Scattergl(x=embDf.loc[mask, xcol], y=embDf.loc[mask, ycol], mode='markers', marker=dict(size=7, color=cmap[cat], opacity=0.85, line=dict(width=0.4, color='white')), customdata=embDf.loc[mask, hover].values, hovertemplate=hovertemplate, name=str(cat), legendgroup=col, visible=col == default_col))
@@ -383,8 +380,8 @@ def _(Path, display, np, pd):
             vis_all = []
             for c2 in COLOUR_COLS:
                 vis_all += [True if c2 == col else False] * len(trace_visibility[c2])
-            buttons.append(dict(label=col, method='update', args=[{'visible': vis_all}, {'title': f'{title} - coloured by {col}'}]))  # one trace per category, so the legend lists the categories; only the default
-        _fig.update_layout(updatemenus=[dict(type='dropdown', direction='down', showactive=True, x=1.02, y=1.08, buttons=buttons, bgcolor='white')], title=dict(text=title, x=0.5, font=dict(size=16)), xaxis=dict(title=xlab, zeroline=False, gridcolor='#eee'), yaxis=dict(title=ylab, zeroline=False, gridcolor='#eee'), paper_bgcolor='white', plot_bgcolor='white', font=dict(family='Helvetica Neue, Arial, sans-serif', size=13), legend=dict(x=1.02, y=1.0, bgcolor='white', title=dict(text='colour by')), width=950, height=620, margin=dict(l=60, r=200, t=60, b=50))  # column's traces are visible initially. Legend + hover follow the active column.
+            buttons.append(dict(label=col, method='update', args=[{'visible': vis_all}, {'title': f'{title} - coloured by {col}'}]))
+        _fig.update_layout(updatemenus=[dict(type='dropdown', direction='down', showactive=True, x=1.02, y=1.08, buttons=buttons, bgcolor='white')], title=dict(text=title, x=0.5, font=dict(size=16)), xaxis=dict(title=xlab, zeroline=False, gridcolor='#eee'), yaxis=dict(title=ylab, zeroline=False, gridcolor='#eee'), paper_bgcolor='white', plot_bgcolor='white', font=dict(family='Helvetica Neue, Arial, sans-serif', size=13), legend=dict(x=1.02, y=1.0, bgcolor='white', title=dict(text='colour by')), width=950, height=620, margin=dict(l=60, r=200, t=60, b=50))
         return _fig  # col -> [bool per category]
     figUmap = make_scatter('umap1', 'umap2', 'UMAP dim 1', 'UMAP dim 2', 'TCGA LUAD/LUSC samples - UMAP (all samples)')
     figPca = make_scatter('pca1', 'pca2', 'PC 1', 'PC 2', 'TCGA LUAD/LUSC samples - PCA (all samples)')
@@ -409,10 +406,10 @@ def _(Path, display, np, pd):
     figBar.update_layout(barmode='stack', updatemenus=[dict(type='dropdown', direction='down', showactive=True, x=1.02, y=1.08, buttons=_buttons, bgcolor='white')], title=dict(text='Counts per cancer_type value (stacked)', x=0.5, font=dict(size=16)), xaxis=dict(title='value', gridcolor='#eee'), yaxis=dict(title='number of samples', gridcolor='#eee'), paper_bgcolor='white', plot_bgcolor='white', font=dict(family='Helvetica Neue, Arial, sans-serif', size=13), legend=dict(x=1.02, y=1.0, bgcolor='white'), width=950, height=620, margin=dict(l=60, r=170, t=60, b=80))
     display(figUmap)
     display(figPca)
-    # --- 1. UMAP (first two of the 10 pre-computed dims) ---
-    # --- 2. PCA (first two of the 10 pre-computed dims) ---
-    # --- 3. stacked bar: counts per value of a clinical variable (LUAD vs LUSC), with a column picker ---
-    # --- show all three, stacked under this one cell ---
+    # --- 1. UMAP ---
+    # --- 2. PCA ---
+    # --- 3. stacked bar: counts per value of a clinical variable (LUAD vs LUSC) ---
+    # display the plots
     display(figBar)
     return
 
@@ -422,37 +419,21 @@ def _(mo):
     mo.md(r"""
     ## Now let's test your new function's mettle
 
-    Alright, now let's test your new function's mettle using different values for the hyperparameter governing regularisation. Below, you will find code to make a table of results on train and test value, and to plot the performance of the classifier on train and test sets across regularisation values.
+    Alright, now let's test your new function's mettle using different values for the hyperparameter governing regularisation. Below, you will find code to make a table of results on train and test data, and to plot the performance of the classifier on train and test sets across regularisation values.
 
-    Your job to write the code to train the classifier and see which value performs best.
+    Your job is to write the code to train the classifier and see which value performs best. We do this in two parts.
 
-    Your job, in detail:
+    ### Part 1: set everything up
 
-    * Load the expression data (`TCGA_data/TCGA_LUAD_LUSC_expression_log2rsem.npz`): a matrix of **20,512 genes x 994 samples** (all LUAD + LUSC samples, log2(RSEM+1) -- no genes filtered out!). Labels: LUSC = 1, LUAD = 0.
-    * **Subset the samples** (seeded, so everyone gets the same result): take 150 LUAD + 150 LUSC samples using `np.random.default_rng(42)`.
-    * **Standardise** the features (z-score per gene) -- but compute the mean/SD **on the training part only** and apply them to both parts (this is proper ML hygiene: the test set should stay "unseen").
-    * Split into 80% train / 20% test (stratified by class).
-    * Make a list of the lambda values to train on (`lambdaValues`; **use lambda values of 0, 0.1, 1, 10, 100, 1000 and 10000**), an empty list to store the test cost in (`testCostList`), and a list for the final thetas after gradient descent (`finalThetaList`).
-    * Now make a `for`-loop that loops over the different `lambdaValues`.
-    * In that loop, make another loop that performs 300 gradient descent steps with an alpha of **0.01** on `trainTCGA`.
-    * After that's done, calculate the cost on `testTCGA` **without regularisation (lambda of 0)**. Remember: you don't use the regularisation parameter in the final predictions, because you use it _during training_ to prevent overfitting, and then want to know how well you really do on the test data.
-    * Append the result to the `testCostList`.
-    * Finally, look at the DataFrame containing the theta parameters found for the different values of lambdas, and the cost calculated on the test set (code to make it is given below). What do you see?
-
-    Hints:
-    * Why alpha = 0.01 and not 0.2 like before? The gradient is now a vector of 20,512 numbers, and each step moves *all* of them. A step size that felt fine in 8 dimensions is reckless in 20,512: a small alpha keeps the walk under control (you can try 0.2 and see that on this data GD still converges -- the interesting failure mode here is not divergence but **memorisation**, see below).
-    * Watch the training cost at lambda = 0: with 20,512 genes and only 240 training samples, an unregularised model reaches (near-)zero training cost -- it has enough parameters to simply *remember* the training set. The question is what that does to the test cost.
-    * The first time you run this it will take a minute or two. That is normal: you are now doing real (well, small) machine learning.
-    * If you get stuck on a step, ask a question or look at the answers to see how to do that step.
+    * The code below loads the expression data (`TCGA_data/TCGA_LUAD_LUSC_expression_log2rsem.npz`): a matrix of **994 samples x 20,512 genes** (samples in rows, genes in columns; all LUAD + LUSC samples). Unit of expression data: log2(RSEM+1). Labels: LUSC = 1, LUAD = 0.
+    * Split into 80% train / 20% test (stratified by class). Call the results `trainTCGA`, `yTrainTCGA`, `testTCGA` and `yTestTCGA`.
+    * **Standardise** the features (z-score per gene) with the `z_score_normalize` function in the code below. Compute the mean/SD **on the training part only** and apply them to both parts (this is proper ML hygiene: the test set should stay "unseen").
     """)
     return
 
 
 @app.cell
 def _(Path, np, tcgaClinical):
-    # everyone gets the same subset and split
-    rng = np.random.default_rng(42)
-
     tcgaExpr = np.load(Path(__file__).parent / "TCGA_data" / "TCGA_LUAD_LUSC_expression_log2rsem.npz", allow_pickle=True)
     exprData = tcgaExpr["expression"]            # samples x genes
     exprSampleIds = tcgaExpr["sample_ids"]
@@ -464,14 +445,47 @@ def _(Path, np, tcgaClinical):
     yAll = np.array([1 if t == "LUSC" else 0 for t in exprClin["cancer_type"]], dtype=float)[:, np.newaxis]
     print("class balance:", np.bincount(np.ravel(yAll).astype(int)))
 
-    # z-score using TRAIN-only statistics
-    # Hint: genes with ZERO variance in the training part are completely
-    # uninformative for this classification problem (and dividing by their
-    # standard deviation would blow up the z-scores). Consider dropping them
-    # before z-scoring - and print how many you dropped, so the filter is
-    # transparent.
+    # a balanced subset of 300 samples (150 LUAD + 150 LUSC), the same for everyone (seeded).
+    # Rows 0-149 of Xsub are LUAD, rows 150-299 are LUSC.
+    rng = np.random.default_rng(42)
+    idxLuad = np.where(np.ravel(yAll == 0))[0]
+    idxLusc = np.where(np.ravel(yAll == 1))[0]
+    sel = np.r_[rng.choice(idxLuad, 150, replace=False), rng.choice(idxLusc, 150, replace=False)]
+    Xsub, ysub = exprData[sel], yAll[sel]
+    print("subset:", Xsub.shape)
+
+
+    def z_score_normalize(features):
+        """Z-score every column (gene): subtract its mean, divide by its standard deviation.
+        Returns [transformed_features, feature_means, feature_std]."""
+        feature_means = np.mean(features, axis=0, keepdims=True)
+        feature_std = np.std(features, axis=0, keepdims=True)
+        feature_std[feature_std == 0] = 1  # a gene that never changes would give a division by zero
+        transformed_features = (features - feature_means) / feature_std
+        return [transformed_features, feature_means, feature_std]
+
     # Your answer here
     return testTCGA, trainTCGA, yTestTCGA, yTrainTCGA
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Part 2: train for different values of lambda
+
+    * Make a list of the lambda values to train on (`lambdaValues`; **use lambda values of 0, 0.1, 1, 10, 100, 1000 and 10000**), an empty list to store the test cost in (`testCostList`), and a list for the final thetas after gradient descent (`finalThetaList`).
+    * Now make a `for`-loop that loops over the different `lambdaValues`.
+    * In that loop, make another loop that performs 300 gradient descent steps with an alpha of **0.01** on `trainTCGA`.
+    * After that's done, calculate the cost on `testTCGA` **without regularisation (lambda of 0)**. Remember: you don't use the regularisation parameter in the final predictions, because you use it _during training_ to prevent overfitting, and then want to know how well you really do on the test data.
+    * Append the result to the `testCostList`.
+    * Finally, look at the DataFrame containing the theta parameters found for the different values of lambdas, and the cost calculated on the test set (code to make it is given below). What do you see?
+
+    Hints:
+    * With 20,512 genes and only 240 training samples, lambda = 0 lets the model memorise the training set. What happens to the test cost?
+    * The first time you run this it will take a minute or two. That is normal: you are now doing real (well, small) machine learning.
+    * If you get stuck on a step, ask a question or look at the answers to see how to do that step.
+    """)
+    return
 
 
 @app.cell
@@ -496,18 +510,15 @@ def _(
 ):
     # code to make a table and a plot of the results (given to you)
     assert np.isfinite(np.ravel(np.array(testCostList))).all(), 'non-finite test cost detected - if your table/plot looks broken, try a smaller alpha (e.g. 0.001)'
-    finalThetas = [np.ravel(elem) for elem in finalThetaList]
-    dataFrame = pd.DataFrame(np.c_[np.vstack(finalThetas), np.array(testCostList)])
-    columnNames = ['theta_' + str(elem) for elem in list(range(len(startThetas)))]
-    columnNames.append('testSetCost')
-    dataFrame.columns = columnNames
-    dataFrame.set_index(lambdaValues, inplace=True)
+    # train and test cost (both without regularisation) for every lambda, then all thetas
+    trainCostList = [costFuncLogReg(thetas.copy(), trainTCGA, yTrainTCGA, lambda_=0) for thetas in finalThetaList]
+    finalThetas = np.vstack([np.ravel(elem) for elem in finalThetaList])
+    dataFrame = pd.DataFrame(finalThetas, index=lambdaValues,
+                             columns=["theta_" + str(i) for i in range(finalThetas.shape[1])])
+    dataFrame.insert(0, "test_cost", np.ravel(testCostList))
+    dataFrame.insert(0, "train_cost", np.ravel(trainCostList))
+    dataFrame.index.name = "lambda"
     display(dataFrame)
-    trainCostList = []
-    # and the performance curve on train vs test across regularisation values:
-    for lambda_ in lambdaValues:
-        idx = np.where(lambdaValues == lambda_)[0][0]
-        trainCostList.append(costFuncLogReg(finalThetaList[idx].copy(), trainTCGA, yTrainTCGA, lambda_=0))
     _fig, _ax = plt.subplots(figsize=(8, 5))
     _ax.plot(lambdaValues, trainCostList, 'o-', label='train cost')
     _ax.plot(lambdaValues, testCostList, 's-', label='test cost')
@@ -536,7 +547,7 @@ def _(mo):
 
 @app.cell
 def _(Path, display, pd, plt):
-    # results of the slower L-BFGS fit across the same lambda grid (precomputed by the course team)
+    # results of the slower L-BFGS fit across the same lambda grid
     precomputed = pd.read_csv(Path(__file__).parent / "TCGA_data" / "TCGA_LUAD_LUSC_student_path_precomputed.csv")
     display(precomputed[['lambda', 'bfgs_train_cost', 'bfgs_test_cost', 'bfgs_test_acc']].round(4))
     _fig, _ax = plt.subplots(figsize=(8, 5))
@@ -556,20 +567,34 @@ def _(mo):
     mo.md(r"""
     ## ...and now the modern way: scikit-learn
 
-    Remember the opening line of this practical? *"Modern libraries take care of a LOT of heavy lifting for you."* Let's prove it. Use `sklearn.linear_model.LogisticRegression` with `solver="liblinear"` and `l1_ratio=1` (the modern spelling of L1 regularisation -- the old `penalty="l1"` argument is deprecated in sklearn >= 1.8 and removed in 1.10), `random_state=42`, and loop over a grid of inverse-regularisation values $C \in [10^{-4}, 10^{-3}, 10^{-2}, 10^{-1}, 1, 10, 100]$ (note: sklearn's $C$ is the *inverse* of $\lambda$ -- large $C$ = little regularisation). Record the train and test accuracy (and the test cost via `sklearn.metrics.log_loss`) for each $C$.
+    Remember the opening line of this practical? *"Modern libraries take care of a LOT of heavy lifting for you."* So how would all of the above look in scikit-learn? You don't have to write anything here: read the code below, run it, and look at the results.
 
-    Your job:
-
-    * Make the list `CValues`, and lists `trainAccList`, `testAccList`, `testLogLossList`.
-    * Loop over the `CValues`; for each, fit a `LogisticRegression` on `trainTCGA` and evaluate on both parts.
-    * Use `display()` on a small DataFrame (code given below) and make a plot of train/test accuracy vs $C$ (code given below). Which $C$ performs best on the test set?
+    The code fits `sklearn.linear_model.LogisticRegression` for a range of values of $C$. Note that sklearn's $C$ is the *inverse* of $\lambda$: a large $C$ means little regularisation. For each $C$ it records the train and test accuracy, and the test cost (`log_loss`). Which $C$ performs best on the test set?
     """)
     return
 
 
 @app.cell
-def _():
-    # Your answer here
+def _(np, testTCGA, trainTCGA, yTestTCGA, yTrainTCGA):
+    # scikit-learn version of the above: just read and run this
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import log_loss
+
+    CValues = [1e-4, 1e-3, 1e-2, 1e-1, 1, 10, 100]  # C = 1/lambda: small C = strong regularisation
+    trainAccList, testAccList, testLogLossList = [], [], []
+    for C in CValues:
+        # l1_ratio=1 means L1 regularisation: it pushes the weights of most genes to exactly 0
+        clf = LogisticRegression(solver="liblinear", l1_ratio=1, C=C, random_state=42, max_iter=500)
+        clf.fit(trainTCGA, np.ravel(yTrainTCGA))  # this one line replaces our whole gradient descent loop
+        trainAccList.append(clf.score(trainTCGA, np.ravel(yTrainTCGA)))  # accuracy on the training set
+        testAccList.append(clf.score(testTCGA, np.ravel(yTestTCGA)))  # accuracy on the test set
+        # test cost: the same logistic cost function we wrote ourselves, called log_loss in sklearn
+        testLogLossList.append(log_loss(np.ravel(yTestTCGA), clf.predict_proba(testTCGA)[:, 1]))
+
+    # refit the model with the best test accuracy; we use it for the ROC curve below
+    bestC = CValues[int(np.argmax(testAccList))]
+    bestClf = LogisticRegression(solver="liblinear", l1_ratio=1, C=bestC, random_state=42, max_iter=500).fit(
+        trainTCGA, np.ravel(yTrainTCGA))
     return CValues, bestC, bestClf, testAccList, testLogLossList, trainAccList
 
 
