@@ -71,6 +71,11 @@ override-dependencies = [
 # need a Rust toolchain; 48.x still ships universal2 wheels.
 constraint-dependencies = [
   "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  # Typing-only deps (pandas-plink -> pandera[mypy]) must match the numpy the
+  # override picks, or pip (conda path) can't resolve requirements_conda.txt.
+  "numpy-typing-compat==20251206.2.3; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "numpy-typing-compat==20251206.1.25; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "pandas-stubs<2.3.3.251201; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
 # Lock must contain installable wheels for every student platform (incl.
 # Intel Macs, which PyTorch dropped after 2.2.2).

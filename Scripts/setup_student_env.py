@@ -25,7 +25,8 @@ What it does:
    idempotent: create when absent, update --prune when present).
 3. Registers the bmlb2627 Jupyter kernel with KERAS_BACKEND=torch baked in
    (a bare `import keras` fails without it - no tensorflow is installed).
-4. Installs nbdev git/Jupyter hooks (clean diffs, notebook merge driver).
+4. (nbdev git hooks are NOT installed for students: their git drivers live only
+   inside the env, so `git diff`/merges in a normal terminal would fail.)
 5. GPU detection and device report:
    - Apple Silicon (darwin/arm64): MPS is already in the stock wheel -
      verifies it and reports "GPU (MPS) ready", nothing to install.
@@ -342,33 +343,47 @@ def register_kernel(python: str | None = None) -> None:
     print("      done - select the 'Python 3.11 (bmlb2627)' kernel in JupyterLab.\n")
 
 
-def install_nbdev_hooks(python: str | None = None) -> None:
-    """nbdev-install-hooks: auto-clean notebooks on save + human-readable merge driver."""
-    print("[5/6] Installing nbdev git/Jupyter hooks (clean diffs, notebook merge driver)...")
-    # nbdev's console script is `nbdev-install-hooks` (nbdev 3) / `nbdev_install_hooks`
-    # (nbdev 2); look next to the env's interpreter first, then on PATH.
-    env_bin = os.path.dirname(python or sys.executable)
-    names = ("nbdev-install-hooks", "nbdev_install_hooks")
-    exe = next(
-        (
-            p
-            for n in names
-            for p in (shutil.which(n, path=env_bin), which(n))
-            if p
-        ),
-        None,
-    )
-    if exe is None:
-        print("      nbdev-install-hooks not found - skipping (hooks are optional).\n")
+def undo_nbdev_hooks() -> None:
+    """Undo nbdev git hooks that an earlier version of this setup installed.
+
+    Their diff/merge drivers (nbdev-diff-driver, nbdev-merge) and the post-merge
+    hook (nbdev-trust) exist only inside the course env, so in a normal terminal
+    `git diff` died on every changed notebook. Restores the committed
+    .gitconfig/.gitattributes and drops the local include of ../.gitconfig.
+    """
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if not os.path.isdir(os.path.join(repo, ".git")) or not which("git"):
         return
-    if not os.path.isdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".git")):
-        print("      not a git checkout (ZIP download?) - skipping (hooks are optional).\n")
-        return
-    r = run([exe], check=False)
-    if r.returncode != 0:
-        print("      hook installation reported a problem - see output above; continuing anyway.\n")
-    else:
-        print("      done.\n")
+    git = ["git", "-C", repo]
+    fixed = []
+    inc = subprocess.run([*git, "config", "--local", "--get-all", "include.path"],
+                         capture_output=True, text=True).stdout.split()
+    if "../.gitconfig" in inc:
+        subprocess.run([*git, "config", "--local", "--unset-all", "include.path", r"^\.\./\.gitconfig$"],
+                       capture_output=True)
+        fixed.append("git include.path")
+    for name in (".gitconfig", ".gitattributes"):
+        path = os.path.join(repo, name)
+        try:
+            with open(path, encoding="utf-8") as f:
+                txt = f.read()
+        except OSError:
+            continue
+        modified = subprocess.run([*git, "diff", "--no-ext-diff", "--quiet", "--", name]).returncode == 1
+        if modified and "jupyternotebook" in txt:
+            subprocess.run([*git, "checkout", "--", name], capture_output=True)
+            fixed.append(name)
+    hook = os.path.join(repo, ".git", "hooks", "post-merge")
+    try:
+        with open(hook, encoding="utf-8") as f:
+            is_nbdev = f.read().strip() == "#!/bin/bash\nnbdev-trust"
+        if is_nbdev:
+            os.remove(hook)
+            fixed.append("post-merge hook")
+    except OSError:
+        pass
+    if fixed:
+        print(f"      removed nbdev git hooks from an earlier setup ({', '.join(fixed)}).\n")
 
 
 def detect_device() -> tuple[str, dict]:
@@ -561,7 +576,7 @@ def verify_stack() -> None:
     # it for notebooks, so set it here too for the in-process check.
     os.environ.setdefault("KERAS_BACKEND", "torch")
     os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
-    print("[6/6] Device report (what keras will use):")
+    print("[5/6] Device report (what keras will use):")
     try:
         import torch  # type: ignore
 
@@ -570,7 +585,7 @@ def verify_stack() -> None:
         if cuda:
             print(f"      device: CUDA - {torch.cuda.get_device_name(0)}")
         elif mps:
-            print("      device: MPS (Apple Silicon GPU)")
+            print("      device: MPS (Mac GPU)")
         else:
             print("      device: CPU")
         print(f"      torch {torch.__version__}, cuda build: {torch.version.cuda or 'none'}")
@@ -578,10 +593,10 @@ def verify_stack() -> None:
             import keras  # type: ignore
 
             print(f"      keras {keras.__version__}, backend: {keras.backend.backend()}")
-        except ImportError:
-            print("      keras not importable - check the env (KERAS_BACKEND=torch)")
-    except ImportError:
-        print("      torch not importable - did you run the bootstrap first?")
+        except Exception as e:  # report any failure, never crash setup
+            print(f"      keras NOT importable ({type(e).__name__}: {e}) - send this output to the teacher")
+    except Exception as e:
+        print(f"      torch NOT importable ({type(e).__name__}: {e}) - send this output to the teacher")
     try:
         import pydot  # type: ignore
 
@@ -744,7 +759,7 @@ def main() -> None:
     python = ensure_env(ci)
     register_kernel(python)
     check_windows_paths(python)
-    install_nbdev_hooks(python)
+    undo_nbdev_hooks()
     device, info = detect_device()
     print(f"[GPU] detection: {device} ({info})\n")
     if device == "mps":

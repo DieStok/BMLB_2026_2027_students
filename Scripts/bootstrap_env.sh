@@ -101,7 +101,14 @@ echo "=== Bootstrap complete. ==="
 echo "Start JupyterLab (from this folder) with:"
 echo "    bash Scripts/start_jupyter.sh"
 echo "and pick the 'Python 3.11 (bmlb2627)' kernel."
-if [ "${BMLB_ENV_PATH:-}" != "conda" ] && ! PATH="$ORIG_PATH" command -v uv >/dev/null 2>&1; then
+# Was uv on the PATH this terminal started with? (Scan the dirs: bash 3.2's
+# `command -v` answers from its hash table and ignores a temporary PATH.)
+uv_on_orig_path() {
+  local IFS=:
+  for d in $ORIG_PATH; do [ -n "$d" ] && [ -x "$d/uv" ] && return 0; done
+  return 1
+}
+if [ "${BMLB_ENV_PATH:-}" != "conda" ] && ! uv_on_orig_path; then
   echo ""
   echo "NOTE: uv was just installed (at $(command -v uv || echo '~/.local/bin/uv')), but THIS terminal"
   echo "      does not know it yet. Close this window and open a NEW terminal before typing"

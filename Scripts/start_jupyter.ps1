@@ -58,7 +58,7 @@ function Find-CondaEnv {
 }
 
 $Marker = ""
-if (Test-Path ".bmlb_env") { $Marker = (Get-Content ".bmlb_env" -TotalCount 1) }
+if (Test-Path ".bmlb_env") { $Marker = [string](Get-Content ".bmlb_env" -TotalCount 1) }
 
 $WantConda = $Marker.StartsWith("conda:") -or ($env:BMLB_ENV_PATH -eq "conda")
 if ($WantConda) {

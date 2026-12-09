@@ -105,7 +105,7 @@ build).
 Verify the launcher you downloaded before running it (they execute third-party
 installers with admin rights):
 ```
-Scripts/bootstrap_env.sh   — f913521a4f6b00fd05d3af39ab75fdf4b0caa1a6e5d327170834420bab39d9f3
+Scripts/bootstrap_env.sh   — a3eb537214433a93d8e7317a23cd17b787fc3332adce7d3df1904c14504f9e1f
 Scripts/bootstrap_env.ps1  — a26f679ef22debe3b9282e7f62c4fd9823b1d28a9f869a1e0e0161e25d0a0b78
 ```
 macOS: `shasum -a 256 Scripts/bootstrap_env.sh` · Linux: `sha256sum` ·
