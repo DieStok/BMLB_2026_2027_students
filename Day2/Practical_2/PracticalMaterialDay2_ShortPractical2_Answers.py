@@ -432,7 +432,7 @@ def _(mo):
 
     ### Part 1: set everything up
 
-    * The code below loads the expression data (`TCGA_data/TCGA_LUAD_LUSC_expression_log2rsem.npz`): a matrix of **994 samples x 20,512 genes** (samples in rows, genes in columns; all LUAD + LUSC samples). Unit of expression data: log2(RSEM+1). Labels: LUSC = 1, LUAD = 0.
+    * The code below loads the expression data (`TCGA_data/TCGA_LUAD_LUSC_expression_log2rsem.npz`): a matrix of **994 samples x 20,512 genes** (all LUAD + LUSC samples). Unit of expression data: log2(RSEM+1). Labels: LUSC = 1, LUAD = 0.
     * Split into 80% train / 20% test (stratified by class). Call the results `trainTCGA`, `yTrainTCGA`, `testTCGA` and `yTestTCGA`.
     * **Standardise** the features (z-score per gene) with the `z_score_normalize` function in the code below. Compute the mean/SD **on the training part only** and apply them to both parts (this is proper ML hygiene: the test set should stay "unseen").
     """)
