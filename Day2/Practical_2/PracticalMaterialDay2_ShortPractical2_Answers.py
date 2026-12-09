@@ -272,11 +272,9 @@ def _(mo):
 
     We will be looking at two tumor types: **LUAD** and **LUSC**.
 
-    **Lung adenocarcinoma (LUAD)** is the most common subtype of lung cancer (about 40% of non-small-cell lung cancers, NSCLC). It arises from the glandular cells that line the small airways and the alveoli, and it typically presents as a peripheral nodule -- often found *incidentally* on imaging of an asymptomatic patient. This is also the subtype most frequently seen in never-smokers, and it has a more balanced sex ratio than the other lung cancer subtypes. Genomically, LUAD is defined by its druggable driver mutations: *EGFR*, *KRAS*, ALK fusions, and rarer alterations in *ROS1*, *BRAF*, *MET* and *RET*. This is why clinical treatment has shifted towards targeted therapies for this subtype. Its 5-year survival ranges from roughly 70--90% for stage I disease down to ~5% for stage IV.
+    **Lung adenocarcinoma (LUAD)** is the most common lung cancer subtype (~40% of non-small-cell lung cancers). It arises from glandular cells in the small airways, is the subtype most often seen in never-smokers, and is driven by often druggable mutations such as EGFR, KRAS and ALK fusions.
 
-    **Lung squamous cell carcinoma (LUSC)** is the second most common subtype (about 25--30% of NSCLC). It arises from squamous metaplasia of the bronchial epithelium, is strongly associated with smoking, and is much more common in men. The tumors tend to be centrally located, can cavitate, and often present with symptoms (cough, hemoptysis, airway obstruction) -- which means they are frequently diagnosed at a later stage than LUAD. The mutational landscape is dominated by *TP53* (almost ubiquitous), *CDKN2A* loss, amplifications of *SOX2* and *PIK3CA*, and *NFE2L2/KEAP1* pathway alterations; there are far fewer actionable targets than in LUAD.
-
-    Histologically the two are easy to tell apart under the microscope (keratin pearls in LUSC versus glandular/acinar patterns in LUAD), and pathologists confirm the diagnosis with immunohistochemistry: p40/p63 and CK5/6 for squamous, TTF-1 and Napsin A for adenocarcinoma. As you will see, the *gene-expression* signal also separates the two quite cleanly -- which is exactly what we are going to exploit with our classifier.
+    **Lung squamous cell carcinoma (LUSC)** is the second most common subtype (~25–30%). It arises from the bronchial lining, is strongly linked to smoking, and has far fewer treatable mutations (TP53 is almost always mutated).
 
     However, before we do that, a word: the secret in ML is that once you have your dataset and your labels, applying most (classical) ML algorithms is very easy. It hasn't been easy for you so far because you are doing everything yourself, but as we will see later, modern libraries take care of a LOT of heavy lifting for you. The devil is in getting the dataset in a proper format. So let's see what the annotations for these samples are like. That is: their clinical metadata.
     """)
@@ -288,14 +286,12 @@ def _(mo):
     mo.md(r"""
     ## Let's use some exploratory data analysis
 
-    Below, you will find interactive visualisations of the samples in this dataset. Load in the data and answer the following questions. Some you can answer by simply clicking through the interactive report and plots; for others you will have to write a little bit of code. Both are important skills!
+    Before you train any model, look at your data. Run the cell below to load the clinical metadata of these samples, then answer the two questions below (one or two lines of code each):
 
-    **Warm-up questions (the clinical metadata):**
+    1. **Missing data.** Which columns have missing values, and how many? Is any column completely empty? What would you do with such columns before training a model, and why can't you simply feed them in? (Tip: `tcgaClinical.isna().mean()`.)
+    2. **Are the labels right?** The `histology` column holds the pathologist's tumour code (codes starting with 80.. are squamous cell carcinomas, codes 81.. and higher are adenocarcinomas). Make a `pd.crosstab` of `cancer_type` against `histology`. Is there a sample whose histology does not match its label? What would you do with it before training a classifier?
 
-    1. How many unique drugs are there in the drug table (`TCGA_data/TCGA_LUAD_LUSC_drugs.tsv`)? And: find two drug names that are almost certainly the *same* drug (think brand vs generic, or salt/name variants). Hint: look for names that differ only by a suffix.
-    2. How do the sex distributions of LUAD and LUSC compare? Does this match what you would expect from the epidemiology (think smoking)?
-    3. What is the age distribution (mean, median, range) per cancer type? Are there suspicious outliers?
-    4. Which columns have missing values, and how much? (Look at the interactive report below -- the missingness diagram!) Is any column missing *entirely* -- and what would that mean for a machine-learning pipeline? Why does missingness matter at all?
+    (Curious? A full interactive profile of the clinical metadata, made with ydata-profiling, is in [`TCGA_data/TCGA_LUAD_LUSC_ydata_report.html`](TCGA_data/TCGA_LUAD_LUSC_ydata_report.html). This is optional.)
     """)
     return
 
@@ -314,145 +310,36 @@ def _(Path, display, pd):
         )
 
     tcgaClinical = pd.read_csv(Path(__file__).parent / "TCGA_data" / "TCGA_LUAD_LUSC_clinical.tsv", sep="\t")
-    tcgaDrugs = pd.read_csv(Path(__file__).parent / "TCGA_data" / "TCGA_LUAD_LUSC_drugs.tsv", sep="\t")
     display(tcgaClinical.head())
     print("n samples:", len(tcgaClinical))
     print(tcgaClinical["cancer_type"].value_counts())
-
-    # answer
-    display(tcgaClinical.describe(include="all").T)
-    # per-type overview
-    print("--- per cancer type ---")
-    display(tcgaClinical.groupby("cancer_type")[["sex", "ajcc_stage"]].agg(lambda s: s.value_counts().to_dict()))
-    # end answer
-    return tcgaClinical, tcgaDrugs
-
-
-@app.cell
-def _(pd, tcgaDrugs):
-    # answer
-    print("unique drug names (raw):", tcgaDrugs["drug_name"].nunique())
-    print("total drug rows:", len(tcgaDrugs))
-    # same drug, different name: normalize and look for near-duplicates
-    normed = tcgaDrugs["drug_name"].str.lower().str.strip()
-    print("unique after simple normalisation:", normed.nunique())
-    # Pemetrexed vs Pemetrexed Disodium; Vinorelbine vs Vinorelbine Tartrate; etc.
-    from IPython.display import display as _d
-    print("candidates (share the same root word):")
-    roots = normed.str.replace(r"( disodium| tartrate| hydrochloride| sodium| hcl)$", "", regex=True)
-    _d(pd.DataFrame({"drug_name": tcgaDrugs["drug_name"], "root": roots}).drop_duplicates("root").sort_values("root").head(15))
-    # end answer
-    return
-
-
-@app.cell
-def _(display, pd, tcgaClinical):
-    # answer
-    display(pd.crosstab(tcgaClinical["cancer_type"], tcgaClinical["sex"]))
-    # LUAD is close to balanced (slight female excess); LUSC is ~2.8:1 male - smoking epidemiology
-    # end answer
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    The report below is a full interactive profile of the clinical metadata (generated with ydata-profiling). Click through the tabs: **Overview**, **Variables**, **Missingness**, **Interactions**. Use it to answer question 4 (and to double-check your other answers).
-
-    **[Open the full interactive report in a new tab](TCGA_data/TCGA_LUAD_LUSC_ydata_report.html)** (large file — it may take a moment to load).
-    """)
-    return
-
-
-@app.cell
-def _(Path, display):
-    # the full interactive profile report (open it in a new tab, or scroll within the frame)
-    from IPython.display import IFrame
-    display(IFrame(str(Path(__file__).parent / "TCGA_data" / "TCGA_LUAD_LUSC_ydata_report.html"), width=1000, height=600))
-    print('Full report (opens separately): TCGA_data/TCGA_LUAD_LUSC_ydata_report.html')
-    return
+    return (tcgaClinical,)
 
 
 @app.cell
 def _(tcgaClinical):
     # answer
-    import numpy as _np
-    age = _np.asarray(tcgaClinical["age_at_diagnosis"], dtype=float)
-    print("age all:", "mean %.1f median %.0f min %.0f max %.0f" % (_np.nanmean(age), _np.nanmedian(age), _np.nanmin(age), _np.nanmax(age)))
-    for t in ("LUAD", "LUSC"):
-        a = _np.asarray(tcgaClinical.loc[tcgaClinical["cancer_type"] == t, "age_at_diagnosis"], dtype=float)
-        print(f"age {t}: mean {_np.nanmean(a):.1f} median {_np.nanmedian(a):.0f} range {_np.nanmin(a):.0f}-{_np.nanmax(a):.0f}")
-    # missingness
-    print("\nmissingness per column (top):")
-    print(tcgaClinical.isna().sum().sort_values(ascending=False).head(8))
+    # Q1: fraction of missing values per column (top 10)
+    print(tcgaClinical.isna().mean().sort_values(ascending=False).head(10).round(2))
+    # -> 'grade' is 100% empty: it carries no information, so drop it. The treatment/drug columns are
+    # ~67% empty and disease-free survival ~43%. Most ML algorithms cannot handle missing values at all:
+    # you have to drop such columns (or samples), or fill in (impute) values - and both choices can bias
+    # your results, especially when values are missing for a reason (e.g. no treatment recorded).
     # end answer
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    **Digging in (metadata quality -- the "dirty data" hunt):**
-
-    5. How do LUAD and LUSC differ in AJCC stage at diagnosis? Which one is diagnosed more often at stage IV? Which one has more *missing* stage annotations?
-    6. Survival annotations: the `os_status` column uses the TCGA-CDR encoding `0:LIVING` / `1:DECEASED` (why would a whole paper have been written to clean these? see Liu et al. 2018). Are there patients with `os_months <= 0`? Flag them.
-    7. What fraction of patients have a recorded treatment? Which treatment types dominate? Cross-check the `radiation_therapy` column against the `treatment_types` column -- do they agree?
-    8. Tumor mutational burden (`tmb`): do LUAD and LUSC differ? Which one is higher, and why might that be (think smoking)?
-    """)
     return
 
 
 @app.cell
 def _(display, pd, tcgaClinical):
     # answer
-    # Q5: stage at diagnosis
-    display(pd.crosstab(tcgaClinical["cancer_type"], tcgaClinical["ajcc_stage"]))
-    print("missing stage per type:", tcgaClinical.groupby("cancer_type")["ajcc_stage"].apply(lambda s: s.isna().sum()).to_dict())
-    # Q6: survival sanity
-    import numpy as _np
-    os_m = pd.to_numeric(tcgaClinical["os_months"], errors="coerce")
-    print("\nos_status counts:", tcgaClinical["os_status"].value_counts(dropna=False).to_dict())
-    print("samples with os_months <= 0:", int((os_m <= 0).sum()))
-    display(tcgaClinical.loc[os_m <= 0, ["sample_barcode", "cancer_type", "os_status", "os_months"]])
-    # end answer
-    return
-
-
-@app.cell
-def _(pd, tcgaClinical):
-    # answer
-    # Q7: treatments
-    n_tr = pd.to_numeric(tcgaClinical["n_treatments"], errors="coerce").fillna(0)
-    print("patients with >=1 treatment:", int((n_tr > 0).sum()), "/", len(tcgaClinical))
-    print(tcgaClinical["treatment_types"].value_counts().head(5))
-    print("radiation_therapy flag:", tcgaClinical["radiation_therapy"].value_counts(dropna=False).to_dict())
-    # Q8: TMB
-    tmb = pd.to_numeric(tcgaClinical["tmb"], errors="coerce")
-    print("\nTMB median:", tcgaClinical.groupby("cancer_type")["tmb"].apply(lambda s: pd.to_numeric(s, errors="coerce").median()).round(2).to_dict())
-    # end answer
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    **Strange samples (the "is anything wrong with this dataset?" hunt):**
-
-    9. Cross-check the histology column (ICD-O codes: 8070/3 = squamous cell carcinoma, 8140/3 = adenocarcinoma) against the cancer-type labels. Is there any sample whose histology does *not* match its label? Find it! What could it mean -- annotation error, mixed histology, or something else?
-    10. Barcodes: parse a TCGA barcode like `TCGA-05-4244-01` (project - tissue site - patient - sample type, where -01 = primary tumor, 05 = lung). Why do we treat these as identifying information, even though TCGA is public data? (And why do you think the TCGA-CDR paper spent effort removing *duplicate* barcodes?)
-    """)
-    return
-
-
-@app.cell
-def _(display, pd, tcgaClinical):
-    # answer
+    # Q2: does the pathologist's histology code agree with the cancer-type label?
     display(pd.crosstab(tcgaClinical["cancer_type"], tcgaClinical["histology"]))
     mismatch = tcgaClinical.loc[(tcgaClinical["cancer_type"] == "LUSC") & (tcgaClinical["histology"] == "8140/3")]
-    display(mismatch[["sample_barcode", "patient_barcode", "histology", "age_at_diagnosis", "sex", "ajcc_stage"]])
-    # -> TCGA-43-8118-01: adenocarcinoma histology in the LUSC cohort. Discuss what to do with it
-    # before training a classifier (drop? keep? it is exactly the kind of annotation problem the
-    # harmonisation papers (Liu et al. 2018; Moiso et al. 2021) document!)
+    display(mismatch[["sample_barcode", "cancer_type", "histology"]])
+    # -> TCGA-43-8118-01 is labelled LUSC, but its histology code (8140/3) says adenocarcinoma.
+    # Annotation error, or a tumour with mixed histology? Options: drop it before training, or keep it and
+    # check where it lands in the UMAP below. (Spoiler: its gene expression looks like LUSC, so here the
+    # histology code is the more likely error.)
     # end answer
     return
 
@@ -462,7 +349,11 @@ def _(mo):
     mo.md(r"""
     ## The samples we are going to classify
 
-    The interactive plots below show all 994 LUAD + LUSC samples with expression data. UMAP and PCA were computed with fixed random seeds (the code that generated them is in `generate_UMAP_PCA_and_EDA_data.ipynb` in this folder, if you are curious). **Use the dropdown to colour by different clinical variables; hover the dots** -- you should be able to answer the remaining questions by exploring:
+    The interactive plots below show all 994 LUAD + LUSC samples with expression data. UMAP and PCA were computed with fixed random seeds (the code that generated them is in `generate_UMAP_PCA_and_EDA_data.ipynb` in this folder, if you are curious). **Use the dropdown to colour by different clinical variables; hover the dots.**
+
+    3. Colour the UMAP by cancer type. Do LUAD and LUSC separate? A few samples sit in the "wrong" group: hover over some of them. What could explain them, and what does this tell you about how hard this classification task will be? (Optional: why are the two types less clearly separated in the PCA plot?)
+
+    **--> Yes: in the UMAP, LUAD and LUSC form two clearly separate groups; only about 30 of the 994 samples (~3%) sit in the other group. These could be mislabelled samples, tumours with mixed histology, or samples that contain a lot of normal tissue. So the task is easy for most samples: a good classifier should reach a high, but not perfect, accuracy. In the PCA plot the first two components explain only ~17% of the variance, so the two types overlap more there; UMAP is built to keep similar samples close together.**
     """)
     return
 
@@ -548,7 +439,7 @@ def _(mo):
     * **Subset the samples** (seeded, so everyone gets the same result): take 150 LUAD + 150 LUSC samples using `np.random.default_rng(42)`.
     * **Standardise** the features (z-score per gene) -- but compute the mean/SD **on the training part only** and apply them to both parts (this is proper ML hygiene: the test set should stay "unseen").
     * Split into 80% train / 20% test (stratified by class).
-    * Make a list of the lambda values to train on (`lambdaValues`; **use lambda values of 0, 0.01, 0.1, 0.5, 1, 5, 10 and 100**), an empty list to store the test cost in (`testCostList`), and a list for the final thetas after gradient descent (`finalThetaList`).
+    * Make a list of the lambda values to train on (`lambdaValues`; **use lambda values of 0, 0.1, 1, 10, 100, 1000 and 10000**), an empty list to store the test cost in (`testCostList`), and a list for the final thetas after gradient descent (`finalThetaList`).
     * Now make a `for`-loop that loops over the different `lambdaValues`.
     * In that loop, make another loop that performs 300 gradient descent steps with an alpha of **0.01** on `trainTCGA`.
     * After that's done, calculate the cost on `testTCGA` **without regularisation (lambda of 0)**. Remember: you don't use the regularisation parameter in the final predictions, because you use it _during training_ to prevent overfitting, and then want to know how well you really do on the test data.
@@ -630,7 +521,7 @@ def _(
     yTestTCGA,
     yTrainTCGA,
 ):
-    lambdaValues = np.array([0.0, 0.01, 0.1, 0.5, 1, 5, 10, 100])
+    lambdaValues = np.array([0.0, 0.1, 1, 10, 100, 1000, 10000])
     testCostList = []
     finalThetaList = []
     nSteps = 300
@@ -690,7 +581,9 @@ def _(mo):
     mo.md(r"""
     ## Regularised logistic regression results
 
-    If all goes well, you will see that the cost on the test set is lowest for some $\lambda > 0$: unregularised training reaches a (near-)zero training cost -- with 20,512 genes and only 240 training samples the model can happily memorise the training set -- but that memory does not transfer to the test set. Regularisation forces the model to spread its bets: penalising large parameters keeps the model from using the thousands of uninformative genes, and the test cost goes down. Isn't that grand!?
+    If all goes well, you will see that the cost on the test set first goes **down** as $\lambda$ increases, and then goes back **up** for very large $\lambda$. Without regularisation the model reaches a (near-)zero training cost -- with 20,512 genes and only 240 training samples it can simply memorise the training set -- and that memory does not fully transfer to the test set. Moderate regularisation keeps the parameters small, which gives better-calibrated predictions on the test set (a lower test cost). Too much regularisation squeezes all parameters towards zero and the model starts to underfit: train and test cost both go up.
+
+    Note that the test *accuracy* hardly changes: LUAD vs LUSC is an easy problem (remember the UMAP!), so even the unregularised model gets almost every test sample right. Regularisation matters most when you have many features and a harder problem; here you mainly see its effect in the cost.
 
     For comparison, here is what a proper optimiser (L-BFGS, the same `fmin_bfgs` you saw earlier) achieves when we let it converge on this problem -- **we ran this for you, because it takes a while** (this is also what you would use in practice rather than 300 fixed gradient steps):
     """)
@@ -845,12 +738,12 @@ def _(mo):
     * What regularisation is, and how it works (penalising large weights for parameters, thereby forcing the algorithm to focus on those that really give it a lot of _bang for its buck_ and decreasing overfitting)
     * How to implement regularisation, and how the parameter $\lambda$ affects it
     * That with many features (here: 20,512 genes!) an unregularised model will happily memorise the training set -- and why that hurts generalisation
-    * That the first 80% of any real ML project is getting the data right: exploring it, profiling it, finding the strange samples and the harmonisation problems (drug names! histology mismatches! missing values!)
+    * That the first 80% of any real ML project is getting the data right: exploring it, finding missing values and labels that do not match
     * How to make a ROC plot, and what exactly is depicted on it, as well as why we might want to compare something like ROC AUC between classifiers, rather than accuracy. Note also that ROC AUC also compares wholly unrealistic thresholds (we would never use a threshold where we just say that everyone is positive or negative, say), so more clever comparison metrics exist. Note also that the ROC AUC does not, in and of itself, say much about out-of-domain generalisation, which might be most important in the real world!
 
     ## Final words
 
-    Congratulations. You've implemented regularised logistic regression on a real omics dataset (that you explored, profiled and cleaned yourself) and made your own ROC curve. We'll now move on to multiclass logistic regression and then to neural networks!
+    Congratulations. You've implemented regularised logistic regression on a real omics dataset (that you explored yourself) and made your own ROC curve. We'll now move on to multiclass logistic regression and then to neural networks!
 
     ## Survey
 

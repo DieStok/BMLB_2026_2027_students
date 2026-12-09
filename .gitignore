@@ -41,3 +41,6 @@ Project/~$LB_Project_description_and_instruction_2025.docx
 
 # which env the bootstrap created (read by Scripts/start_jupyter.*)
 .bmlb_env
+
+# local backups of materials before larger edits (not committed)
+**/_backup_*/
