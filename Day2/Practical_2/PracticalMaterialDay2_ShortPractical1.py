@@ -193,7 +193,7 @@ def _(mo):
 
     After looking at the images, answer the following questions:
     * Why is there still a cost when all predictions are correct? How is that possible?
-    * What do you think the shape of an optimal decision boundary would look like in this case? In other words: what sort of shape would you
+    * What do you think the shape of an optimal decision boundary would look like in this case? In other words: what sort of shape would you expect, to optimally classify 2 classes, that are split exactly on some threshold in 1 feature, where everything above it is class 1, and everything below it is class 0?
     """)
     return
 

@@ -276,8 +276,9 @@ def _(mo):
 
     The below puts your function to the test. We assume that the predictedClass you made earlier (where you used 100 random normally distributed values, put them into the sigmoid, and assigned the 20% highest values as 1 and the rest as 0) are the true labels. We start from random thetas, update them by gradient descent, and look whether the predicted class indeed moves towards the actual signal (decision threshold) that is present in the data.
 
-    After looking at the images, answer the following question:
+    After looking at the images, answer the following questions:
     * Why is there still a cost when all predictions are correct? How is that possible? **--> There is still a cost because the theta parameters are not outputting exactly 1 for each positive sample, nor exactly 0 for every negative sample. However, given your decision threshold of >=0.7 --> 1 and <0.7 --> 0, they do give the correct final labels.**
+    * What do you think the shape of an optimal decision boundary would look like in this case? In other words: what sort of shape would you expect, to optimally classify 2 classes, that are split exactly on some threshold in 1 feature, where everything above it is class 1, and everything below it is class 0?
     """)
     return
 
