@@ -105,8 +105,13 @@ fi
 
 echo ""
 echo "=== Bootstrap complete. ==="
-echo "Start JupyterLab (from this folder) with:"
-echo "    bash Scripts/start_jupyter.sh"
+if [ "$OS" = "Darwin" ]; then
+  echo "Start JupyterLab: double-click 'start_jupyter.command' in the course folder,"
+  echo "or type:  ./start_jupyter.command"
+else
+  echo "Start JupyterLab (from this folder) with:"
+  echo "    bash Scripts/start_jupyter.sh"
+fi
 echo "and pick the 'Python 3.11 (bmlb2627)' kernel."
 # Was uv on the PATH this terminal started with? (Scan the dirs: bash 3.2's
 # `command -v` answers from its hash table and ignores a temporary PATH.)

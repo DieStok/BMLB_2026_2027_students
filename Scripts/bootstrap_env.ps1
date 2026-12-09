@@ -180,8 +180,8 @@ foreach ($d in ($OrigPath -split ';')) {
 }
 Write-Host ""
 Write-Host "=== Bootstrap complete. ==="
-Write-Host "Start JupyterLab (from this folder) with:"
-Write-Host "    powershell -ExecutionPolicy Bypass -File Scripts\start_jupyter.ps1" -ForegroundColor Green
+Write-Host "Start JupyterLab: double-click 'start_jupyter' in the course folder, or type:"
+Write-Host "    .\start_jupyter" -ForegroundColor Green
 Write-Host "and pick the 'Python 3.11 (bmlb2627)' kernel."
 if ($uv -and -not $UvInOrigPath -and -not $CondaPy) {
     Write-Host ""

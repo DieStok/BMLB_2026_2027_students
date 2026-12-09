@@ -79,17 +79,18 @@ will use (CUDA / MPS / CPU) and a "Setup complete" line.
 
 ### 3) Launch JupyterLab
 
-From the course folder:
+**Double-click `start_jupyter`** in the course folder
+(`start_jupyter.command` on macOS, `start_jupyter.bat` on Windows).
+Or type it in a terminal opened in the course folder:
 
-**macOS / Linux:**
-```bash
-bash Scripts/start_jupyter.sh
-```
-**Windows (PowerShell):**
-```powershell
-powershell -ExecutionPolicy Bypass -File Scripts\start_jupyter.ps1
-```
-Select the kernel **"Python 3.11 (bmlb2627)"**.
+| System | Command |
+|---|---|
+| macOS | `./start_jupyter.command` |
+| Windows (PowerShell) | `.\start_jupyter` |
+| Linux | `bash Scripts/start_jupyter.sh` |
+
+Select the kernel **"Python 3.11 (bmlb2627)"**. Stop JupyterLab with Ctrl-C
+in its terminal window.
 
 The start script finds the environment the bootstrap made (uv `.venv` or the
 conda env `bmlb2627`) and works even when `uv` is not yet known in your
@@ -105,8 +106,8 @@ build).
 Verify the launcher you downloaded before running it (they execute third-party
 installers with admin rights):
 ```
-Scripts/bootstrap_env.sh   — a59605e17004e9fb712d5847b56ce312dd030c2a023d2df6252684d105677099
-Scripts/bootstrap_env.ps1  — 5fd886e15e200c010302e6a90be92ae477cac8944e2d6888a88fee5eab927606
+Scripts/bootstrap_env.sh   — 46c601a6d66233b315a0b5a4a11dc1a1fe55c841a71080dafcf0b5ac14d3ab77
+Scripts/bootstrap_env.ps1  — 32cbd47d3bf31afed9ef76a9d1e2a5a38d799dcbbae40a5d76dfc99f12277976
 ```
 macOS: `shasum -a 256 Scripts/bootstrap_env.sh` · Linux: `sha256sum` ·
 Windows (PowerShell): `Get-FileHash Scripts/bootstrap_env.ps1 -Algorithm SHA256`.
@@ -115,26 +116,31 @@ Windows (PowerShell): `Get-FileHash Scripts/bootstrap_env.ps1 -Algorithm SHA256`
 
 ## Getting new materials (during the course)
 
-One command downloads the latest materials **without losing your own work**.
-Close PowerPoint/Word/PDF files from the course folder first (Windows).
+**Double-click `update_materials`** in the course folder
+(`update_materials.command` on macOS, `update_materials.bat` on Windows). It
+downloads the latest materials **without losing your own work**. On Windows,
+close PowerPoint/Word/PDF files from the course folder first.
 
-**macOS / Linux:**
-```bash
-bash Scripts/update_materials.sh
-```
-**Windows (PowerShell):**
-```powershell
-powershell -ExecutionPolicy Bypass -File Scripts\update_materials.ps1
-```
+Or type it in a terminal opened in the course folder:
+
+| System | Command |
+|---|---|
+| macOS | `./update_materials.command` |
+| Windows (PowerShell) | `.\update_materials` |
+| Linux | `bash Scripts/update_materials.sh` |
 
 > **First time only — if you cloned the course before 9 December 2026:**
 > you do not have the update script yet. Get just the script first (this
-> cannot conflict with your work), then run the command above:
+> cannot conflict with your work), then run it once with the long command:
 >
 > ```bash
 > git fetch
 > git checkout origin/main -- Scripts/update_materials.py Scripts/update_materials.sh Scripts/update_materials.ps1
+> bash Scripts/update_materials.sh                                        # macOS / Linux
+> powershell -ExecutionPolicy Bypass -File Scripts\update_materials.ps1   # Windows
 > ```
+>
+> After that, the double-click launchers are in your course folder.
 
 What it does with your files:
 

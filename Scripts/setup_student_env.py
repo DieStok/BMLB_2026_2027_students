@@ -734,7 +734,9 @@ def check_windows_paths(python: str | None) -> None:
 def launch_hint(python: str | None) -> str:
     """The command that starts JupyterLab for THIS install (uv .venv or conda env)."""
     if platform.system() == "Windows":
-        return "powershell -ExecutionPolicy Bypass -File Scripts\\start_jupyter.ps1"
+        return ".\\start_jupyter   (or double-click start_jupyter in the course folder)"
+    if platform.system() == "Darwin":
+        return "./start_jupyter.command   (or double-click it in Finder)"
     return "bash Scripts/start_jupyter.sh"
 
 
