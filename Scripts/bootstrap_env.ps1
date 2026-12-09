@@ -15,6 +15,13 @@ $ErrorActionPreference = "Stop"
 if ($ForwardArgs -contains "--ci") { $ci = $true }   # accept the GNU-style flag too
 $RepoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 Set-Location $RepoRoot
+# Re-run after an earlier conda install: stay on conda (the setup records the
+# env it made in .bmlb_env). An explicit BMLB_ENV_PATH always wins.
+if (-not $env:BMLB_ENV_PATH -and (Test-Path ".bmlb_env") -and
+    ([string](Get-Content ".bmlb_env" -TotalCount 1)).StartsWith("conda:")) {
+    $env:BMLB_ENV_PATH = "conda"
+    Write-Host "Earlier install used conda - updating that conda environment (set BMLB_ENV_PATH=uv to switch)."
+}
 # PATH of the terminal that launched us - used at the end to tell whether `uv`
 # will work there (winget/uv installs only reach NEW terminals).
 $OrigPath = $env:PATH

@@ -18,6 +18,13 @@ ORIG_PATH="$PATH"
 echo "=== BMLB 2026-2027 environment bootstrap ($(uname -s)) ==="
 cd "$REPO_ROOT"
 
+# Re-run after an earlier conda install: stay on conda (the setup records the
+# env it made in .bmlb_env). An explicit BMLB_ENV_PATH always wins.
+if [ -z "${BMLB_ENV_PATH:-}" ] && [ -f .bmlb_env ] && head -n1 .bmlb_env | grep -q '^conda:'; then
+  export BMLB_ENV_PATH=conda
+  echo "Earlier install used conda - updating that conda environment (set BMLB_ENV_PATH=uv to switch)."
+fi
+
 OS="$(uname -s)"
 case "$OS" in
   Darwin)

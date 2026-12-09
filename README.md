@@ -105,8 +105,8 @@ build).
 Verify the launcher you downloaded before running it (they execute third-party
 installers with admin rights):
 ```
-Scripts/bootstrap_env.sh   — a3eb537214433a93d8e7317a23cd17b787fc3332adce7d3df1904c14504f9e1f
-Scripts/bootstrap_env.ps1  — a26f679ef22debe3b9282e7f62c4fd9823b1d28a9f869a1e0e0161e25d0a0b78
+Scripts/bootstrap_env.sh   — a59605e17004e9fb712d5847b56ce312dd030c2a023d2df6252684d105677099
+Scripts/bootstrap_env.ps1  — 5fd886e15e200c010302e6a90be92ae477cac8944e2d6888a88fee5eab927606
 ```
 macOS: `shasum -a 256 Scripts/bootstrap_env.sh` · Linux: `sha256sum` ·
 Windows (PowerShell): `Get-FileHash Scripts/bootstrap_env.ps1 -Algorithm SHA256`.
@@ -178,6 +178,8 @@ BMLB_ENV_PATH=conda bash Scripts/bootstrap_env.sh     # macOS / Linux
 # or set the env var in PowerShell, then run the .ps1
 ```
 This creates/updates the `bmlb2627` env from `course_conda_environment.yaml`.
+Re-running the bootstrap later remembers this choice: it updates the conda env
+again without the variable.
 On Windows: `$env:BMLB_ENV_PATH = "conda"` in PowerShell, then run the `.ps1`.
 Start JupyterLab with the same start script as above (it detects the conda
 env), or `conda activate bmlb2627` then `jupyter lab` — **not** `uv run`.
