@@ -44,3 +44,7 @@ Project/~$LB_Project_description_and_instruction_2025.docx
 
 # local backups of materials before larger edits (not committed)
 **/_backup_*/
+
+# update_materials.py: students' own versions of updated files + safety copies
+*_mine_*
+_backup_update_materials/

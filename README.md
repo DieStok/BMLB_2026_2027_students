@@ -113,33 +113,60 @@ Windows (PowerShell): `Get-FileHash Scripts/bootstrap_env.ps1 -Algorithm SHA256`
 
 ---
 
-## Updating later (if the environment files change)
+## Getting new materials (during the course)
 
-**Git users** — pull the latest materials while keeping your work.
-Close Word/PowerPoint files from the course folder first (open files block git
-on Windows).
+One command downloads the latest materials **without losing your own work**.
+Close PowerPoint/Word/PDF files from the course folder first (Windows).
 
-macOS / Linux (bash/zsh):
+**macOS / Linux:**
 ```bash
-git stash push -u -m "my-lab-work-$(date +%F)"
-git pull --rebase
-git stash pop
+bash Scripts/update_materials.sh
 ```
-Windows (PowerShell):
+**Windows (PowerShell):**
 ```powershell
-git stash push -u -m "my-lab-work-$(Get-Date -Format yyyy-MM-dd)"
+powershell -ExecutionPolicy Bypass -File Scripts\update_materials.ps1
+```
+
+> **First time only — if you cloned the course before 9 December 2026:**
+> you do not have the update script yet. Get just the script first (this
+> cannot conflict with your work), then run the command above:
+>
+> ```bash
+> git fetch
+> git checkout origin/main -- Scripts/update_materials.py Scripts/update_materials.sh Scripts/update_materials.ps1
+> ```
+
+What it does with your files:
+
+- Files you changed that the teacher did **not** change stay exactly as they are.
+- A file you changed that the teacher **also** updated (e.g. a PDF you
+  annotated, a notebook you worked in): your version is saved next to it as
+  `<name>_mine_<date>.<ext>`, and the original name gets the teacher's new
+  version. The script lists these files at the end.
+- A file you created with the same name as a new course file is renamed the
+  same way.
+- A course file you deleted comes back. Tip: to get a fresh copy of a
+  notebook, delete it (or rename it) and run the update.
+- A safety copy of everything you changed is put in `_backup_update_materials/`.
+- If the environment files changed, it tells you to re-run the setup once.
+
+Add `--dry-run` to only see what would happen. Tip: annotate or work in your
+own copy (e.g. `Day1_3_mynotes.pdf`) and nothing ever needs renaming.
+
+**ZIP users** — re-download the ZIP (back up your edited files first), then
+re-run the bootstrap.
+
+<details>
+<summary>Manual alternative (only if the script does not work)</summary>
+
+```bash
+git stash push -u -m "my-lab-work"
 git pull --rebase
 git stash pop
 ```
 If `git stash pop` reports a conflict, your work is still safe in the stash
 (`git stash list`) — ask the teacher.
-Then re-run the bootstrap once to update the environment:
-```bash
-bash Scripts/bootstrap_env.sh        # or the PowerShell command on Windows
-```
-
-**ZIP users** — re-download the ZIP (back up your edited `.ipynb` files
-first), then re-run the bootstrap.
+</details>
 
 ---
 
