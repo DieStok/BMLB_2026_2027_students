@@ -271,8 +271,11 @@ def build_plan(g: Git, plan: Plan, upstream: str, date: str, stamp: str) -> None
         res = g.run("cat-file", "--filters", f"{upstream}:{p}", check=False)
         if res.returncode != 0:
             return False
-        with open(p, "rb") as fh:
-            return fh.read() == res.stdout
+        try:
+            with open(p, "rb") as fh:
+                return fh.read() == res.stdout
+        except OSError:  # e.g. open in another program on Windows: check_locks reports it
+            return False
 
     def park(p: str) -> None:  # same content as the new version: nothing to keep apart
         plan.identical.append((p, f"{BACKUP_ROOT}/{stamp}/_identical_to_new_version/{p}"))
