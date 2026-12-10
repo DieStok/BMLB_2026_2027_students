@@ -274,7 +274,7 @@ def _(mo):
     In the code cell below, you've been given working examples of the regression hypothesis functions you've been working with. Your job is to make just one function `linAlgRegHypothesis(data, thetas)` that can perform linear regression for any number of features, using linear algebra . To do this, remember the following:
     * You can just prepend 1 to a feature vector to make the multiplication of a theta-vector with those features incredibly straightforward.
     * You don't need to loop: you can just calculate all predicted values at once using matrix-vector multiplication.
-    * Use `np.array(normalisedFeaturesHP.loc[:, ["xtoPower1", "xtoPower2"]])` for testing. You'll probably have to use the transpose function.
+    * Use `normalisedFeaturesHP` for testing.
     * To add a column of ones to a feature matrix, use `np.c_[arrayOfOnes, featureArrayOrMatrix]` They should of course have the same length (number of rows).
 
     If you have trouble grappling with numpy, read [this](https://numpy.org/doc/stable/user/absolute_beginners.html) and use [the numpy documentation](https://numpy.org/doc/stable/reference/index.html).
@@ -349,7 +349,8 @@ def _(mo):
 
     Hints:
 
-    * Make sure that the shape of the predictions made with `linAlgRegHypothesis` and of `y` are the same when subtracting. i.e. make them both row-vectors or column-vectors. To make the predictions a column vector, use `np.reshape(predictions, (len(predictions), 1)`.
+    * Make sure that the shape of the predictions made with `linAlgRegHypothesis` and of `y` are the same when subtracting. i.e. make them both row-vectors or column-vectors. To make the predictions a column vector, use `np.reshape(predictions, (len(predictions), 1))`.
+    * If you need to transpose, use the `.T` function.
     """)
     return
 
