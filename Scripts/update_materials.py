@@ -33,6 +33,7 @@ import argparse
 import contextlib
 import datetime as _dt
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -124,14 +125,15 @@ class Git:
             self.run("checkout", commit, "--", *part)
 
 
+def parse_git_version(txt: str) -> tuple[int, ...]:
+    """'git version 2.51.0', '... 2.45.1.windows.1', '... 2.39.5 (Apple Git-154)' -> (2, 51, 0) etc.
+    Returns () if no version number is found."""
+    m = re.search(r"(\d+(?:\.\d+)+)", txt)
+    return tuple(int(n) for n in m.group(1).split(".")) if m else ()
+
+
 def git_version(g: Git) -> tuple[int, ...]:
-    txt = g.out("--version")  # "git version 2.51.0" / "git version 2.45.1.windows.1"
-    nums = []
-    for part in txt.split()[-1].split("."):
-        if not part.isdigit():
-            break
-        nums.append(int(part))
-    return tuple(nums)
+    return parse_git_version(g.out("--version"))
 
 
 # ------------------------------------------------------------------- helpers
@@ -318,7 +320,7 @@ def preflight(g: Git, repo: Path) -> None:
             "the teacher to help you switch to a git clone."
         )
     v = git_version(g)
-    if v < MIN_GIT:
+    if v and v < MIN_GIT:  # () = unrecognised format: don't block on it
         raise UpdateError(
             f"Your git is too old ({'.'.join(map(str, v))}); please install a newer git (README step 1)."
         )
