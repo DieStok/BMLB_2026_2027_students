@@ -1,6 +1,33 @@
 # Note on how to read this:
 This is a completely delineated list of all content covered in the lectures and coding labs. It may look daunting, but if you understand the lecture materials, can explain how, e.g. gradient descent for multivariate linear regression and K-means clustering and PCA works step-by-step, you are probably quite close to getting a good grade. Note that all lecture content can be on the exam, as can (the logic/pseudocode of) implementations, as can be scikit-learn pipelines (to the extent covered in the lectures on Day 6 and the Project). 
 
+# Day 0
+
+## <lecture_0 (the current state of AI)> 🎓
+
+- Can explain why AI is improving so rapidly now (at least 3 reasons)
+- Can name and shortly define some current fears surrounding AI:
+  - that it will recursively speed up its own development, growing more capable exponentially fast, until it perhaps outclasses most human experts in most domains
+  - that it will take over or eliminate most white-collar work
+  - that it will turn out to be a big bubble, with a resulting (stock market) crash
+- Can explain what self-supervised learning is and how it works (making labels from unlabelled data, which nevertheless makes models learn useful features)
+- Can explain how LLMs are trained using next-word/next-token prediction
+- Can explain why teaching an image classifier to predict image rotations can be useful __even when__ you don't care about predicting image rotations
+- Can explain why Transformers can be characterized as machine learning models that learn __extremely cool__ vectors
+- Can explain how you go from words to numbers in an LLM/Transformer, and why just making a global meaning of a word based on, say, word co-occurrence is not enough
+- Can explain what agentic AI / an LLM agent is
+- Can explain how reinforcement learning is used to train LLMs further after pre-training
+- Can explain what Mixture-of-Experts is supposed to do in a large Transformer model, and why we use it
+
+---
+
+## <Kimi K3 presentations> 🎓
+
+- Can describe at a surface level how Kimi K3 made tasks for agents to train on
+- Can describe at a surface level why Kimi K3 needs a Vision Transformer/image embeddings
+
+---
+
 # Day 1
 
 ## <lecture_1> 🎓
