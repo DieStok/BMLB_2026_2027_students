@@ -25,7 +25,6 @@ dependencies = [
   # Intel Macs: keras>=3.12 needs the torch>=2.3 pytree API (flatten_with_keys_fn)
   "keras>=3,<3.12; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "imbalanced-learn",
-  "scikeras",
   # Utilities
   "tqdm",
   # Experiment tracking

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11,<3.12"
-# dependencies = ["ipython==9.16.1", "ipywidgets==8.1.8", "keras==3.15.1", "marimo==0.23.16", "matplotlib==3.10.0", "numpy==2.3.5", "pandas==2.3.3", "scikeras==0.13.0", "scikit-learn==1.9.0", "seaborn==0.13.2", "torch==2.13.0"]
+# dependencies = ["ipython==9.16.1", "ipywidgets==8.1.8", "keras==3.15.1", "marimo==0.23.16", "matplotlib==3.10.0", "numpy==2.3.5", "pandas==2.3.3", "scikit-learn==1.9.0", "seaborn==0.13.2", "torch==2.13.0"]
 # ///
 
 import marimo
@@ -289,7 +289,7 @@ def _(mo):
 
     Luckily, this is possible. We just need to do two things:
     1. Make a _function_ that constructs a Keras neural network model, that takes arguments which are parameters we might want to change. Say, the learning rate, size of Hidden Layer 1, and size of Hidden Layer 2.
-    2. Instantiate a scikit-learn model object built from our neural network, using `KerasClassifier` from `scikeras.wrappers`. **You need to run `conda install -c conda-forge scikeras` for this**.
+    2. Instantiate a scikit-learn model object built from our neural network, using `KerasClassifier` from `bmlb_keras_wrapper.py` (in the same folder as this notebook; it is short, so have a look at how it works).
 
     This is not too difficult. An example of building such a function and instantiating a model is shown below. Make sure you understand the steps: making a model-building function in Keras, wrapping that function in a call that lets it behave as a scikit-learn classifier, and then hyperparameter tuning as normal (here without nested cross-val for speed).
 
@@ -300,146 +300,145 @@ def _(mo):
 
 @app.cell
 def _(Dense, Dropout, Flatten, Sequential, keras, np, os):
-    #! below doesn't work. Scikeras is still the best!
-    os.environ['KERAS_BACKEND'] = 'torch'
-    # import numpy as np
-    # from sklearn.model_selection import RandomizedSearchCV
-    from sklearn.model_selection import RandomizedSearchCV
-    # # Set a fixed seed for reproducibility
-    # randomNumberMaker = np.random.default_rng(seed=42)
-    from scikeras.wrappers import KerasClassifier
-    # # Load MNIST data
-    # (x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
-    # x_train = x_train.astype("float32") / 255
-    # x_test  = x_test.astype("float32") / 255
-    # x_train = np.expand_dims(x_train, -1)
-    # x_test  = np.expand_dims(x_test, -1)
-    from keras import datasets, optimizers
-    # # Subsample for faster runtime
-    # indicesTrain = randomNumberMaker.integers(0, len(x_train), 3000)
-    # indicesTest  = randomNumberMaker.integers(0, len(x_test), 200)
-    # x_train = x_train[indicesTrain]
-    # y_train = y_train[indicesTrain]
-    # x_test  = x_test[indicesTest]
-    # y_test  = y_test[indicesTest]
-    from keras.layers import InputLayer
-    # def build_neural_net(hiddenLayerOne=784, hiddenLayerTwo=256, learnRate=0.01, **kwargs):
-    #     model = Sequential()
-    #     model.add(Flatten(input_shape=(28, 28, 1)))
-    #     model.add(Dense(hiddenLayerOne, activation="relu"))
-    #     model.add(Dropout(0.3))
-    #     model.add(Dense(hiddenLayerTwo, activation="relu"))
-    randomNumberMaker = np.random.default_rng(seed=42)
-    #     model.add(Dense(10, activation="softmax"))
-    #     model.compile(
-    #         optimizer=keras.optimizers.Adam(learning_rate=learnRate),
-    #         loss="sparse_categorical_crossentropy",
-    #         metrics=["accuracy"]
-    #     )
-    #     return model
-    (x_train_3, y_train_3), (x_test_3, y_test_3) = keras.datasets.mnist.load_data()
-    # # Create an instance of SKLearnClassifier.
-    # classifier = SKLearnClassifier(
-    #     model=build_neural_net,
-    #     warm_start=False,
-    #     model_kwargs={},             # Initially empty; hyperparameters come from the grid.
-    #     fit_kwargs={'verbose': 0}
-    # )
-    x_train_3 = (x_train_3.astype('float32') / 255)[..., None]
-    # # Construct a parameter grid with nested model_kwargs.
-    # param_grid = dict(
-    #     model_kwargs=[
-    #         {'hiddenLayerOne': hl1, 'hiddenLayerTwo': hl2, 'learnRate': lr}
-    #         for hl1 in [5, 10, 50]
-    #         for hl2 in [5, 10, 50]
-    #         for lr in [1e-2, 1e-3]
-    #     ]
-    x_test_3 = (x_test_3.astype('float32') / 255)[..., None]
-    idx_tr = randomNumberMaker.integers(0, len(x_train_3), 3000)
-    # search = RandomizedSearchCV(
-    #     estimator=classifier,
-    #     param_distributions=param_grid,
-    #     scoring="accuracy",
-    #     cv=3,
-    #     n_iter=5,
-    #     n_jobs=-1
-    idx_te = randomNumberMaker.integers(0, len(x_test_3), 200)
-    x_train_3, y_train_3 = (x_train_3[idx_tr], y_train_3[idx_tr])
-    # searchResults = search.fit(x_train, y_train)
-    # bestScore = searchResults.best_score_
-    # bestParams = searchResults.best_params_
-    # print("Best score is {:.2f} using {}".format(bestScore, bestParams))
-    x_test_3, y_test_3 = (x_test_3[idx_te], y_test_3[idx_te])
-    # bestModel = searchResults.best_estimator_
-    # accuracy = bestModel.score(x_test, y_test)
-    # print("Test accuracy: {:.2f}%".format(accuracy * 100))
+    os.environ["KERAS_BACKEND"] = "torch"
+    from sklearn.model_selection import RandomizedSearchCV #rather than trying all combos, try a few random samples
+    from bmlb_keras_wrapper import KerasClassifier  # the file bmlb_keras_wrapper.py next to this notebook
 
-    def build_neural_net(hiddenLayerOne=784, hiddenLayerTwo=256, learnRate=0.01, **kwargs):
-        model = Sequential()
-        model.add(InputLayer(shape=(28, 28, 1)))
-        model.add(Flatten())  #rather than trying all combos, try a few random samples
-        model.add(Dense(hiddenLayerOne, activation='relu'))
-        model.add(Dropout(0.3))
-        model.add(Dense(hiddenLayerTwo, activation='relu'))
-        model.add(Dropout(0.3))
-        model.add(Dense(10, activation='softmax'))
-        model.compile(optimizer=keras.optimizers.Adam(learning_rate=learnRate), loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+    from keras.layers import InputLayer
+
     # Fixed seed for reproducibility (data subsampling + CV sampling)
-        return model
-    clf = KerasClassifier(model=build_neural_net, verbose=0, epochs=5, batch_size=128)
+    randomNumberMaker = np.random.default_rng(seed=42)
+
     # Load MNIST
-    param_distributions = {'model__hiddenLayerOne': [5, 10, 50], 'model__hiddenLayerTwo': [5, 10, 50], 'model__learnRate': [0.01, 0.001], 'fit__epochs': [3, 5], 'fit__batch_size': [64, 128]}
-    search = RandomizedSearchCV(estimator=clf, param_distributions=param_distributions, scoring='accuracy', cv=3, n_iter=5, n_jobs=1, random_state=42)  # (N, 28, 28, 1)
-    searchResults = search.fit(x_train_3, y_train_3)
-    print('Best CV score: {:.2f}% with params {}'.format(searchResults.best_score_ * 100, searchResults.best_params_))
+    (x_train_3, y_train_3), (x_test_3, y_test_3) = keras.datasets.mnist.load_data()
+    x_train_3 = (x_train_3.astype("float32") / 255)[..., None]   # (N, 28, 28, 1)
+    x_test_3  = (x_test_3.astype("float32")  / 255)[..., None]
+
     # Subsample
-    bestModel = searchResults.best_estimator_
-    test_acc = bestModel.score(x_test_3, y_test_3)
+    idx_tr = randomNumberMaker.integers(0, len(x_train_3), 3000)
+    idx_te = randomNumberMaker.integers(0, len(x_test_3), 200)
+    x_train_3, y_train_3 = x_train_3[idx_tr], y_train_3[idx_tr]
+    x_test_3,  y_test_3  = x_test_3[idx_te],  y_test_3[idx_te]
+
+
     # --------------------------------------------------------------------
     # build_neural_net: returns a compiled Keras model.
     # Think of this like your "hypothesis function + loss + optimizer"
-    # bundled together. SciKeras will call this to create a fresh model
+    # bundled together. KerasClassifier will call this to create a fresh model
     # for each training run/fold during cross-validation.
     #
+    # - input_shape, n_classes: filled in by KerasClassifier from the data
+    #   (here (28, 28, 1) and 10).
+    # - All other arguments need a default value: they are the hyperparameters
+    #   you can tune.
     # - Flatten: reshapes 28×28 images -> 784-length vectors (no learning here).
     # - Dense(..., relu): standard fully-connected layers for feature learning.
     # - Dropout: randomly zeroes a fraction of activations at train time
     #   (a simple regularizer; analogous to adding noise to reduce overfitting).
-    # - Final Dense(10, softmax): 10-class probabilities (one row of a softmax).
+    # - Final Dense(n_classes, softmax): class probabilities (one row of a softmax).
     # - Loss "sparse_categorical_crossentropy": expects integer class labels
     #   (0..9), so we don’t need to one-hot encode y.
     # - Optimizer Adam(lr): gradient-based update rule (adaptive step sizes),
     #   similar in spirit to SGD you coded, but with adaptive moments.
+    # --------------------------------------------------------------------
+    def build_neural_net(input_shape, n_classes, hiddenLayerOne=784, hiddenLayerTwo=256, learnRate=0.01):
+        model = Sequential()
+        model.add(InputLayer(shape=input_shape))
+        model.add(Flatten())
+        model.add(Dense(hiddenLayerOne, activation="relu"))
+        model.add(Dropout(0.3))
+        model.add(Dense(hiddenLayerTwo, activation="relu"))
+        model.add(Dropout(0.3))
+        model.add(Dense(n_classes, activation="softmax"))
+        model.compile(
+            optimizer=keras.optimizers.Adam(learning_rate=learnRate),
+            loss="sparse_categorical_crossentropy",
+            metrics=["accuracy"],
+        )
+        return model
+
+
+    # --------------------------------------------------------------------
     # Wrap the Keras model so it behaves like a scikit-learn estimator.
-    # SciKeras’ KerasClassifier gives you:
-    # - .fit(X, y), .predict(X), .score(X, y) methods
+    # KerasClassifier (open bmlb_keras_wrapper.py: it is short) gives you:
+    # - .fit(X, y), .predict(X), .predict_proba(X), .score(X, y) methods
     # - compatibility with Pipeline / CV / hyperparameter search
-    # Anything you’d normally pass to model.fit(...) can be set here
-    # (e.g., epochs, batch_size), and hyperparameters of the build function
-    # can be tuned via the "model__" namespace (see below).
+    #
+    # Training settings (epochs, batch_size, ...) are set here, and the
+    # hyperparameters of the build function are set by their name.
+    # --------------------------------------------------------------------
+    clf = KerasClassifier(
+        build_fn=build_neural_net,   # KerasClassifier calls this to build/compile a model
+        verbose=0,
+        epochs=5,
+        batch_size=128,
+        random_state=42,             # seeds the network's initial weights
+    )
+
+
+    # --------------------------------------------------------------------
     # Hyperparameter search space.
-    # Namespacing rules (key idea when mixing sklearn + Keras via SciKeras):
-    # - "model__*" -> arguments forwarded to build_neural_net(...)
+    # Every name is a parameter of KerasClassifier:
+    # - hiddenLayerOne, hiddenLayerTwo, learnRate -> arguments of build_neural_net(...)
     #   (controls architecture/optimizer hyperparameters)
-    # - "fit__*"   -> arguments forwarded to model.fit(...)
-    #   (controls training loop hyperparameters)
+    # - epochs, batch_size -> the training loop
+    # (Inside a Pipeline you would add the step name, e.g. "model__learnRate".)
+    #
     # We keep this tiny so it runs quickly; in practice you’d explore more.
+    # --------------------------------------------------------------------
+    param_distributions = {
+        "hiddenLayerOne": [5, 10, 50],
+        "hiddenLayerTwo": [5, 10, 50],
+        "learnRate": [1e-2, 1e-3],
+        "epochs": [3, 5],
+        "batch_size": [64, 128],
+    }
+
+
+    # --------------------------------------------------------------------
     # RandomizedSearchCV:
     # - Draws random combinations of hyperparameters (n_iter samples)
     # - For each combo, does K-fold CV (here cv=3): splits data into 3 folds,
     #   trains on 2 folds, validates on 1, rotates; averages the scores.
+    #   (Because KerasClassifier is a classifier, the folds are stratified.)
     # - scoring="accuracy": uses classifier’s accuracy on the validation folds.
-    # - n_jobs=-1: use all CPU cores; random_state fixes the draw of combos.
-    # Under the hood, for each CV split, SciKeras builds a *fresh* Keras model
-    # by calling build_neural_net(...) with the "model__" parameters for that run,
-    # then trains it using the "fit__" parameters.
+    # - n_jobs=1: train one network at a time (Keras already uses several CPU cores);
+    #   random_state fixes the draw of combos.
+    #
+    # Under the hood, for each CV split, KerasClassifier builds a *fresh* Keras model
+    # by calling build_neural_net(...) with the hyperparameters for that run,
+    # then trains it with that run's epochs and batch_size.
+    # --------------------------------------------------------------------
+    search = RandomizedSearchCV(
+        estimator=clf,
+        param_distributions=param_distributions,
+        scoring="accuracy",
+        cv=3,
+        n_iter=5,
+        n_jobs=1,
+        random_state=42,
+    )
+
+
+    # --------------------------------------------------------------------
     # Run the search: this triggers multiple model trainings (one per
     # hyperparameter draw × CV fold). Best params are chosen by mean CV score.
+    # --------------------------------------------------------------------
+    searchResults = search.fit(x_train_3, y_train_3)
+    print("Best CV score: {:.2f}% with params {}".format(
+        searchResults.best_score_ * 100, searchResults.best_params_)
+    )
+
+
+    # --------------------------------------------------------------------
     # Evaluate the best discovered model on the held-out test set.
     # - best_estimator_ is a refit model trained on the full training set
     #   using the best hyperparameters (default refit=True).
     # - .score uses accuracy for classifiers.
-    print('Test accuracy: {:.2f}%'.format(test_acc * 100))  # SciKeras calls this to build/compile a model  # Default fit() kwargs; can be overridden during search via fit__*
+    # --------------------------------------------------------------------
+    bestModel = searchResults.best_estimator_
+    test_acc = bestModel.score(x_test_3, y_test_3)
+    print("Test accuracy: {:.2f}%".format(test_acc * 100))
     return
 
 
