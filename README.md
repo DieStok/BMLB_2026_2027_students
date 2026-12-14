@@ -215,6 +215,10 @@ report you can paste for remote diagnosis.
 
 ---
 
+# Searching the slides (for you or your coding agent)
+[`agent_tools/`](agent_tools/README.md) has searchable text versions of all lecture slides and the learning goals with practice questions.
+Example: `uv run --no-sync python agent_tools/slides_search.py search "how do I choose k in k-means"`; every hit points to the PDF page. See [agent_tools/README.md](agent_tools/README.md) for all commands.
+
 # More information
 For more information and resources, read the [course reader](CourseReaderMLBasics2025_2026.pdf).
 

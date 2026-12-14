@@ -1,0 +1,4880 @@
+{
+ "schema_version": "0.3.0",
+ "title": "BMLB 2026-2027 lecture slides: course index",
+ "days_overview": [
+  {
+   "day": 0,
+   "title": "The current state of AI (intro day)",
+   "one_line_summary": "Orientation day: course overview, a fast tour from neural networks to LLMs, agents and AI for science, a plenary discussion of ten AI topics, and a primer on the Kimi K3 model.",
+   "file": "agent_tools/slide_transcripts/Day0.json",
+   "deck_ids": [
+    "D0.1",
+    "D0.2",
+    "D0.3"
+   ]
+  },
+  {
+   "day": 1,
+   "title": "Linear regression, gradient descent, generalisation and linear algebra",
+   "one_line_summary": "Univariate and multivariate linear regression with cost function and gradient descent, bias-variance, cross-validation, learning curves, and a linear algebra primer.",
+   "file": "agent_tools/slide_transcripts/Day1.json",
+   "deck_ids": [
+    "D1.1",
+    "D1.2",
+    "D1.3",
+    "D1.x1",
+    "D1.t"
+   ]
+  },
+  {
+   "day": 2,
+   "title": "Logistic regression, regularisation and the first neural network",
+   "one_line_summary": "From logistic regression, multi-class classification, ROC/AUC and regularisation to the neural network as a stack of logistic regressors with forward propagation.",
+   "file": "agent_tools/slide_transcripts/Day2.json",
+   "deck_ids": [
+    "D2.1",
+    "D2.2",
+    "D2.3",
+    "D2.t"
+   ]
+  },
+  {
+   "day": 3,
+   "title": "Backpropagation and convolutional neural networks",
+   "one_line_summary": "How neural networks are trained with backpropagation, and why convolutional networks are used for images and sequences.",
+   "file": "agent_tools/slide_transcripts/Day3.json",
+   "deck_ids": [
+    "D3.0",
+    "D3.1",
+    "D3.2"
+   ]
+  },
+  {
+   "day": 4,
+   "title": "Unsupervised learning: clustering, plus a deep learning guest lecture",
+   "one_line_summary": "k-means and hierarchical clustering, clustering in practice (phylogeny), and two guest talks on the Sturgeon neural network for CNS tumour classification.",
+   "file": "agent_tools/slide_transcripts/Day4.json",
+   "deck_ids": [
+    "D4.1",
+    "D4.2",
+    "D4.3",
+    "D4.g1",
+    "D4.g2"
+   ]
+  },
+  {
+   "day": 5,
+   "title": "High-dimensional data and PCA",
+   "one_line_summary": "Why many features hurt (curse of dimensionality), how to select or reduce features, and a step-by-step derivation of PCA with eigenvectors, projection and explained variance.",
+   "file": "agent_tools/slide_transcripts/Day5.json",
+   "deck_ids": [
+    "D5.1",
+    "D5.2",
+    "D5.3"
+   ]
+  },
+  {
+   "day": 6,
+   "title": "Scikit-learn, Keras and the project",
+   "one_line_summary": "From implementing algorithms yourself to applied workflows: the scikit-learn estimator API, preprocessing, cross-validation, nested hyperparameter search and pipelines, building and tuning neural networks in Keras, and the introduction of the course project.",
+   "file": "agent_tools/slide_transcripts/Day6.json",
+   "deck_ids": [
+    "D6.1",
+    "D6.2",
+    "D6.3"
+   ]
+  }
+ ],
+ "equation_overview": [
+  {
+   "canonical_name": "categorical_cross_entropy_loss",
+   "latex": "\\mathcal{L}(\\mathbf{t},\\mathbf{p}) = -\\sum_{i=1}^{S}\\sum_{j=1}^{N} t_{ij}\\log(p_{ij})",
+   "meaning": "Categorical cross-entropy between one-hot targets t and predicted class probabilities p (e.g. softmax outputs), summed over samples and classes; the multi-class counterpart of the logistic regression cost.",
+   "topic_area": "neural networks: output layer and cost",
+   "related_equations": [
+    "softmax",
+    "neural_network_cost_cross_entropy",
+    "logistic_regression_cost"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s026",
+    "D2.3:s006"
+   ]
+  },
+  {
+   "canonical_name": "compute_loss_power_law",
+   "latex": "L = 2.57 \\cdot C^{-0.048}",
+   "meaning": "Empirical power-law fit of language-model validation (cross-entropy) loss L against training compute C (PetaFLOP/s-days), the dashed envelope line in the scaling plot.",
+   "topic_area": "modern AI: scaling laws",
+   "curated": true,
+   "occurrences": [
+    "D0.2:s011"
+   ]
+  },
+  {
+   "canonical_name": "scaled_dot_product_self_attention",
+   "latex": "z_1=\\sum_{j}\\mathrm{softmax}_j\\!\\left(\\frac{q_1\\cdot k_j}{\\sqrt{d_k}}\\right)v_j=0.88\\,v_1+0.12\\,v_2",
+   "meaning": "Self-attention output for the first word: dot-product scores between its query and all keys are scaled by sqrt(d_k), softmaxed and used to weight the value vectors (numbers from the slide: scores 112 and 96, scaled 14 and 12, weights 0.88 and 0.12). The formula is a summary of the slide's procedure, not printed on it.",
+   "topic_area": "modern AI: transformers",
+   "related_equations": [
+    "softmax"
+   ],
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D0.3:s023"
+   ]
+  },
+  {
+   "canonical_name": "rlvr_binary_verifiable_reward",
+   "latex": "r=\\begin{cases}\\gamma & \\text{if correct}\\\\ 0 & \\text{otherwise}\\end{cases}",
+   "meaning": "Verifiable reward in RLVR: a fixed reward gamma when a programmatic check finds the answer correct, 0 otherwise.",
+   "topic_area": "modern AI: reinforcement learning for LLMs",
+   "curated": true,
+   "occurrences": [
+    "D0.3:s040"
+   ]
+  },
+  {
+   "canonical_name": "policy_gradient_update",
+   "latex": "\\theta_{i+1}=\\theta_i+\\alpha\\nabla_{\\theta}J(\\pi_\\theta)",
+   "meaning": "Policy-gradient update of the policy parameters (printed very small in both diagrams).",
+   "topic_area": "modern AI: reinforcement learning for LLMs",
+   "related_equations": [
+    "gradient_descent_update"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.3:s040"
+   ]
+  },
+  {
+   "canonical_name": "grpo_group_relative_advantage",
+   "latex": "\\hat{A}_{i,t}=\\frac{r_i-\\operatorname{mean}(\\mathbf{r})}{\\operatorname{std}(\\mathbf{r})},\\quad x\\sim\\mathcal{D},\\ \\mathbf{y}=\\{y_1,\\dots,y_G\\},\\ \\mathbf{r}=\\{r_1,\\dots,r_G\\}",
+   "meaning": "Group relative advantage used in GRPO: the reward of sampled output i is standardised against the rewards of the G outputs sampled for the same prompt.",
+   "topic_area": "modern AI: reinforcement learning for LLMs",
+   "curated": true,
+   "occurrences": [
+    "D0.3:s042"
+   ]
+  },
+  {
+   "canonical_name": "residual_stream_token_embedding",
+   "latex": "x_0=W_E\\,t",
+   "meaning": "Token embedding: the one-hot token vector t is mapped by the embedding matrix to the initial residual stream x_0.",
+   "topic_area": "modern AI: transformers",
+   "curated": true,
+   "occurrences": [
+    "D0.3:s048"
+   ]
+  },
+  {
+   "canonical_name": "residual_stream_attention_update",
+   "latex": "x_{i+1}=x_i+\\sum_{h\\in H_i}h(x_i)",
+   "meaning": "Each attention head h is run on the residual stream and its output is added to it.",
+   "topic_area": "modern AI: transformers",
+   "curated": true,
+   "occurrences": [
+    "D0.3:s048"
+   ]
+  },
+  {
+   "canonical_name": "residual_stream_mlp_update",
+   "latex": "x_{i+2}=x_{i+1}+m(x_{i+1})",
+   "meaning": "An MLP layer m is run on the residual stream and its output is added to it.",
+   "topic_area": "modern AI: transformers",
+   "curated": true,
+   "occurrences": [
+    "D0.3:s048"
+   ]
+  },
+  {
+   "canonical_name": "unembedding_logits",
+   "latex": "T(t)=W_U\\,x_{-1}",
+   "meaning": "The final logits are produced by applying the unembedding matrix to the final residual stream.",
+   "topic_area": "modern AI: transformers",
+   "curated": true,
+   "occurrences": [
+    "D0.3:s048"
+   ]
+  },
+  {
+   "canonical_name": "linear_regression_hypothesis",
+   "latex": "h_\\theta(x) = \\theta_0 + \\theta_1 x",
+   "meaning": "Univariate (simple) linear regression: prediction h(x) = theta_0 + theta_1 x (intercept plus slope times x); also written y = b_0 + b_1 x_1.",
+   "topic_area": "linear regression",
+   "related_equations": [
+    "multivariate_linear_regression_hypothesis",
+    "line_equation_y_ax_b",
+    "mse_cost_linear_regression"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s056",
+    "D1.1:s072-s073",
+    "D1.1:s080",
+    "D1.1:s086",
+    "D1.1:s128",
+    "D1.1:s131-s132",
+    "D1.2:s055",
+    "D1.x1:s007",
+    "D1.t:s004",
+    "D1.t:s007"
+   ]
+  },
+  {
+   "canonical_name": "multivariate_linear_regression_hypothesis",
+   "latex": "h_\\theta(x) = \\theta_0 + \\theta_1 x_1 + \\theta_2 x_2",
+   "meaning": "Linear regression with n features: h(x) = theta_0 + theta_1 x_1 + ... + theta_n x_n = theta^T x (with x_0 = 1); also written y = b_0 + b_1 x_1 + ... + b_n x_n.",
+   "topic_area": "linear regression",
+   "related_equations": [
+    "linear_regression_hypothesis",
+    "polynomial_regression_hypothesis",
+    "linear_regression_prediction_matrix_form",
+    "logistic_regression_hypothesis",
+    "neuron_weighted_sum"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s056",
+    "D1.2:s005-s006",
+    "D1.2:s011",
+    "D1.2:s021-s023",
+    "D1.3:s045",
+    "D1.3:s047",
+    "D1.3:s051",
+    "D2.1:s015",
+    "D6.1:s010-s011"
+   ],
+   "worked_examples": [
+    "D2.1:s015-s016"
+   ]
+  },
+  {
+   "canonical_name": "polynomial_regression_hypothesis",
+   "latex": "y = b_0 + b_1 x_1 + b_2 x_1^2 + \\ldots + b_n x_1^n",
+   "meaning": "Polynomial regression: powers of one feature as extra terms.",
+   "topic_area": "linear regression",
+   "curated": true,
+   "occurrences": [
+    "D1.1:s056",
+    "D1.2:s059"
+   ]
+  },
+  {
+   "canonical_name": "line_equation_y_ax_b",
+   "latex": "y = ax + b",
+   "meaning": "Equation of a straight line with slope a and intercept b.",
+   "topic_area": "linear regression",
+   "curated": true,
+   "occurrences": [
+    "D1.1:s072"
+   ]
+  },
+  {
+   "canonical_name": "training_example_notation",
+   "latex": "(x^{(i)}, y^{(i)})",
+   "meaning": "The i-th training example: feature vector x^(i) and its target y^(i).",
+   "topic_area": "linear regression",
+   "curated": true,
+   "occurrences": [
+    "D1.1:s079"
+   ]
+  },
+  {
+   "canonical_name": "mean_squared_error",
+   "latex": "J(\\theta_0, \\theta_1) = \\frac{1}{m} \\sum_{i=1}^{m} \\left( h_\\theta(x^{(i)}) - y^{(i)} \\right)^2",
+   "meaning": "Mean squared error without the 1/2 factor: 1/m (or 1/n) times the summed squared differences between predictions and targets.",
+   "topic_area": "cost functions (MSE)",
+   "related_equations": [
+    "mse_cost_linear_regression",
+    "squared_error"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s086"
+   ]
+  },
+  {
+   "canonical_name": "mse_cost_linear_regression",
+   "latex": "J(\\theta_0, \\theta_1) = \\frac{1}{2m} \\sum_{i=1}^{m} \\left( \\theta_0 + \\theta_1 \\cdot x^{(i)} - y^{(i)} \\right)^2",
+   "meaning": "Mean squared error cost with the factor 1/2m (the 1/2 is convenient for the derivative; multiplying or dividing the cost by a constant does not move the minimum).",
+   "topic_area": "cost functions (MSE)",
+   "related_equations": [
+    "linear_regression_hypothesis",
+    "mean_squared_error",
+    "mse_per_sample_cost",
+    "mse_cost_gradient_theta0",
+    "mse_cost_gradient_theta1",
+    "train_cost_linear_regression",
+    "validation_cost_linear_regression",
+    "ridge_regression_cost",
+    "lasso_regression_cost"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s086",
+    "D1.1:s088",
+    "D1.1:s117",
+    "D1.1:s131-s132",
+    "D1.2:s005",
+    "D1.3:s059",
+    "D1.x1:s005",
+    "D1.x1:s019",
+    "D1.t:s005-s007",
+    "D2.1:s051",
+    "D3.1:s017"
+   ],
+   "worked_examples": [
+    "D1.1:s090",
+    "D1.1:s092",
+    "D1.1:s094"
+   ]
+  },
+  {
+   "canonical_name": "slope_delta_y_over_delta_x",
+   "latex": "\\frac{\\Delta y}{\\Delta x} = \\frac{10}{2} = 5",
+   "meaning": "Slope of the cost curve (tangent) at theta_1 = 2: rise over run.",
+   "topic_area": "gradient descent",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.1:s099"
+   ]
+  },
+  {
+   "canonical_name": "gradient_descent_update",
+   "latex": "\\theta_1 = \\theta_1 - \\alpha \\frac{d}{d\\theta_1} J(\\theta_1)",
+   "meaning": "General gradient descent step: new parameter = old parameter - learning rate (alpha) x slope (derivative) of the cost; written for one parameter, in words, or for a neural network weight.",
+   "topic_area": "gradient descent",
+   "related_equations": [
+    "linear_regression_gd_update_theta0",
+    "linear_regression_gd_update_thetaj",
+    "logistic_regression_gd_update_thetaj",
+    "gradient_descent_update_matrix_form",
+    "rmsprop_weight_update",
+    "policy_gradient_update"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s103",
+    "D1.1:s106",
+    "D1.t:s010",
+    "D3.1:s023"
+   ],
+   "worked_examples": [
+    "D1.1:s103",
+    "D1.1:s106"
+   ]
+  },
+  {
+   "canonical_name": "chain_rule",
+   "latex": "\\frac{dy}{dx} = f'(g(x)) \\times g'(x)",
+   "meaning": "Chain rule for the derivative of a composite function f(g(x)): derivative of the outer function at g(x) times derivative of the inner function.",
+   "topic_area": "backpropagation and the chain rule",
+   "related_equations": [
+    "inner_derivative_theta0",
+    "outer_derivative_square",
+    "mse_cost_gradient_theta0",
+    "backprop_weight_gradient",
+    "backprop_hidden_weight_gradient_chain"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s117",
+    "D1.1:s119-s121",
+    "D1.1:s129",
+    "D3.1:s109"
+   ]
+  },
+  {
+   "canonical_name": "mse_cost_partial_derivative_theta0_m2",
+   "latex": "\\frac{\\partial}{\\partial \\theta_0} J(\\theta_0, \\theta_1) = \\frac{1}{2 \\cdot 2} \\left( 2(\\theta_0 + \\theta_1 x^{(1)} - y^{(1)}) \\cdot 1 + 2(\\theta_0 + \\theta_1 x^{(2)} - y^{(2)}) \\cdot 1 \\right)",
+   "meaning": "Partial derivative of the cost w.r.t. theta_0 for m = 2: chain rule gives 2*(inside)*1 per term.",
+   "topic_area": "gradient descent",
+   "curated": true,
+   "occurrences": [
+    "D1.1:s119",
+    "D1.1:s123-s124",
+    "D1.1:s126",
+    "D1.1:s128"
+   ]
+  },
+  {
+   "canonical_name": "inner_derivative_theta0",
+   "latex": "g'(x) = \\frac{\\partial}{\\partial \\theta_0} \\left( 1 \\cdot \\theta_0 + \\theta_1 \\cdot x^{(1)} - y^{(1)} \\right) = 1",
+   "meaning": "Derivative of the inner function with respect to theta_0 equals 1.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D1.1:s120"
+   ]
+  },
+  {
+   "canonical_name": "outer_derivative_square",
+   "latex": "f'(g(x)) = \\frac{\\partial}{\\partial \\theta_0} \\left( g(x) \\right)^2 = 2 \\cdot g(x)",
+   "meaning": "Derivative of the squared outer function: 2 times the inside.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D1.1:s121"
+   ]
+  },
+  {
+   "canonical_name": "mse_cost_gradient_theta0",
+   "latex": "\\frac{\\partial}{\\partial \\theta_0} J(\\theta_0, \\theta_1) = \\frac{1}{m} \\sum_{i=1}^{m} \\left( h_\\theta(x^{(i)}) - y^{(i)} \\right)",
+   "meaning": "Partial derivative of the cost with respect to the intercept theta_0.",
+   "topic_area": "gradient descent",
+   "related_equations": [
+    "mse_cost_linear_regression",
+    "mse_cost_partial_derivative_theta0_m2",
+    "linear_regression_gd_update_theta0",
+    "chain_rule"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s128",
+    "D1.1:s131",
+    "D1.t:s007",
+    "D1.t:s010"
+   ]
+  },
+  {
+   "canonical_name": "mse_cost_partial_derivative_theta1_m2",
+   "latex": "\\frac{\\partial}{\\partial \\theta_1} J(\\theta_0, \\theta_1) = \\frac{1}{2 \\cdot 2} \\left( 2(\\theta_0 + \\theta_1 x^{(1)} - y^{(1)}) \\cdot x^{(1)} + 2(\\theta_0 + \\theta_1 x^{(2)} - y^{(2)}) \\cdot x^{(2)} \\right)",
+   "meaning": "Partial derivative of the cost w.r.t. theta_1 for m = 2: chain rule gives 2*(inside)*x(i) per term.",
+   "topic_area": "gradient descent",
+   "curated": true,
+   "occurrences": [
+    "D1.1:s129"
+   ]
+  },
+  {
+   "canonical_name": "mse_cost_gradient_theta1",
+   "latex": "\\frac{\\partial}{\\partial \\theta_1} J(\\theta_0, \\theta_1) = \\frac{1}{m} \\sum_{i=1}^{m} \\left( \\left( h_\\theta(x^{(i)}) - y^{(i)} \\right) \\cdot x^{(i)} \\right)",
+   "meaning": "Partial derivative of the cost with respect to the slope theta_1: error times feature, averaged.",
+   "topic_area": "gradient descent",
+   "related_equations": [
+    "mse_cost_linear_regression",
+    "mse_cost_partial_derivative_theta1_m2",
+    "linear_regression_gd_update_thetaj",
+    "logistic_regression_gradient",
+    "chain_rule"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s130-s131",
+    "D1.t:s007",
+    "D1.t:s010"
+   ]
+  },
+  {
+   "canonical_name": "linear_regression_gd_update_theta0",
+   "latex": "\\theta_0 = \\theta_0 - \\alpha \\frac{\\partial}{\\partial \\theta_0} J(\\theta_0, \\theta_1) = \\theta_0 - \\frac{\\alpha}{m} \\sum_{i=1}^{m} \\left( h_\\theta(x^{(i)}) - y^{(i)} \\right)",
+   "meaning": "Gradient descent update of the intercept theta_0.",
+   "topic_area": "gradient descent",
+   "related_equations": [
+    "gradient_descent_update",
+    "mse_cost_gradient_theta0",
+    "linear_regression_gd_update_thetaj"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s132-s135",
+    "D1.2:s006",
+    "D1.3:s058",
+    "D1.3:s060",
+    "D1.3:s062"
+   ]
+  },
+  {
+   "canonical_name": "linear_regression_gd_update_thetaj",
+   "latex": "\\theta_{1new} = \\theta_1 - \\frac{\\alpha}{m} \\sum_{i=1}^{m} \\left( \\left( h_\\theta(x^{(i)}) - y^{(i)} \\right) \\cdot x_1^{(i)} \\right)",
+   "meaning": "Gradient descent update of the slope theta_1.",
+   "topic_area": "gradient descent",
+   "related_equations": [
+    "gradient_descent_update",
+    "mse_cost_gradient_theta1",
+    "logistic_regression_gd_update_thetaj",
+    "gradient_descent_update_matrix_form"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s132",
+    "D1.2:s006",
+    "D1.2:s021",
+    "D1.3:s058",
+    "D1.3:s060",
+    "D1.3:s062-s063"
+   ]
+  },
+  {
+   "canonical_name": "polynomial_regression_fitted_example",
+   "latex": "h_\\theta(x) = 256 + (-50) x_1 + 3 x_2",
+   "meaning": "Fitted example: intercept 256, weight -50 for x_1 (SGLT1) and 3 for x_2 (SGLT1 squared).",
+   "topic_area": "linear regression",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.2:s011"
+   ]
+  },
+  {
+   "canonical_name": "feature_standardisation",
+   "latex": "x_j = \\frac{x_j - \\mathrm{mean}(x_j)}{\\mathrm{std.dev}(x_j)}",
+   "meaning": "Standardises feature j to zero mean and unit standard deviation (z-score).",
+   "topic_area": "feature scaling",
+   "related_equations": [
+    "mean",
+    "standard_deviation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.2:s023-s025"
+   ]
+  },
+  {
+   "canonical_name": "train_cost_linear_regression",
+   "latex": "J_{train} = \\frac{1}{2 m_{train}} \\sum_{i=1}^{m_{train}} \\left( h_\\theta(x^{(i)}) - y^{(i)} \\right)^2",
+   "meaning": "Training error: MSE on the training samples used for fitting.",
+   "topic_area": "cross-validation and learning curves",
+   "curated": true,
+   "occurrences": [
+    "D1.2:s052",
+    "D1.2:s055",
+    "D1.2:s059"
+   ],
+   "worked_examples": [
+    "D1.2:s043-s044"
+   ]
+  },
+  {
+   "canonical_name": "validation_cost_linear_regression",
+   "latex": "J_{val} = \\frac{1}{2 m_{val}} \\sum_{i=1}^{m_{val}} \\left( h_\\theta(x^{(i)}) - y^{(i)} \\right)^2",
+   "meaning": "Validation error: MSE on held-out validation samples.",
+   "topic_area": "cross-validation and learning curves",
+   "curated": true,
+   "occurrences": [
+    "D1.2:s052",
+    "D1.2:s055",
+    "D1.2:s059"
+   ],
+   "worked_examples": [
+    "D1.2:s043-s044"
+   ]
+  },
+  {
+   "canonical_name": "linear_system_matrix_form",
+   "latex": "\\begin{cases} 2x + 3y = 8 \\\\ x - y = 1 \\end{cases} \\;\\rightarrow\\; \\begin{bmatrix} 2 & 3 \\\\ 1 & -1 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 8 \\\\ 1 \\end{bmatrix}",
+   "meaning": "A system of two linear equations rewritten as a matrix-vector equation A v = b.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s003"
+   ]
+  },
+  {
+   "canonical_name": "column_vector",
+   "latex": "\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}",
+   "meaning": "A 2-dimensional column vector: 3 along the first axis and 4 along the second.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s006"
+   ]
+  },
+  {
+   "canonical_name": "matrix_example_2x2",
+   "latex": "\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}",
+   "meaning": "A 2x2 matrix.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s007"
+   ]
+  },
+  {
+   "canonical_name": "scalar_vector_multiplication",
+   "latex": "0.5 \\cdot \\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix} \\rightarrow \\begin{bmatrix} 1.5 \\\\ 2 \\end{bmatrix}",
+   "meaning": "Multiplying a vector by a scalar multiplies each entry by that scalar.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s008-s009",
+    "D1.3:s023"
+   ]
+  },
+  {
+   "canonical_name": "matrix_vector_multiplication",
+   "latex": "\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix} \\cdot \\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix} \\rightarrow \\begin{bmatrix} 11 \\\\ 25 \\end{bmatrix}",
+   "meaning": "Matrix-vector product: 1*3+2*4 = 11 and 3*3+4*4 = 25.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s012",
+    "D1.3:s017",
+    "D1.3:s030",
+    "D1.3:s033-s034",
+    "D5.2:s040-s043"
+   ]
+  },
+  {
+   "canonical_name": "linear_regression_prediction_matrix_form",
+   "latex": "\\hat{Y} = X^T \\hat{\\beta}",
+   "meaning": "Predictions of linear regression as a (transposed) data matrix times the parameter (coefficient) vector; beta-hat here plays the role of theta.",
+   "topic_area": "linear algebra",
+   "related_equations": [
+    "multivariate_linear_regression_hypothesis",
+    "matrix_vector_multiplication",
+    "forward_propagation_vectorised"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.3:s018"
+   ],
+   "worked_examples": [
+    "D1.3:s051",
+    "D1.3:s059",
+    "D6.1:s012"
+   ]
+  },
+  {
+   "canonical_name": "vector_addition",
+   "latex": "\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix} + \\begin{bmatrix} 2 \\\\ 8 \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 12 \\end{bmatrix}",
+   "meaning": "Element-wise addition of two vectors of the same size.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s023"
+   ]
+  },
+  {
+   "canonical_name": "vector_transpose",
+   "latex": "\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}^T = \\begin{bmatrix} 3 & 4 \\end{bmatrix}",
+   "meaning": "Transpose turns a column vector into a row vector.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s023",
+    "D1.3:s062"
+   ]
+  },
+  {
+   "canonical_name": "scalar_matrix_multiplication",
+   "latex": "5 \\cdot \\begin{bmatrix} 2 & 3 \\\\ 8 & 9 \\end{bmatrix} = \\begin{bmatrix} 10 & 15 \\\\ 40 & 45 \\end{bmatrix}",
+   "meaning": "Scalar times matrix.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s025",
+    "D1.3:s027"
+   ]
+  },
+  {
+   "canonical_name": "matrix_addition",
+   "latex": "\\begin{bmatrix} 2 & 3 \\\\ 8 & 9 \\end{bmatrix} + \\begin{bmatrix} 10 & 15 \\\\ 40 & 45 \\end{bmatrix} = \\begin{bmatrix} 12 & 18 \\\\ 48 & 54 \\end{bmatrix}",
+   "meaning": "Element-wise addition of two matrices of the same shape.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s025",
+    "D1.3:s027"
+   ]
+  },
+  {
+   "canonical_name": "matrix_transpose",
+   "latex": "\\begin{bmatrix} 2 & 3 \\\\ 8 & 9 \\end{bmatrix}^T = \\begin{bmatrix} 2 & 8 \\\\ 3 & 9 \\end{bmatrix}",
+   "meaning": "Transpose swaps rows and columns.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s027"
+   ]
+  },
+  {
+   "canonical_name": "matrix_multiplication_undefined",
+   "latex": "\\begin{bmatrix} 10 \\\\ 8 \\end{bmatrix} \\cdot \\begin{bmatrix} 2 & 3 \\\\ 8 & 9 \\end{bmatrix} = \\text{undefined}",
+   "meaning": "Order matters: a 2x1 times a 2x2 is undefined since columns of A (1) differ from rows of B (2).",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s031"
+   ]
+  },
+  {
+   "canonical_name": "matrix_matrix_multiplication",
+   "latex": "\\begin{bmatrix} 2 & 3 \\\\ 8 & 9 \\end{bmatrix} \\cdot \\begin{bmatrix} 10 & 2 \\\\ 8 & 15 \\end{bmatrix} = \\begin{bmatrix} 2 \\cdot 10 + 3 \\cdot 8 & 2 \\cdot 2 + 3 \\cdot 15 \\\\ 8 \\cdot 10 + 9 \\cdot 8 & 8 \\cdot 2 + 9 \\cdot 15 \\end{bmatrix} = \\begin{bmatrix} 44 & 49 \\\\ 152 & 151 \\end{bmatrix}",
+   "meaning": "Entry (i,j) of the product is row i of A times column j of B.",
+   "topic_area": "linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s039-s040"
+   ]
+  },
+  {
+   "canonical_name": "gd_matrix_example_setup",
+   "latex": "X = \\begin{bmatrix} 1 & feat_1val_1 & feat_2val_1 \\\\ 1 & feat_1val_2 & feat_2val_2 \\end{bmatrix};\\; y = \\begin{bmatrix} 10.23 \\\\ -4 \\end{bmatrix};\\; params = \\begin{bmatrix} \\theta_0 \\\\ \\theta_1 \\\\ \\theta_2 \\end{bmatrix}",
+   "meaning": "Data matrix with intercept column, targets and parameter vector for the worked example.",
+   "topic_area": "gradient descent in linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s059"
+   ]
+  },
+  {
+   "canonical_name": "prediction_errors_vector",
+   "latex": "errs = \\begin{bmatrix} 9.23 \\\\ -2.5 \\end{bmatrix} - y = \\begin{bmatrix} 9.23 \\\\ -2.5 \\end{bmatrix} - \\begin{bmatrix} 10.23 \\\\ -4 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ 1.5 \\end{bmatrix}",
+   "meaning": "Errors = predictions - targets; this is the derivative of the cost with respect to the predictions.",
+   "topic_area": "gradient descent in linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s059-s060"
+   ]
+  },
+  {
+   "canonical_name": "cost_gradient_wrt_predictions",
+   "latex": "\\frac{\\partial J}{\\partial \\mathrm{pred}} = \\frac{1}{m} (\\mathrm{pred} - y)",
+   "meaning": "Derivative of the cost with respect to the predictions: the factor 2 from the square cancels the 1/2.",
+   "topic_area": "gradient descent in linear algebra",
+   "curated": true,
+   "occurrences": [
+    "D1.3:s059"
+   ]
+  },
+  {
+   "canonical_name": "gradient_matrix_form_errs_transpose_x",
+   "latex": "\\begin{bmatrix} -1 & 1.5 \\end{bmatrix} @ \\begin{bmatrix} 1 & feat_1val_1 & feat_2val_1 \\\\ 1 & feat_1val_2 & feat_2val_2 \\end{bmatrix} = \\begin{bmatrix} -1 \\cdot 1 + 1.5 \\cdot 1 & -1 \\cdot feat_1val_1 + 1.5 \\cdot feat_1val_2 & -1 \\cdot feat_2val_1 + 1.5 \\cdot feat_2val_2 \\end{bmatrix}",
+   "meaning": "errs^T @ X gives, for every parameter, the sum over samples of error times feature (the gradient of the cost times m).",
+   "topic_area": "gradient descent in linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s062"
+   ]
+  },
+  {
+   "canonical_name": "gradient_descent_update_matrix_form",
+   "latex": "\\begin{bmatrix} \\theta_{0old} \\\\ \\theta_{1old} \\\\ \\theta_{2old} \\end{bmatrix} - \\begin{bmatrix} \\frac{\\alpha}{m}(-1 \\cdot 1 + 1.5 \\cdot 1) \\\\ \\frac{\\alpha}{m}(-1 \\cdot feat_1val_1 + 1.5 \\cdot feat_1val_2) \\\\ \\frac{\\alpha}{m}(-1 \\cdot feat_2val_1 + 1.5 \\cdot feat_2val_2) \\end{bmatrix} = \\begin{bmatrix} \\theta_{0new} \\\\ \\theta_{1new} \\\\ \\theta_{2new} \\end{bmatrix}",
+   "meaning": "Vectorised update: theta_new = theta_old - (alpha/m) * (errs^T @ X)^T, all parameters at once.",
+   "topic_area": "gradient descent in linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D1.3:s063"
+   ]
+  },
+  {
+   "canonical_name": "ridge_regression_cost",
+   "latex": "J(\\theta_0, \\ldots, \\theta_n) = \\frac{1}{2m} \\sum_{i=1}^{m} \\left( h_\\theta(x) - y^{(i)} \\right)^2 + \\lambda \\sum_{j=1}^{n} (\\theta_j)^2",
+   "meaning": "Ridge (L2) regularised mean squared error: prediction error plus lambda times the sum of squared parameters; shrinks parameters towards 0.",
+   "topic_area": "regularisation",
+   "related_equations": [
+    "mse_cost_linear_regression",
+    "l2_penalty",
+    "lasso_regression_cost",
+    "l2_regularised_logistic_cost"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.x1:s005",
+    "D1.x1:s007",
+    "D2.2:s066",
+    "D2.2:s068"
+   ]
+  },
+  {
+   "canonical_name": "lasso_regression_cost",
+   "latex": "J(\\theta_0, \\ldots, \\theta_n) = \\frac{1}{2m} \\sum_{i=1}^{m} \\left( h_\\theta(x) - y^{(i)} \\right)^2 + \\lambda \\sum_{j=1}^{n} |\\theta_j|",
+   "meaning": "LASSO (L1) regularised mean squared error: prediction error plus lambda times the sum of absolute parameter values; can set parameters exactly to 0.",
+   "topic_area": "regularisation",
+   "related_equations": [
+    "mse_cost_linear_regression",
+    "l1_penalty",
+    "ridge_regression_cost"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.x1:s012",
+    "D1.x1:s020",
+    "D1.x1:s022"
+   ]
+  },
+  {
+   "canonical_name": "l1_penalty",
+   "latex": "\\lambda \\sum_{j=1}^{n} |\\theta_j|",
+   "meaning": "L1 (LASSO) penalty term: lambda times the sum of absolute parameter values.",
+   "topic_area": "regularisation",
+   "related_equations": [
+    "lasso_regression_cost",
+    "l2_penalty"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.x1:s019"
+   ]
+  },
+  {
+   "canonical_name": "l2_penalty",
+   "latex": "\\lambda \\sum_{j=1}^{n} (\\theta_j)^2",
+   "meaning": "L2 (ridge) penalty term: lambda times the sum of squared parameters.",
+   "topic_area": "regularisation",
+   "related_equations": [
+    "ridge_regression_cost",
+    "l1_penalty",
+    "l2_regularisation_term_neural_network"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.x1:s019"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_hypothesis",
+   "latex": "h_\\theta(x) = g(\\theta^T \\cdot x)",
+   "meaning": "Logistic regression hypothesis: sigmoid applied to the linear prediction theta^T x.",
+   "topic_area": "logistic regression",
+   "related_equations": [
+    "sigmoid",
+    "multivariate_linear_regression_hypothesis",
+    "logistic_regression_probability",
+    "decision_threshold_condition",
+    "neuron_output_activation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.1:s020",
+    "D2.1:s026",
+    "D2.1:s036",
+    "D2.1:s045",
+    "D2.1:s074"
+   ]
+  },
+  {
+   "canonical_name": "sigmoid",
+   "latex": "g(z) = \\frac{1}{1+e^{-z}}",
+   "meaning": "Sigmoid / logistic function squashing any real z into (0,1).",
+   "topic_area": "logistic regression",
+   "related_equations": [
+    "logistic_regression_hypothesis",
+    "sigmoid_limits",
+    "sigmoid_derivative",
+    "neuron_output_activation",
+    "tanh_activation",
+    "relu_activation",
+    "softmax"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.1:s020",
+    "D2.1:s022",
+    "D2.3:s059",
+    "D3.1:s065"
+   ]
+  },
+  {
+   "canonical_name": "sigmoid_limits",
+   "latex": "z\\to\\infty,\\ e^{-z}\\to 0;\\quad z\\to-\\infty,\\ e^{-z}\\to\\infty",
+   "meaning": "Limit behaviour of e^-z that explains why g(z) tends to 1 for large z and to 0 for very negative z.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s020"
+   ]
+  },
+  {
+   "canonical_name": "feature_vector_example",
+   "latex": "x=\\begin{bmatrix}x_0\\\\x_1\\\\x_2\\end{bmatrix}=\\begin{bmatrix}1\\\\ \\text{Tumor size}\\\\ \\text{Neovascularisation level}\\end{bmatrix}",
+   "meaning": "Feature vector for the tumour example with intercept term x_0 = 1.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s026"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_probability",
+   "latex": "h_\\theta(x)=\\frac{1}{1+e^{-(\\theta^T\\cdot x)}}=p(y=1\\mid x;\\theta)",
+   "meaning": "The sigmoid output equals the conditional probability that y = 1 given x and parameters theta.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s028"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_probability_class0",
+   "latex": "p(y=0\\mid x;\\theta)=1-h_\\theta(x)",
+   "meaning": "Probability of class 0 is the complement of h.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s028"
+   ]
+  },
+  {
+   "canonical_name": "odds",
+   "latex": "\\frac{p(y=1)}{1-p(y=1)}",
+   "meaning": "Odds of class 1; its logarithm is the log odds (logit), labelled 'Log odds' on the slide.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s028"
+   ]
+  },
+  {
+   "canonical_name": "decision_threshold_condition",
+   "latex": "h_\\theta(x)\\ge 0.5 \\iff \\theta^T\\cdot x\\ge 0",
+   "meaning": "Predicting class 1 when h >= 0.5 is the same as theta^T x >= 0.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s030",
+    "D2.2:s026"
+   ]
+  },
+  {
+   "canonical_name": "decision_boundary_example_parameters",
+   "latex": "\\theta=\\begin{bmatrix}-1\\\\0\\\\0\\\\1\\\\1\\end{bmatrix}",
+   "meaning": "Example parameters giving a circular boundary.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s045"
+   ],
+   "worked_examples": [
+    "D2.1:s036"
+   ]
+  },
+  {
+   "canonical_name": "decision_boundary_linear",
+   "latex": "y=1\\ \\text{if}\\ -3\\cdot 1+1\\cdot x_1+1\\cdot x_2\\ge 0",
+   "meaning": "Predict class 1 when theta^T x >= 0, here -3 + x1 + x2 >= 0.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D2.1:s036",
+    "D2.1:s039"
+   ]
+  },
+  {
+   "canonical_name": "decision_boundary_nonlinear_circle",
+   "latex": "x_1^2+x_2^2\\ge 1",
+   "meaning": "Equivalent: outside the unit circle.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s045"
+   ],
+   "worked_examples": [
+    "D2.1:s045"
+   ]
+  },
+  {
+   "canonical_name": "mse_per_sample_cost",
+   "latex": "\\mathrm{Cost}(x)=\\frac{1}{2}\\left(h_\\theta(x)-y\\right)^2",
+   "meaning": "Half squared error of one sample, 1/2 (prediction - target)^2; averaging it over the samples gives the MSE cost, and in the backprop example it is the cost of one example.",
+   "topic_area": "cost functions (MSE)",
+   "related_equations": [
+    "mse_cost_linear_regression",
+    "cost_as_average_of_per_sample_cost",
+    "squared_error",
+    "mse_derivative_wrt_output_activation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.1:s051",
+    "D2.1:s058",
+    "D3.1:s108"
+   ],
+   "worked_examples": [
+    "D3.1:s090"
+   ]
+  },
+  {
+   "canonical_name": "cost_as_average_of_per_sample_cost",
+   "latex": "J(\\theta)=\\frac{1}{m}\\sum_{i=1}^{m}\\mathrm{Cost}(x^{i})",
+   "meaning": "Total cost as the average of per-sample costs.",
+   "topic_area": "cost functions (MSE)",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s051",
+    "D2.1:s058",
+    "D2.1:s062",
+    "D2.1:s066-s067"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_cost_per_sample_piecewise",
+   "latex": "\\mathrm{Cost}(x)=\\begin{cases}-\\log(h_\\theta(x)) & \\text{if } y=1\\\\ -\\log(1-h_\\theta(x)) & \\text{if } y=0\\end{cases}",
+   "meaning": "Per-sample logistic cost in piecewise form.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s060",
+    "D2.1:s062",
+    "D2.1:s066-s067",
+    "D2.1:s070-s071"
+   ]
+  },
+  {
+   "canonical_name": "squared_error",
+   "latex": "(\\mathrm{Pred}-\\mathrm{Real})^2",
+   "meaning": "Squared difference between a prediction and the true value, (pred - real)^2, the building block of the MSE.",
+   "topic_area": "cost functions (MSE)",
+   "related_equations": [
+    "mse_per_sample_cost",
+    "mean_squared_error"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.3:s013"
+   ],
+   "worked_examples": [
+    "D2.1:s066"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_cost_per_sample",
+   "latex": "\\mathrm{Cost}(x)=-y\\cdot\\log(h_\\theta(x))-(1-y)\\cdot\\log(1-h_\\theta(x))",
+   "meaning": "Single-expression per-sample logistic cost that equals the piecewise form for y in {0,1}.",
+   "topic_area": "logistic regression",
+   "related_equations": [
+    "logistic_regression_cost_per_sample_piecewise",
+    "logistic_regression_cost",
+    "cross_entropy_single_output_neuron"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.1:s070-s071"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_cost_y0_case",
+   "latex": "y=0:\\ -0\\cdot\\log(h_\\theta(x))-(1-0)\\cdot\\log(1-h_\\theta(x)) = -\\log(1-h_\\theta(x))",
+   "meaning": "Substituting y = 0 leaves -log(1 - h).",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s070"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_cost_y1_case",
+   "latex": "y=1:\\ -1\\cdot\\log(h_\\theta(x))-(1-1)\\cdot\\log(1-h_\\theta(x)) = -\\log(h_\\theta(x))",
+   "meaning": "Substituting y = 1 leaves -log(h).",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.1:s071"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_cost",
+   "latex": "J(\\theta)=\\frac{1}{m}\\sum_{i=1}^{m}-y^{(i)}\\cdot\\log\\left(h_\\theta(x^{(i)})\\right)-\\left(1-y^{(i)}\\right)\\cdot\\log\\left(1-h_\\theta(x^{(i)})\\right)",
+   "meaning": "Logistic regression cost (binary cross-entropy) averaged over m samples.",
+   "topic_area": "logistic regression",
+   "related_equations": [
+    "logistic_regression_cost_per_sample",
+    "logistic_regression_cost_per_sample_piecewise",
+    "cost_as_average_of_per_sample_cost",
+    "logistic_regression_gradient",
+    "l2_regularised_logistic_cost",
+    "neural_network_cost_cross_entropy",
+    "categorical_cross_entropy_loss"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.1:s073",
+    "D2.2:s065",
+    "D2.2:s071",
+    "D2.t:s005",
+    "D3.1:s005",
+    "D3.1:s059"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_gradient",
+   "latex": "\\frac{\\partial}{\\partial\\theta_j}J(\\theta)=\\frac{1}{m}\\sum_{i=1}^{m}\\left(\\left(h_\\theta(x^{(i)})-y^{(i)}\\right)\\cdot x_j^{(i)}\\right)",
+   "meaning": "Partial derivative of the logistic cost w.r.t. theta_j; same form as the linear regression gradient.",
+   "topic_area": "logistic regression",
+   "related_equations": [
+    "logistic_regression_cost",
+    "mse_cost_gradient_theta1",
+    "logistic_regression_gd_update_thetaj"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.1:s074",
+    "D2.t:s005"
+   ]
+  },
+  {
+   "canonical_name": "logistic_regression_gd_update_thetaj",
+   "latex": "\\theta_j:=\\theta_j-\\frac{\\alpha}{m}\\sum_{i=1}^{m}\\left(\\left(h_\\theta(x^{(i)})-y^{(i)}\\right)\\cdot x_j^{(i)}\\right)",
+   "meaning": "Gradient descent update of parameter theta_j.",
+   "topic_area": "gradient descent",
+   "related_equations": [
+    "linear_regression_gd_update_thetaj",
+    "logistic_regression_gradient",
+    "gradient_descent_update"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.1:s074"
+   ]
+  },
+  {
+   "canonical_name": "one_vs_rest_hypothesis",
+   "latex": "h_\\theta^{(i)}(x)=P(y=i\\mid x;\\theta)",
+   "meaning": "Output of the i-th binary classifier: probability that the sample belongs to class i.",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.2:s005"
+   ]
+  },
+  {
+   "canonical_name": "multiclass_predicted_class_argmax",
+   "latex": "\\hat{y}=\\arg\\max_i\\, h_\\theta^{(i)}(x)",
+   "meaning": "Predicted class is the one whose classifier gives the maximum probability (slide: 'Predicted class = max(predictions)').",
+   "topic_area": "logistic regression",
+   "curated": true,
+   "occurrences": [
+    "D2.2:s005"
+   ]
+  },
+  {
+   "canonical_name": "pearson_correlation",
+   "latex": "r=\\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{\\sqrt{\\sum (x_i-\\bar{x})^2\\sum (y_i-\\bar{y})^2}}",
+   "meaning": "Pearson correlation coefficient between two variables (here predicted and real values).",
+   "topic_area": "performance metrics",
+   "related_equations": [
+    "covariance_two_features",
+    "r_squared"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s007-s008",
+    "D5.2:s025"
+   ]
+  },
+  {
+   "canonical_name": "r_squared",
+   "latex": "R^2_{sq}=1-\\frac{RSS}{TSS}",
+   "meaning": "Fraction of the variance in Y explained by the regression line.",
+   "topic_area": "performance metrics",
+   "related_equations": [
+    "residual_sum_of_squares",
+    "total_sum_of_squares",
+    "explained_sum_of_squares",
+    "pearson_correlation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s009"
+   ]
+  },
+  {
+   "canonical_name": "residual_sum_of_squares",
+   "latex": "RSS=\\sum (Y_i-Y_{fitted})^2",
+   "meaning": "Unexplained variation around the fitted line.",
+   "topic_area": "performance metrics",
+   "curated": true,
+   "occurrences": [
+    "D2.2:s009"
+   ]
+  },
+  {
+   "canonical_name": "explained_sum_of_squares",
+   "latex": "ESS=\\sum (Y_{fitted}-Y_{mean})^2",
+   "meaning": "Variation explained by the fitted line.",
+   "topic_area": "performance metrics",
+   "curated": true,
+   "occurrences": [
+    "D2.2:s009"
+   ]
+  },
+  {
+   "canonical_name": "total_sum_of_squares",
+   "latex": "TSS=\\sum (Y_i-Y_{mean})^2",
+   "meaning": "Total variation of Y around its mean.",
+   "topic_area": "performance metrics",
+   "curated": true,
+   "occurrences": [
+    "D2.2:s009"
+   ]
+  },
+  {
+   "canonical_name": "accuracy",
+   "latex": "\\text{Accuracy}=\\frac{9}{10}=90\\%",
+   "meaning": "Accuracy as the fraction of correct predictions in the example.",
+   "topic_area": "performance metrics",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D2.2:s013"
+   ]
+  },
+  {
+   "canonical_name": "sensitivity_true_positive_rate",
+   "latex": "\\text{Sensitivity (true positive rate)}=\\frac{TP}{TP+FN}",
+   "meaning": "Fraction of actual positives that are correctly predicted positive (also called recall).",
+   "topic_area": "performance metrics",
+   "related_equations": [
+    "specificity_true_negative_rate",
+    "precision",
+    "auc_interpretation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s019",
+    "D2.2:s022",
+    "D2.2:s036"
+   ]
+  },
+  {
+   "canonical_name": "specificity_true_negative_rate",
+   "latex": "\\text{Specificity (true negative rate)}=\\frac{TN}{TN+FP}",
+   "meaning": "Fraction of actual negatives that are correctly predicted negative.",
+   "topic_area": "performance metrics",
+   "curated": true,
+   "occurrences": [
+    "D2.2:s019",
+    "D2.2:s022"
+   ]
+  },
+  {
+   "canonical_name": "sensitivity_specificity_always_positive_example",
+   "latex": "\\text{Sensitivity}=100\\%,\\ \\text{Specificity}=0\\%",
+   "meaning": "Sensitivity and specificity of the always-positive classifier in the ten-sample example.",
+   "topic_area": "performance metrics",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D2.2:s021"
+   ]
+  },
+  {
+   "canonical_name": "classification_threshold_rule",
+   "latex": "\\text{if } h_\\theta(x)\\ge 0.95 \\text{ classify as positive, else classify as negative}",
+   "meaning": "Decision rule with a custom threshold (0.95).",
+   "topic_area": "performance metrics",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D2.2:s027-s028"
+   ]
+  },
+  {
+   "canonical_name": "auc_interpretation",
+   "latex": "\\mathrm{AUC}\\in[0.5,1]:\\ 0.5=\\text{random},\\ 1=\\text{perfect}",
+   "meaning": "Interpretation of AUC values.",
+   "topic_area": "performance metrics",
+   "curated": true,
+   "occurrences": [
+    "D2.2:s034"
+   ]
+  },
+  {
+   "canonical_name": "precision",
+   "latex": "\\text{Precision}=\\frac{TP}{TP+FP}",
+   "meaning": "Fraction of predicted positives that are truly positive.",
+   "topic_area": "performance metrics",
+   "related_equations": [
+    "sensitivity_true_positive_rate",
+    "f1_score"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s036-s037"
+   ]
+  },
+  {
+   "canonical_name": "l2_regularised_logistic_cost",
+   "latex": "J(\\theta_0\\ldots\\theta_n)=\\frac{1}{m}\\sum_{i=1}^{m}\\left(-y^{(i)}\\cdot\\log\\left(h_\\theta(x^{(i)})\\right)-\\left(1-y^{(i)}\\right)\\cdot\\log\\left(1-h_\\theta(x^{(i)})\\right)\\right)+\\frac{\\lambda}{2m}\\sum_{j=1}^{n}\\theta_j^2",
+   "meaning": "Logistic cost plus an L2 penalty lambda/(2m) times the sum of squared parameters (intercept theta_0 excluded from the sum, j starts at 1).",
+   "topic_area": "regularisation",
+   "related_equations": [
+    "logistic_regression_cost",
+    "l2_penalty",
+    "ridge_regression_cost",
+    "neural_network_cost_l2_regularised"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s065",
+    "D2.2:s070-s071"
+   ]
+  },
+  {
+   "canonical_name": "hyperparameter_grid_alpha",
+   "latex": "\\alpha=[0.001,\\,0.01,\\,0.1,\\,1,\\,10]",
+   "meaning": "Candidate learning rates used in the nested cross-validation example.",
+   "topic_area": "hyperparameter selection and nested cross-validation",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D2.2:s080"
+   ]
+  },
+  {
+   "canonical_name": "nested_cv_model_count",
+   "latex": "10\\times 10\\times 5=500\\ \\text{models}",
+   "meaning": "Number of models trained in the nested cross-validation example (outer folds x inner folds x alpha values).",
+   "topic_area": "hyperparameter selection and nested cross-validation",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D2.2:s081"
+   ]
+  },
+  {
+   "canonical_name": "neuron_weighted_sum",
+   "latex": "z=wx+b",
+   "meaning": "Weighted input (pre-activation) z of a neuron: bias plus the weighted sum of its inputs, written as z = wx + b, b + sum_i w_i x_i, the augmented row vector [1 x] times [b; w], or a row of Theta times the previous layer's activations.",
+   "topic_area": "neural networks: forward propagation",
+   "related_equations": [
+    "neuron_output_activation",
+    "multivariate_linear_regression_hypothesis",
+    "forward_propagation_vectorised"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.3:s049",
+    "D2.3:s054",
+    "D2.3:s056",
+    "D2.3:s058",
+    "D3.1:s065",
+    "D3.1:s067"
+   ]
+  },
+  {
+   "canonical_name": "neuron_output_activation",
+   "latex": "\\sigma(z)",
+   "meaning": "Output (activation) of a neuron: the activation function (sigmoid sigma, or f/g) applied to the weighted sum of its inputs plus bias, a = g(w.x + b); written with one input, as a sum, or with the augmented input row vector [1 x] times [b w].",
+   "topic_area": "neural networks: forward propagation",
+   "related_equations": [
+    "neuron_weighted_sum",
+    "sigmoid",
+    "logistic_regression_hypothesis",
+    "forward_propagation_hidden_unit"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.3:s049",
+    "D2.3:s054",
+    "D2.3:s074",
+    "D2.3:s076",
+    "D3.1:s015"
+   ]
+  },
+  {
+   "canonical_name": "tanh_activation",
+   "latex": "\\tanh(x)=\\frac{2}{1+e^{-2x}}-1",
+   "meaning": "Hyperbolic tangent activation, range (-1,1).",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s059"
+   ]
+  },
+  {
+   "canonical_name": "relu_activation",
+   "latex": "f(x)=\\begin{cases}0 & x<0\\\\ x & x\\ge 0\\end{cases}",
+   "meaning": "Rectified linear unit activation.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s059"
+   ]
+  },
+  {
+   "canonical_name": "swiglu_activation",
+   "latex": "\\mathrm{SwiGLU}(x)=(Wx+b)\\ast\\mathrm{Swish}(Vx+c)",
+   "meaning": "SwiGLU: element-wise product of a linear projection and a Swish-gated projection.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s061"
+   ]
+  },
+  {
+   "canonical_name": "swish_activation",
+   "latex": "\\mathrm{Swish}(Vx+c)=(Vx+c)\\ast\\sigma\\big(\\beta(Vx+c)\\big)",
+   "meaning": "Swish: input times sigmoid of beta times input.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s061"
+   ]
+  },
+  {
+   "canonical_name": "activation_notation",
+   "latex": "a_1^{(2)}",
+   "meaning": "Activation of neuron 1 in layer 2.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s069-s070"
+   ]
+  },
+  {
+   "canonical_name": "network_output_activation",
+   "latex": "a_1^{(3)}=h_\\Theta(x)",
+   "meaning": "The output of the network is the activation of its single output unit.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s071"
+   ]
+  },
+  {
+   "canonical_name": "forward_propagation_numeric_example",
+   "latex": "\\sigma\\left(\\begin{bmatrix}1 & 66 & 39 & 12\\end{bmatrix}\\cdot\\begin{bmatrix}-0.5\\\\ -2\\\\ 4\\\\ 1.5\\end{bmatrix}\\right)=\\sigma(41.5)\\approx 0.999",
+   "meaning": "Activation of a hidden neuron: z = -0.5 + 66*(-2) + 39*4 + 12*1.5 = 41.5 and sigma(41.5) is approximately 0.999.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D2.3:s074"
+   ]
+  },
+  {
+   "canonical_name": "forward_propagation_layer_row_vector",
+   "latex": "\\sigma\\left(\\begin{bmatrix}1 & x_1 & x_2 & x_3\\end{bmatrix}\\begin{bmatrix}b_1 & b_2 & b_3\\\\ w_{11} & w_{21} & w_{31}\\\\ w_{12} & w_{22} & w_{32}\\\\ w_{13} & w_{23} & w_{33}\\end{bmatrix}\\right)\\to\\sigma\\left(\\begin{bmatrix}1 & 2 & 3\\end{bmatrix}\\right)=\\begin{bmatrix}\\sigma(1) & \\sigma(2) & \\sigma(3)\\end{bmatrix}",
+   "meaning": "Layer activations as the element-wise sigmoid of the augmented input row vector times the matrix of biases and weights (one column per unit); [1 2 3] are example pre-activation values.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s077"
+   ]
+  },
+  {
+   "canonical_name": "forward_propagation_layer_column_vector",
+   "latex": "\\sigma\\left(\\begin{bmatrix}b_1 & w_{11} & w_{12} & w_{31}\\\\ b_2 & w_{21} & w_{22} & w_{23}\\\\ b_3 & w_{31} & w_{32} & w_{33}\\end{bmatrix}\\begin{bmatrix}1\\\\ x_1\\\\ x_2\\\\ x_3\\end{bmatrix}\\right)\\to\\sigma\\left(\\begin{bmatrix}1\\\\ 2\\\\ 3\\end{bmatrix}\\right)\\to\\begin{bmatrix}\\sigma(1)\\\\ \\sigma(2)\\\\ \\sigma(3)\\end{bmatrix}",
+   "meaning": "Layer activations as sigma of the matrix [b | W] times the augmented column input vector, transcribed as printed: the first row's last entry is printed as w_31 where w_13 is meant (see errata).",
+   "topic_area": "neural networks: forward propagation",
+   "related_equations": [
+    "forward_propagation_layer_row_vector",
+    "theta_matrix_layer1",
+    "forward_propagation_vectorised"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.3:s078",
+    "D2.3:s088"
+   ]
+  },
+  {
+   "canonical_name": "forward_propagation_hidden_unit",
+   "latex": "a_1^{(2)}=g\\left(\\Theta_{10}^{(1)}x_0+\\Theta_{11}^{(1)}x_1+\\Theta_{12}^{(1)}x_2+\\Theta_{13}^{(1)}x_3\\right)",
+   "meaning": "Activation of hidden unit 1 as g of the weighted sum with x_0 = 1 for the bias.",
+   "topic_area": "neural networks: forward propagation",
+   "related_equations": [
+    "forward_propagation_output_unit",
+    "theta_matrix_layer1",
+    "neuron_output_activation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.3:s079"
+   ]
+  },
+  {
+   "canonical_name": "theta_matrix_layer1",
+   "latex": "\\Theta^{(1)}=\\begin{bmatrix}b_1 & w_{11} & w_{12} & w_{13}\\\\ b_2 & w_{21} & w_{22} & w_{23}\\\\ b_3 & w_{31} & w_{32} & w_{33}\\end{bmatrix}",
+   "meaning": "Parameter matrix mapping layer 1 to layer 2: one row per hidden unit, first column holds the biases.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s079"
+   ]
+  },
+  {
+   "canonical_name": "forward_propagation_output_unit",
+   "latex": "h_\\Theta(x)=a_1^{(3)}=g\\left(\\Theta_{10}^{(2)}a_0^{(2)}+\\Theta_{11}^{(2)}a_1^{(2)}+\\Theta_{12}^{(2)}a_2^{(2)}+\\Theta_{13}^{(2)}a_3^{(2)}\\right)",
+   "meaning": "Network output as g of the weighted sum of the hidden activations (a_0^(2) = 1 is the bias).",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s080"
+   ]
+  },
+  {
+   "canonical_name": "theta_matrix_layer2",
+   "latex": "\\Theta^{(2)}=\\begin{bmatrix}b_1 & w_{11} & w_{12} & w_{13}\\end{bmatrix}",
+   "meaning": "Parameter matrix from layer 2 to layer 3 (one output unit).",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s080"
+   ]
+  },
+  {
+   "canonical_name": "network_output_dimension_multiclass",
+   "latex": "h_\\Theta(x)\\in\\mathbb{R}^4",
+   "meaning": "Output of a network for four classes is a 4-dimensional vector.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s085"
+   ]
+  },
+  {
+   "canonical_name": "one_hot_target_vectors",
+   "latex": "h_\\Theta(x)\\approx\\begin{bmatrix}1\\\\0\\\\0\\\\0\\end{bmatrix},\\ \\begin{bmatrix}0\\\\1\\\\0\\\\0\\end{bmatrix},\\ \\begin{bmatrix}0\\\\0\\\\1\\\\0\\end{bmatrix},\\ \\ldots",
+   "meaning": "Desired network outputs: one-hot vectors, one per class (pedestrian, car, motorcycle, truck).",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s085",
+    "D2.3:s087"
+   ]
+  },
+  {
+   "canonical_name": "training_set_notation",
+   "latex": "(x^{(1)},y^{(1)}),(x^{(2)},y^{(2)}),\\ldots,(x^{(m)},y^{(m)})",
+   "meaning": "Training set of m labelled samples; each y^(i) is a one-hot vector.",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s085"
+   ]
+  },
+  {
+   "canonical_name": "theta_matrix_definition",
+   "latex": "\\Theta^{(j)}:\\ \\text{matrix of weights controlling function mapping from layer } j \\text{ to layer } j+1",
+   "meaning": "Definition of the weight matrix Theta^(j).",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s087"
+   ]
+  },
+  {
+   "canonical_name": "parameter_count_theta2",
+   "latex": "5\\cdot 10+10=60",
+   "meaning": "Number of parameters in Theta^(2): 5*10 weights between the 5 hidden and 10 output units plus 10 biases (one per output unit).",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D2.3:s087-s088"
+   ]
+  },
+  {
+   "canonical_name": "gnn_message_passing_update",
+   "latex": "h_1^{(k+1)}=\\mathrm{UPDATE}\\left(h_1^{(k)},\\ \\mathrm{AGGREGATE}\\left(\\{h_j^{(k)}:j\\in\\mathcal{N}(1)\\}\\right)\\right)",
+   "meaning": "Schematic message passing step: aggregate neighbour features then update the node feature vector (only the boxes AGGREGATE and UPDATE and h^(k), h^(k+1) are drawn; the formula is a summary of the diagram).",
+   "topic_area": "neural networks: forward propagation",
+   "curated": true,
+   "occurrences": [
+    "D2.3:s093"
+   ]
+  },
+  {
+   "canonical_name": "nn_cost_as_function_of_neurons",
+   "latex": "J(\\mathrm{neuron}_1,\\mathrm{neuron}_2,\\mathrm{neuron}_3,\\ldots,\\mathrm{neuron}_n) = \\text{network predictions} - \\text{real values}",
+   "meaning": "The cost is a function of all neurons (their weights and biases): the difference between network predictions and real values (actually binary cross-entropy is used).",
+   "topic_area": "neural networks: output layer and cost",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s009"
+   ]
+  },
+  {
+   "canonical_name": "cost_gradient_slope",
+   "latex": "\\frac{\\partial E}{\\partial w_{ij}} = \\text{slope}",
+   "meaning": "Partial derivative of the error E with respect to a weight w_ij; the slope of the cost in the direction of that weight.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s022"
+   ]
+  },
+  {
+   "canonical_name": "cross_entropy_single_output_neuron",
+   "latex": "\\mathrm{Cost}(x^{(3)};\\text{5th neuron}) = -\\left[y_5^{(3)}\\log\\big(h_\\theta(x^{(3)})\\big)_5 + \\big(1-y_5^{(3)}\\big)\\log\\big(1-(h_\\theta(x^{(3)}))_5\\big)\\right] = -\\log(0.2) \\approx 0.69897",
+   "meaning": "Cost contribution of one output neuron for one sample; with y=0 and prediction 0.8 it equals -log(0.2) ~ 0.69897 (base-10 log on the slide).",
+   "topic_area": "neural networks: output layer and cost",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D3.1:s057"
+   ]
+  },
+  {
+   "canonical_name": "neural_network_cost_cross_entropy",
+   "latex": "\\mathrm{Cost}(x) = -\\frac{1}{m}\\left[\\sum_{i=1}^{m}\\sum_{k=1}^{K} y_k^{(i)}\\log\\big(h_\\theta(x^{(i)})\\big)_k + \\big(1-y_k^{(i)}\\big)\\log\\big(1-(h_\\theta(x^{(i)}))_k\\big)\\right]",
+   "meaning": "Cost of a neural network with K sigmoid output units: the logistic regression (binary cross-entropy) cost summed over the K outputs and averaged over the m samples.",
+   "topic_area": "neural networks: output layer and cost",
+   "related_equations": [
+    "logistic_regression_cost",
+    "cross_entropy_single_output_neuron",
+    "neural_network_cost_l2_regularised",
+    "categorical_cross_entropy_loss"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s059"
+   ]
+  },
+  {
+   "canonical_name": "l2_regularisation_term_neural_network",
+   "latex": "\\frac{\\lambda}{2m}\\sum_{l=1}^{L-1}\\sum_{i=1}^{s_l}\\sum_{j=1}^{s_{l+1}}\\big(\\theta_{ij}^{(l)}\\big)^2",
+   "meaning": "L2 penalty on all weights of all layers added to the neural network cost, scaled by lambda/(2m).",
+   "topic_area": "regularisation",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s061"
+   ]
+  },
+  {
+   "canonical_name": "neural_network_cost_l2_regularised",
+   "latex": "\\mathrm{Cost}(\\theta) = -\\frac{1}{m}\\left[\\sum_{i=1}^{m}\\sum_{k=1}^{K} y_k^{(i)}\\log\\big(h_\\theta(x^{(i)})\\big)_k + \\big(1-y_k^{(i)}\\big)\\log\\big(1-(h_\\theta(x^{(i)}))_k\\big)\\right] + \\frac{\\lambda}{2m}\\sum_{l=1}^{L-1}\\sum_{i=1}^{s_l}\\sum_{j=1}^{s_{l+1}}\\big(\\theta_{ij}^{(l)}\\big)^2",
+   "meaning": "Regularised cross-entropy cost of a neural network: data term averaged over m samples and K outputs plus L2 penalty on all weights and biases.",
+   "topic_area": "regularisation",
+   "related_equations": [
+    "neural_network_cost_cross_entropy",
+    "l2_regularisation_term_neural_network",
+    "l2_regularised_logistic_cost"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s064"
+   ]
+  },
+  {
+   "canonical_name": "forward_propagation_vectorised",
+   "latex": "a^{(1)}=x,\\; z^{(l+1)}=\\Theta^{(l)}a^{(l)},\\; a^{(l+1)}=g(z^{(l+1)}),\\; h_\\Theta(x)=a^{(L)}",
+   "meaning": "Forward propagation of one training example through a layered network.",
+   "topic_area": "neural networks: forward propagation",
+   "related_equations": [
+    "forward_propagation_hidden_unit",
+    "forward_propagation_output_unit",
+    "forward_propagation_layer_column_vector",
+    "forward_propagation_layer_row_vector",
+    "neuron_weighted_sum",
+    "linear_regression_prediction_matrix_form"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s065"
+   ]
+  },
+  {
+   "canonical_name": "cost_change_first_order_in_z",
+   "latex": "\\Delta C \\approx \\frac{\\partial C}{\\partial z_j^{(l)}}\\,\\Delta z_j^{(l)}",
+   "meaning": "First-order change of the total cost when the neuron input z_j(l) is nudged by a small amount.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s069"
+   ]
+  },
+  {
+   "canonical_name": "backprop_neuron_error_definition",
+   "latex": "\\delta_j^{(l)} = \\frac{\\partial C}{\\partial z_j^{(l)}}",
+   "meaning": "Partial derivative of the cost with respect to the weighted input of neuron j in layer l; heuristically how wrong the neuron is.",
+   "topic_area": "backpropagation and the chain rule",
+   "related_equations": [
+    "backprop_bias_gradient",
+    "backprop_weight_gradient",
+    "backprop_output_delta",
+    "backprop_hidden_delta"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s071-s073",
+    "D3.1:s075",
+    "D3.1:s113",
+    "D3.1:s117"
+   ]
+  },
+  {
+   "canonical_name": "backprop_bias_gradient_chain_rule",
+   "latex": "\\frac{\\partial C}{\\partial b_j^{(l)}} = \\frac{\\partial C}{\\partial z_j^{(l)}}\\cdot\\frac{\\partial z_j^{(l)}}{\\partial b_j^{(l)}} = \\delta_j^{(l)}\\cdot\\frac{\\partial\\left(\\sum_{k=1}^{n_{\\mathrm{weights}}} w_{jk}^{(l)}a^{(l-1)}+b_j^{(l)}\\right)}{\\partial b_j^{(l)}}",
+   "meaning": "Chain rule for the gradient of the cost w.r.t. a neuron's bias: dC/dz times dz/db, with dC/dz = delta.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s075"
+   ]
+  },
+  {
+   "canonical_name": "backprop_bias_gradient",
+   "latex": "\\frac{\\partial C}{\\partial b_j^{(l)}}=\\frac{\\partial C}{\\partial z_j^{(l)}}\\cdot\\frac{\\partial z_j^{(l)}}{\\partial b_j^{(l)}}=\\delta_j^{(l)}",
+   "meaning": "The gradient of the cost w.r.t. a bias equals the neuron error delta, since dz/db = 1.",
+   "topic_area": "backpropagation and the chain rule",
+   "related_equations": [
+    "backprop_neuron_error_definition",
+    "backprop_bias_gradient_chain_rule",
+    "backprop_bias_gradient_three_factor_chain",
+    "backprop_weight_gradient"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s085",
+    "D3.1:s113",
+    "D3.1:s117"
+   ]
+  },
+  {
+   "canonical_name": "backprop_weight_gradient",
+   "latex": "\\frac{\\partial C}{\\partial w_{jk}^{(l)}}=\\delta_j^{(l)}\\cdot a^{(l-1)}",
+   "meaning": "The gradient of the cost w.r.t. a weight equals the neuron error delta times the activation of the previous-layer neuron feeding through that weight.",
+   "topic_area": "backpropagation and the chain rule",
+   "related_equations": [
+    "backprop_neuron_error_definition",
+    "backprop_bias_gradient",
+    "backprop_weight_gradient_three_factor_chain",
+    "chain_rule"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s085",
+    "D3.1:s113",
+    "D3.1:s117"
+   ]
+  },
+  {
+   "canonical_name": "backprop_neuron_gradients_summary",
+   "latex": "\\delta_j^{(l)}=\\frac{\\partial C}{\\partial z_j^{(l)}}\\;\\Big|\\;\\frac{\\partial C}{\\partial b_j^{(l)}}=\\frac{\\partial C}{\\partial z_j^{(l)}}\\frac{\\partial z_j^{(l)}}{\\partial b_j^{(l)}}=\\delta_j^{(l)}\\;\\Big|\\;\\frac{\\partial C}{\\partial w_{jk}^{(l)}}=\\delta_j^{(l)}\\,a^{(l-1)}",
+   "meaning": "Summary of the neuron error and the bias and weight gradients: dC/db = delta, dC/dw = delta * a(l-1).",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s086"
+   ]
+  },
+  {
+   "canonical_name": "backprop_bias_gradient_three_factor_chain",
+   "latex": "\\frac{\\partial C}{\\partial b_j^{(l)}}=\\frac{\\partial C}{\\partial a_j^{(l)}}\\cdot\\frac{\\partial a_j^{(l)}}{\\partial z_j^{(l)}}\\cdot\\frac{\\partial z_j^{(l)}}{\\partial b_j^{(l)}}",
+   "meaning": "Bias gradient as product of dC/da, da/dz (activation derivative) and dz/db.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s093"
+   ]
+  },
+  {
+   "canonical_name": "backprop_weight_gradient_three_factor_chain",
+   "latex": "\\frac{\\partial C}{\\partial w_{jk}^{(l)}}=\\frac{\\partial C}{\\partial a_j^{(l)}}\\cdot\\frac{\\partial a_j^{(l)}}{\\partial z_j^{(l)}}\\cdot\\frac{\\partial z_j^{(l)}}{\\partial w_{jk}^{(l)}}",
+   "meaning": "Weight gradient as product of dC/da, da/dz and dz/dw.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s094"
+   ]
+  },
+  {
+   "canonical_name": "backprop_previous_activation_gradient_chain",
+   "latex": "\\frac{\\partial C}{\\partial a_j^{(l-1)}}=\\frac{\\partial C}{\\partial a_j^{(l)}}\\cdot\\frac{\\partial a_j^{(l)}}{\\partial z_j^{(l)}}\\cdot\\frac{\\partial z_j^{(l)}}{\\partial a_j^{(l-1)}}",
+   "meaning": "Gradient of the cost w.r.t. the previous layer's activation, used to propagate the error back.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s095"
+   ]
+  },
+  {
+   "canonical_name": "backprop_hidden_weight_gradient_chain",
+   "latex": "\\frac{\\partial C}{\\partial w_{11}^{(2)}}=\\frac{\\partial C}{\\partial a_1^{(3)}}\\cdot\\frac{\\partial a_1^{(3)}}{\\partial z_1^{(3)}}\\cdot\\frac{\\partial z_1^{(3)}}{\\partial a_1^{(2)}}\\cdot\\frac{\\partial a_1^{(2)}}{\\partial z_1^{(2)}}\\cdot\\frac{\\partial z_1^{(2)}}{\\partial w_{11}^{(2)}}",
+   "meaning": "Chain rule for the gradient of the cost w.r.t. the hidden-layer weight w(2)_11 in the toy network: five factors from the cost back to the weight.",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [
+    "D3.1:s098-s099",
+    "D3.1:s105"
+   ]
+  },
+  {
+   "canonical_name": "mse_derivative_wrt_output_activation",
+   "latex": "\\frac{\\partial C}{\\partial a_1^{(3)}} = y - a^{(L)} = 1-0.44 = 0.56",
+   "meaning": "Derivative of the half squared error w.r.t. the output activation, as written on the slide: y - a(L) = 1 - 0.44 = 0.56. Note: strictly, d/da [1/2 (y - a)^2] = -(y - a) = a - y = -0.56; the slide drops the minus sign here, while the summary slides (p113-117) use (a_j(L) - y_j).",
+   "topic_area": "backpropagation and the chain rule",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D3.1:s108"
+   ]
+  },
+  {
+   "canonical_name": "sigmoid_derivative",
+   "latex": "\\frac{\\partial a_1^{(3)}}{\\partial z_1^{(3)}} = \\sigma'(z_1^{(3)}) = \\sigma(z_1^{(3)})\\,\\big(1-\\sigma(z_1^{(3)})\\big)",
+   "meaning": "Derivative of the sigmoid activation: sigma(z) times (1 - sigma(z)).",
+   "topic_area": "backpropagation and the chain rule",
+   "related_equations": [
+    "sigmoid",
+    "backprop_output_delta",
+    "backprop_hidden_delta"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s109"
+   ],
+   "worked_examples": [
+    "D3.1:s111"
+   ]
+  },
+  {
+   "canonical_name": "backprop_output_delta",
+   "latex": "\\delta_j^{(L)}=\\frac{\\partial C}{\\partial z_j^{(L)}}=(a_j^{(L)}-y_j)\\,\\sigma(z_j^{(L)})\\,\\big(1-\\sigma(z_j^{(L)})\\big)",
+   "meaning": "Error of an output neuron: (a - y) times sigma'(z); valid for MSE cost (for binary cross-entropy the sigma' factor cancels and it simplifies to a - y according to the page 113 footnote).",
+   "topic_area": "backpropagation and the chain rule",
+   "related_equations": [
+    "backprop_neuron_error_definition",
+    "backprop_hidden_delta",
+    "sigmoid_derivative",
+    "mse_derivative_wrt_output_activation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s113",
+    "D3.1:s117"
+   ]
+  },
+  {
+   "canonical_name": "backprop_hidden_delta",
+   "latex": "\\delta_j^{(L-1)}=\\frac{\\partial C}{\\partial z_j^{(L-1)}}=\\sum_{k=1}^{n_{\\mathrm{weights}}} w_{kj}^{(L)}\\,\\delta_k^{(L)}\\,\\sigma'\\big(z_j^{(L-1)}\\big)",
+   "meaning": "Error of a neuron in the previous layer: weighted sum of the next layer's deltas times sigma'(z); applied iteratively layer by layer.",
+   "topic_area": "backpropagation and the chain rule",
+   "related_equations": [
+    "backprop_output_delta",
+    "backprop_neuron_error_definition",
+    "backprop_previous_activation_gradient_chain"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s117"
+   ]
+  },
+  {
+   "canonical_name": "euclidean_distance",
+   "latex": "C=\\sqrt{A^{2}+B^{2}}=\\sqrt{(x_1-x_2)^{2}+(y_2-y_1)^{2}}",
+   "meaning": "Euclidean (straight-line, L2) distance between two points: square root of the summed squared coordinate differences (Pythagoras in 2D); used by k-means and hierarchical clustering.",
+   "topic_area": "distance metrics",
+   "related_equations": [
+    "squared_l2_norm_distance",
+    "manhattan_distance",
+    "cosine_similarity",
+    "pythagorean_theorem",
+    "kmeans_distortion",
+    "distance_concentration_limit"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D4.1:s034",
+    "D4.2:s020"
+   ],
+   "worked_examples": [
+    "D4.1:s086",
+    "D4.2:s020"
+   ]
+  },
+  {
+   "canonical_name": "manhattan_distance",
+   "latex": "C=|x_2-x_1|+|y_2-y_1|",
+   "meaning": "Manhattan (L1, city-block) distance between two points: sum of absolute coordinate differences.",
+   "topic_area": "distance metrics",
+   "curated": true,
+   "occurrences": [
+    "D4.1:s035"
+   ]
+  },
+  {
+   "canonical_name": "cosine_similarity",
+   "latex": "\\cos(\\theta)=\\frac{\\mathbf{A}\\cdot\\mathbf{B}}{\\|\\mathbf{A}\\|\\|\\mathbf{B}\\|}=\\frac{\\sum_{i=1}^{n}A_iB_i}{\\sqrt{\\sum_{i=1}^{n}A_i^{2}}\\sqrt{\\sum_{i=1}^{n}B_i^{2}}}",
+   "meaning": "Cosine of the angle between two vectors: their dot product divided by the product of their lengths.",
+   "topic_area": "distance metrics",
+   "curated": true,
+   "occurrences": [
+    "D4.1:s038"
+   ]
+  },
+  {
+   "canonical_name": "kmeans_distortion",
+   "latex": "J(\\ldots)=\\frac{1}{m}\\sum_{i=1}^{m}\\left(x^{(i)}-\\mu_{c^{(i)}}\\right)^{2}",
+   "meaning": "K-means cost (distortion): mean squared distance between each point and the centroid of the cluster it is assigned to.",
+   "topic_area": "k-means clustering",
+   "related_equations": [
+    "kmeans_optimization_objective",
+    "squared_l2_norm_distance",
+    "mean_squared_error"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D4.1:s063",
+    "D4.1:s076",
+    "D4.1:s087",
+    "D4.1:s100"
+   ]
+  },
+  {
+   "canonical_name": "kmeans_optimization_objective",
+   "latex": "\\min_{c^{(1)},\\ldots,c^{(m)},\\mu_1,\\ldots,\\mu_K}J(c^{(1)},\\ldots,c^{(m)},\\mu_1,\\ldots,\\mu_K)",
+   "meaning": "K-means seeks the assignments and centroids that minimise the distortion J.",
+   "topic_area": "k-means clustering",
+   "related_equations": [
+    "kmeans_distortion"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D4.1:s076"
+   ]
+  },
+  {
+   "canonical_name": "squared_l2_norm_distance",
+   "latex": "\\left\\|x^{(i)}-\\mu_{c^{(i)}}\\right\\|^{2}",
+   "meaning": "Squared Euclidean (L2) distance between data point x^(i) and the centroid of its cluster.",
+   "topic_area": "distance metrics",
+   "curated": true,
+   "occurrences": [
+    "D4.1:s077"
+   ]
+  },
+  {
+   "canonical_name": "mbed_distance_vector",
+   "latex": "\\begin{bmatrix}\\mathrm{dist}(\\mathrm{thisSeq},\\mathrm{seedSeq}_1)\\\\ \\mathrm{dist}(\\mathrm{thisSeq},\\mathrm{seedSeq}_2)\\\\ \\mathrm{dist}(\\mathrm{thisSeq},\\mathrm{seedSeq}_3)\\\\ \\vdots\\\\ \\mathrm{dist}(\\mathrm{thisSeq},\\mathrm{seedSeq}_n)\\end{bmatrix}",
+   "meaning": "Embedding of a sequence as the vector of its distances to the n seed sequences.",
+   "topic_area": "clustering sequences (phylogeny, optional)",
+   "curated": true,
+   "occurrences": [
+    "D4.3:s072"
+   ]
+  },
+  {
+   "canonical_name": "f1_score",
+   "latex": "F1 = \\frac{2TP}{2TP + FP + FN}",
+   "meaning": "F1 score as harmonic mean of precision and recall expressed via true positives, false positives and false negatives.",
+   "topic_area": "performance metrics",
+   "related_equations": [
+    "precision",
+    "sensitivity_true_positive_rate"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D4.g2:s050-s052"
+   ]
+  },
+  {
+   "canonical_name": "coverage_fraction_per_dimension",
+   "latex": "0.45^2 \\approx 0.2",
+   "meaning": "Fraction of each feature range needed so that the covered hypercube holds 20% of the space in 2D.",
+   "topic_area": "curse of dimensionality and feature selection",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.1:s020-s021"
+   ]
+  },
+  {
+   "canonical_name": "distance_concentration_limit",
+   "latex": "\\lim_{d \\to \\infty} \\frac{\\mathrm{dist}_{\\max} - \\mathrm{dist}_{\\min}}{\\mathrm{dist}_{\\min}} \\to 0",
+   "meaning": "As dimension d goes to infinity, the relative contrast between farthest and nearest distance vanishes.",
+   "topic_area": "curse of dimensionality and feature selection",
+   "curated": true,
+   "occurrences": [
+    "D5.1:s035"
+   ]
+  },
+  {
+   "canonical_name": "number_of_feature_subsets_example",
+   "latex": "1.27 \\times 10^{31}",
+   "meaning": "Quoted number of possible feature combinations for 1000 genes, making exhaustive wrapping infeasible.",
+   "topic_area": "curse of dimensionality and feature selection",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.1:s049"
+   ]
+  },
+  {
+   "canonical_name": "pythagorean_theorem",
+   "latex": "a^2 + b^2 = c^2",
+   "meaning": "Pythagoras for a right triangle in Euclidean space.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [
+    "D5.2:s004"
+   ]
+  },
+  {
+   "canonical_name": "data_matrix_x",
+   "latex": "X = \\begin{bmatrix} feat_{1,1} & feat_{2,1} & \\dots & feat_{n,1} \\\\ feat_{1,2} & feat_{2,2} & \\dots & feat_{n,2} \\\\ \\vdots & \\vdots & & \\vdots \\\\ feat_{1,m} & feat_{2,m} & \\dots & feat_{n,m} \\end{bmatrix}",
+   "meaning": "Original data matrix with m samples (rows) and n features (columns).",
+   "topic_area": "PCA: projection and variance explained",
+   "curated": true,
+   "occurrences": [
+    "D5.2:s014"
+   ]
+  },
+  {
+   "canonical_name": "projected_data_matrix_y",
+   "latex": "Y = \\begin{bmatrix} feat_{1,1} & feat_{2,1} & \\dots & feat_{l,1} \\\\ feat_{1,2} & feat_{2,2} & \\dots & feat_{l,2} \\\\ \\vdots & \\vdots & & \\vdots \\\\ feat_{1,m} & feat_{2,m} & \\dots & feat_{l,m} \\end{bmatrix}, \\; l < n",
+   "meaning": "Projected data with m samples and l < n new features.",
+   "topic_area": "PCA: projection and variance explained",
+   "curated": true,
+   "occurrences": [
+    "D5.2:s014"
+   ]
+  },
+  {
+   "canonical_name": "mean",
+   "latex": "\\mu = \\frac{1}{5}(-10 + -3 + 4 + 8 + 9) = 1.6",
+   "meaning": "Arithmetic mean of the five example values.",
+   "topic_area": "PCA: variance and covariance",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s016"
+   ]
+  },
+  {
+   "canonical_name": "variance",
+   "latex": "\\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{m-1} = 64.3",
+   "meaning": "Sample variance: sum of squared deviations from the mean divided by m-1.",
+   "topic_area": "PCA: variance and covariance",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s016"
+   ]
+  },
+  {
+   "canonical_name": "standard_deviation",
+   "latex": "\\sigma = \\sqrt{\\sigma^2} \\approx 8.02",
+   "meaning": "Square root of the variance.",
+   "topic_area": "PCA: variance and covariance",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s016"
+   ]
+  },
+  {
+   "canonical_name": "covariance_two_features",
+   "latex": "Cov(feat_1, feat_2) = \\frac{1}{n}\\sum_{n=1}^{n} (feat_1 - \\mu_{feat_1}) \\cdot (feat_2 - \\mu_{feat_2})",
+   "meaning": "Covariance of two features: average product of their deviations from their means (printed with 1/n; the worked examples divide by n - 1).",
+   "topic_area": "PCA: variance and covariance",
+   "related_equations": [
+    "covariance_centered_features",
+    "covariance_matrix",
+    "variance",
+    "pearson_correlation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D5.2:s017",
+    "D5.2:s020-s025",
+    "D5.2:s033"
+   ]
+  },
+  {
+   "canonical_name": "covariance_matrix",
+   "latex": "\\Sigma = \\begin{bmatrix} \\sigma_1^2 & Cov(1,2) \\\\ Cov(2,1) & \\sigma_2^2 \\end{bmatrix}",
+   "meaning": "Covariance matrix: symmetric matrix with each feature's variance on the diagonal and the covariances between features off the diagonal; PCA takes its eigenvectors.",
+   "topic_area": "PCA: variance and covariance",
+   "related_equations": [
+    "covariance_two_features",
+    "covariance_matrix_isotropic",
+    "eigen_equation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D5.2:s033"
+   ],
+   "worked_examples": [
+    "D5.2:s038-s039",
+    "D5.2:s088"
+   ]
+  },
+  {
+   "canonical_name": "covariance_matrix_isotropic",
+   "latex": "\\begin{bmatrix} \\sigma^2 & 0 \\\\ 0 & \\sigma^2 \\end{bmatrix}",
+   "meaning": "Covariance matrix for uncorrelated features with equal variance.",
+   "topic_area": "PCA: variance and covariance",
+   "curated": true,
+   "occurrences": [
+    "D5.2:s033"
+   ]
+  },
+  {
+   "canonical_name": "covariance_centered_features",
+   "latex": "Cov(x_1, x_2) = \\frac{1}{n}\\sum_{n=1}^{n} feat_1 \\cdot feat_2",
+   "meaning": "Covariance for mean-centred features: the mean terms drop out.",
+   "topic_area": "PCA: variance and covariance",
+   "curated": true,
+   "occurrences": [
+    "D5.2:s038"
+   ]
+  },
+  {
+   "canonical_name": "repeated_covariance_multiplication",
+   "latex": "\\begin{bmatrix} -6.0 \\\\ -2.7 \\end{bmatrix} \\rightarrow \\begin{bmatrix} -14.1 \\\\ -6.4 \\end{bmatrix} \\rightarrow \\begin{bmatrix} -33.3 \\\\ -15.1 \\end{bmatrix}",
+   "meaning": "Further iterations of multiplying by the covariance matrix.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s046"
+   ]
+  },
+  {
+   "canonical_name": "slope_convergence_power_iteration",
+   "latex": "\\frac{-2.7}{-6} = 0.45 \\rightarrow \\frac{-6.4}{-14.1} = 0.454 \\rightarrow \\frac{-15.1}{-33.3} = 0.454",
+   "meaning": "Slope (x2/x1) of the repeatedly multiplied vector: it converges to about 0.454, so the direction stops changing.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s046"
+   ]
+  },
+  {
+   "canonical_name": "eigen_equation",
+   "latex": "A v = \\lambda v",
+   "meaning": "Eigen equation A v = lambda v (here Sigma e = lambda e): an eigenvector of the (covariance) matrix only gets stretched by the factor lambda, not rotated.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "related_equations": [
+    "eigen_equation_with_identity",
+    "eigen_equation_rewritten",
+    "characteristic_equation",
+    "covariance_matrix",
+    "variance_explained"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D5.2:s050",
+    "D5.2:s052",
+    "D5.2:s066",
+    "D5.2:s077",
+    "D5.3:s002"
+   ]
+  },
+  {
+   "canonical_name": "determinant_2x2",
+   "latex": "\\det\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = ad - bc",
+   "meaning": "Determinant of a 2x2 matrix, ad - bc: the factor by which the matrix scales areas.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [
+    "D5.2:s061"
+   ],
+   "worked_examples": [
+    "D5.2:s055",
+    "D5.2:s057"
+   ]
+  },
+  {
+   "canonical_name": "determinant_2x2_derivation",
+   "latex": "\\det\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = (a+b)(c+d) - ac - bd - 2bc = ad - bc",
+   "meaning": "Area derivation: bounding rectangle minus the surrounding triangles and rectangles.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [
+    "D5.2:s061"
+   ]
+  },
+  {
+   "canonical_name": "identity_matrix_property",
+   "latex": "\\begin{bmatrix} 2.0 & 0.8 \\\\ 0.8 & 0.6 \\end{bmatrix} \\cdot \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} \\cdot \\begin{bmatrix} 2.0 & 0.8 \\\\ 0.8 & 0.6 \\end{bmatrix} = \\begin{bmatrix} 2.0 & 0.8 \\\\ 0.8 & 0.6 \\end{bmatrix}",
+   "meaning": "Multiplying a matrix by the identity matrix, from the right or the left, returns the same matrix.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s062",
+    "D5.2:s064"
+   ]
+  },
+  {
+   "canonical_name": "eigen_equation_with_identity",
+   "latex": "A v = (\\lambda I) v",
+   "meaning": "Eigen equation with lambda written as lambda times the identity matrix.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [
+    "D5.2:s066",
+    "D5.2:s089"
+   ]
+  },
+  {
+   "canonical_name": "lambda_identity_times_vector",
+   "latex": "\\begin{bmatrix} \\lambda & 0 & 0 \\\\ 0 & \\lambda & 0 \\\\ 0 & 0 & \\lambda \\end{bmatrix} \\cdot \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} \\lambda\\cdot 1 \\\\ \\lambda\\cdot 2 \\\\ \\lambda\\cdot 3 \\end{bmatrix} = \\lambda \\cdot v",
+   "meaning": "Shows that (lambda I) v equals lambda v.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s066"
+   ]
+  },
+  {
+   "canonical_name": "eigen_equation_rewritten",
+   "latex": "A v - \\lambda I v = 0 \\rightarrow (A - \\lambda I) v = 0",
+   "meaning": "Rewrite of the eigen equation as a homogeneous system.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "related_equations": [
+    "eigen_equation",
+    "characteristic_equation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D5.2:s067-s068",
+    "D5.2:s073",
+    "D5.3:s002"
+   ],
+   "worked_examples": [
+    "D5.2:s074",
+    "D5.2:s076"
+   ]
+  },
+  {
+   "canonical_name": "characteristic_equation",
+   "latex": "\\det(A - \\lambda I) = 0",
+   "meaning": "Characteristic equation det(A - lambda I) = 0, whose solutions are the eigenvalues of A.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "related_equations": [
+    "eigen_equation_rewritten",
+    "determinant_2x2"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D5.2:s068",
+    "D5.3:s002"
+   ],
+   "worked_examples": [
+    "D5.2:s071"
+   ]
+  },
+  {
+   "canonical_name": "eigenvalues_example",
+   "latex": "\\lambda = 3 \\lor \\lambda = 2",
+   "meaning": "Solutions: eigenvalues of A.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s071"
+   ]
+  },
+  {
+   "canonical_name": "eigenvector_example_lambda3",
+   "latex": "v_{\\lambda=3} = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}",
+   "meaning": "Eigenvector of A = [[3,1],[0,2]] for lambda = 3 (any multiple works).",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s075"
+   ]
+  },
+  {
+   "canonical_name": "eigenvector_example_lambda2",
+   "latex": "v_{\\lambda=2} = \\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix}",
+   "meaning": "Eigenvector of A for lambda = 2.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s076"
+   ]
+  },
+  {
+   "canonical_name": "unit_vector_length_check",
+   "latex": "\\sqrt{0.707^2 + 0.707^2} = 1",
+   "meaning": "Length of (0.707, 0.707) is 1.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s078"
+   ]
+  },
+  {
+   "canonical_name": "l2_norm_unit_length",
+   "latex": "\\left\\| \\begin{bmatrix} -c \\\\ c \\end{bmatrix} \\right\\|_2 = \\sqrt{c^2 + (-c)^2} = 1",
+   "meaning": "Unit-length condition for [-c, c].",
+   "topic_area": "regularisation",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s079"
+   ]
+  },
+  {
+   "canonical_name": "normalisation_constant",
+   "latex": "\\left\\| \\begin{bmatrix} -c \\\\ c \\end{bmatrix} \\right\\|_2 = \\sqrt{2c^2} = 1 \\Rightarrow c = \\frac{1}{\\sqrt{2}}",
+   "meaning": "Scaling constant making [-c, c] unit length.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s080"
+   ]
+  },
+  {
+   "canonical_name": "unit_eigenvector_example_lambda2",
+   "latex": "\\begin{bmatrix} -1/\\sqrt{2} \\\\ 1/\\sqrt{2} \\end{bmatrix} \\approx \\begin{bmatrix} -.707 \\\\ .707 \\end{bmatrix}",
+   "meaning": "Unit-length eigenvector for lambda = 2.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s081"
+   ]
+  },
+  {
+   "canonical_name": "example_data_matrix_3d",
+   "latex": "\\begin{bmatrix} 33 & 8 & 13 \\\\ 5 & 90 & 54 \\\\ 12 & 8 & 7 \\end{bmatrix}",
+   "meaning": "Example data: 3 samples, 3 features.",
+   "topic_area": "PCA: projection and variance explained",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s088"
+   ]
+  },
+  {
+   "canonical_name": "mean_centered_data_example",
+   "latex": "\\begin{bmatrix} 16.33 & -27.33 & -11.67 \\\\ -11.67 & 54.67 & 29.33 \\\\ -4.67 & -27.33 & -17.67 \\end{bmatrix}",
+   "meaning": "Data after subtracting the column means.",
+   "topic_area": "PCA: projection and variance explained",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s088"
+   ]
+  },
+  {
+   "canonical_name": "eigenvalues_eigenvectors_example_3d",
+   "latex": "\\lambda_1 \\approx 2989;\\ \\lambda_2 \\approx 119;\\ \\lambda_3 \\approx 0,\\quad e_1 = \\begin{bmatrix} 0.187 \\\\ -0.866 \\\\ -0.46 \\end{bmatrix},\\ e_2 = \\begin{bmatrix} 0.953 \\\\ 0.045 \\\\ 0.299 \\end{bmatrix},\\ e_3 = \\begin{bmatrix} -0.238 \\\\ -0.498 \\\\ 0.834 \\end{bmatrix}",
+   "meaning": "Eigenvalues and unit eigenvectors of the 3x3 example covariance matrix.",
+   "topic_area": "PCA: eigenvectors and linear algebra",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s090",
+    "D5.2:s092-s093"
+   ]
+  },
+  {
+   "canonical_name": "pc1_linear_combination_example",
+   "latex": "PC_1 = 0.187\\, feat_1 - 0.866\\, feat_2 - 0.46\\, feat_3",
+   "meaning": "PC1 as a weighted sum of the three centred features, with the entries of e1 as weights.",
+   "topic_area": "PCA: projection and variance explained",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s091"
+   ]
+  },
+  {
+   "canonical_name": "pc_score_projection",
+   "latex": "\\begin{bmatrix} 16.33 & -27.33 & -11.67 \\end{bmatrix} \\cdot \\begin{bmatrix} 0.187 \\\\ -0.866 \\\\ -0.46 \\end{bmatrix} \\approx 32.09",
+   "meaning": "PC1 coordinate of Sample 1: dot product of the centred sample with e1.",
+   "topic_area": "PCA: projection and variance explained",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D5.2:s094-s096"
+   ]
+  },
+  {
+   "canonical_name": "variance_explained",
+   "latex": "\\%\\mathrm{variance}_i = \\frac{\\lambda_i}{\\sum_j \\lambda_j} \\times 100\\%",
+   "meaning": "Fraction of variance explained by principal component i: its eigenvalue divided by the sum of all eigenvalues (x 100%).",
+   "topic_area": "PCA: projection and variance explained",
+   "related_equations": [
+    "eigen_equation",
+    "variance"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D5.2:s098"
+   ],
+   "worked_examples": [
+    "D5.2:s098"
+   ]
+  },
+  {
+   "canonical_name": "fitted_coefficients_example",
+   "latex": "\\theta = \\begin{bmatrix} 0.5 \\\\ 0.5 \\end{bmatrix}",
+   "meaning": "Fitted coefficients returned by reg.coef_ in the example.",
+   "topic_area": "scikit-learn",
+   "curated": true,
+   "occurrences": [],
+   "worked_examples": [
+    "D6.1:s011-s012"
+   ]
+  },
+  {
+   "canonical_name": "softmax",
+   "latex": "\\mathrm{softmax}(z)_i = \\frac{e^{z_i}}{\\sum_{j=1}^{K} e^{z_j}}",
+   "meaning": "Turns the K output-layer scores z into probabilities that are positive and sum to 1.",
+   "topic_area": "neural networks: output layer and cost",
+   "related_equations": [
+    "sigmoid",
+    "categorical_cross_entropy_loss",
+    "multiclass_predicted_class_argmax",
+    "scaled_dot_product_self_attention"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D6.2:s011"
+   ]
+  },
+  {
+   "canonical_name": "rmsprop_squared_gradient_average",
+   "latex": "\\nu_t = \\rho \\nu_{t-1} + (1-\\rho)\\, g_t^2",
+   "meaning": "Exponential moving average of the squared gradients for a parameter.",
+   "topic_area": "neural network training (optimisers)",
+   "curated": true,
+   "occurrences": [
+    "D6.2:s015"
+   ]
+  },
+  {
+   "canonical_name": "rmsprop_step",
+   "latex": "\\Delta \\omega_t = -\\frac{\\eta}{\\sqrt{\\nu_t + \\epsilon}}\\, g_t",
+   "meaning": "Parameter step: the gradient scaled by the learning rate divided by the root of the running squared-gradient average.",
+   "topic_area": "neural network training (optimisers)",
+   "curated": true,
+   "occurrences": [
+    "D6.2:s015"
+   ]
+  },
+  {
+   "canonical_name": "rmsprop_weight_update",
+   "latex": "\\omega_{t+1} = \\omega_t + \\Delta\\omega_t",
+   "meaning": "RMSprop weight update: add the computed adaptive step to the current weight (same form as a gradient-descent step, with the RMSprop step size).",
+   "topic_area": "neural network training (optimisers)",
+   "related_equations": [
+    "rmsprop_step",
+    "rmsprop_squared_gradient_average",
+    "gradient_descent_update"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D6.2:s015"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "cross-validation",
+   "description": "Estimate generalisation error by splitting the data into k folds, training on k-1 and validating on the held-out fold, k times.",
+   "aliases": [
+    "k-fold cross-validation",
+    "k-fold",
+    "CV",
+    "leave-one-out cross-validation",
+    "LOOCV",
+    "cross_val_score"
+   ],
+   "first_introduced": "D1.2:s039",
+   "related_concepts": [
+    "nested cross-validation",
+    "train/validation/test split",
+    "learning curve"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D1.1:s003",
+    "D1.2:s001",
+    "D1.2:s039-s040",
+    "D1.2:s062",
+    "D1.2:s065",
+    "D1.x1:s022",
+    "D2.1:s004",
+    "D2.2:s051",
+    "D2.2:s053",
+    "D2.2:s073",
+    "D2.t:s008",
+    "D3.0:s001-s002",
+    "D3.1:s014",
+    "D4.g1:s028",
+    "D4.g2:s048-s049",
+    "D5.1:s048",
+    "D6.1:s016",
+    "D6.1:s024",
+    "D6.1:s026",
+    "D6.2:s023",
+    "D1.2:s039-s045",
+    "D2.2:s077-s081"
+   ]
+  },
+  {
+   "concept": "curse of dimensionality",
+   "description": "With many features data become sparse, overfitting is guaranteed, every point is extreme and distances lose meaning.",
+   "aliases": [
+    "high-dimensional data",
+    "high dimensional data",
+    "data sparsity",
+    "extreme points",
+    "extrinsic vs intrinsic dimensionality, MNIST",
+    "intrinsic dimensionality",
+    "extrinsic dimensionality"
+   ],
+   "first_introduced": "D5.1:s004",
+   "related_concepts": [
+    "overfitting",
+    "distance metric",
+    "feature selection",
+    "dimensionality reduction"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D1.1:s050",
+    "D4.1:s034",
+    "D5.1:s004-s005",
+    "D5.1:s008-s011",
+    "D5.1:s013-s015",
+    "D5.1:s019-s022",
+    "D5.1:s025",
+    "D5.1:s028-s032",
+    "D5.1:s035",
+    "D5.1:s038",
+    "D5.1:s057",
+    "D5.2:s002",
+    "D6.1:s003"
+   ]
+  },
+  {
+   "concept": "hierarchical clustering",
+   "description": "Repeatedly merge the two most similar clusters, giving a dendrogram; linkage (single, complete, average) defines cluster distance.",
+   "aliases": [
+    "agglomerative clustering",
+    "dendrogram",
+    "linkage",
+    "single linkage",
+    "complete linkage",
+    "average linkage",
+    "UPGMA"
+   ],
+   "first_introduced": "D4.2:s001",
+   "related_concepts": [
+    "clustering",
+    "distance metric",
+    "k-means clustering"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D1.1:s045",
+    "D4.1:s002",
+    "D4.1:s007-s008",
+    "D4.1:s100",
+    "D4.2:s001-s002",
+    "D4.2:s006-s007",
+    "D4.2:s010",
+    "D4.2:s014",
+    "D4.2:s023",
+    "D4.2:s026",
+    "D4.2:s029-s031",
+    "D4.2:s039-s040",
+    "D4.3:s026",
+    "D4.3:s050",
+    "D4.3:s077",
+    "D5.1:s003",
+    "D6.1:s007",
+    "D4.2:s001-s014"
+   ]
+  },
+  {
+   "concept": "hyperparameter",
+   "description": "A setting chosen by the user rather than learned from data (learning rate, lambda, number of layers, k); chosen with validation data or nested cross-validation.",
+   "aliases": [
+    "hyperparameters",
+    "hyperparameter tuning",
+    "hyperparameter optimisation",
+    "hyperparameter optimization",
+    "model selection"
+   ],
+   "first_introduced": "D1.1:s136",
+   "related_concepts": [
+    "learning rate",
+    "nested cross-validation",
+    "regularisation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D1.1:s133-s137",
+    "D1.2:s035",
+    "D1.2:s037",
+    "D1.x1:s020",
+    "D1.x1:s022",
+    "D2.1:s004",
+    "D2.2:s001",
+    "D2.2:s072",
+    "D2.t:s008",
+    "D3.1:s014",
+    "D3.1:s032",
+    "D3.1:s034",
+    "D6.1:s024",
+    "D6.2:s002",
+    "D6.2:s024",
+    "D3.1:s031-s034"
+   ]
+  },
+  {
+   "concept": "k-means clustering",
+   "description": "Alternate assigning points to the nearest of K centroids and moving centroids to their cluster means, minimising the distortion; initialisation and K matter.",
+   "aliases": [
+    "k-means",
+    "kmeans",
+    "k means",
+    "centroid",
+    "distortion",
+    "bisecting k-means",
+    "choosing k",
+    "k-means algorithm"
+   ],
+   "first_introduced": "D4.1:s031",
+   "related_concepts": [
+    "clustering",
+    "distance metric",
+    "hierarchical clustering"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D1.1:s045",
+    "D4.1:s002",
+    "D4.1:s031",
+    "D4.1:s043",
+    "D4.1:s049",
+    "D4.1:s063-s064",
+    "D4.1:s068",
+    "D4.1:s072-s073",
+    "D4.1:s076",
+    "D4.1:s087",
+    "D4.1:s090",
+    "D4.1:s100",
+    "D4.3:s077",
+    "D5.1:s003",
+    "D6.1:s007",
+    "D4.1:s025-s072"
+   ]
+  },
+  {
+   "concept": "linear regression",
+   "description": "Predicting a real value as a weighted sum of the features plus an intercept, h(x) = theta^T x; fitted by minimising the MSE cost with gradient descent.",
+   "aliases": [
+    "univariate linear regression",
+    "simple linear regression",
+    "multivariate linear regression",
+    "multiple linear regression",
+    "hypothesis",
+    "multivariate linear regression hypothesis",
+    "hypothesis function theta transpose x",
+    "hypothesis function"
+   ],
+   "first_introduced": "D1.1:s072",
+   "related_concepts": [
+    "cost function",
+    "gradient descent",
+    "logistic regression",
+    "polynomial features"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D1.1:s003",
+    "D1.1:s056",
+    "D1.1:s065",
+    "D1.1:s068",
+    "D1.1:s072-s073",
+    "D1.2:s002",
+    "D1.2:s005-s006",
+    "D1.2:s011",
+    "D1.2:s033",
+    "D1.2:s041",
+    "D1.3:s018",
+    "D1.3:s041",
+    "D1.3:s045",
+    "D1.3:s051",
+    "D1.3:s058",
+    "D1.x1:s001",
+    "D1.t:s002",
+    "D1.t:s004",
+    "D2.1:s004",
+    "D2.1:s011-s012",
+    "D2.1:s015-s016",
+    "D2.1:s020",
+    "D2.2:s066",
+    "D2.3:s058",
+    "D2.3:s079",
+    "D6.1:s010",
+    "D1.1:s065-s073",
+    "D1.1:s071-s073",
+    "D1.2:s001-s006",
+    "D1.2:s005-s006",
+    "D2.1:s015-s016"
+   ]
+  },
+  {
+   "concept": "logistic regression",
+   "description": "Classification by passing the linear hypothesis through the sigmoid, h(x) = g(theta^T x) = P(y=1|x), trained with the cross-entropy cost and the same form of gradient descent.",
+   "aliases": [
+    "logistic classifier",
+    "binary classification",
+    "classification"
+   ],
+   "first_introduced": "D2.1:s005",
+   "related_concepts": [
+    "sigmoid function",
+    "cross-entropy",
+    "decision boundary",
+    "neural network",
+    "multi-class classification"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D0.1:s026",
+    "D1.1:s057",
+    "D1.1:s061",
+    "D2.1:s003",
+    "D2.1:s005-s006",
+    "D2.1:s012",
+    "D2.1:s075",
+    "D2.3:s016",
+    "D2.3:s049",
+    "D2.t:s002",
+    "D2.t:s005-s006",
+    "D3.0:s003",
+    "D3.1:s005",
+    "D3.1:s044",
+    "D4.1:s003",
+    "D4.g1:s027",
+    "D2.1:s005-s028",
+    "D2.1:s020-s028"
+   ]
+  },
+  {
+   "concept": "neural network",
+   "description": "Layers of units, each a logistic-regression-like neuron (weighted sum + activation); trained with backpropagation and gradient descent.",
+   "aliases": [
+    "neural networks",
+    "NN",
+    "artificial neural network",
+    "multilayer perceptron",
+    "MLP",
+    "dense network",
+    "fully connected network",
+    "feed-forward neural network",
+    "neural network layers",
+    "single neuron"
+   ],
+   "first_introduced": "D2.3:s013",
+   "related_concepts": [
+    "logistic regression",
+    "activation function",
+    "forward propagation",
+    "backpropagation",
+    "deep learning"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D0.1:s023",
+    "D0.1:s025-s026",
+    "D1.1:s032",
+    "D2.3:s001",
+    "D2.3:s045",
+    "D2.3:s054",
+    "D2.3:s068",
+    "D2.3:s074",
+    "D2.t:s009",
+    "D3.1:s005",
+    "D3.1:s067",
+    "D3.2:s013-s014",
+    "D4.1:s003",
+    "D4.g1:s006-s007",
+    "D4.g1:s027",
+    "D4.g2:s030",
+    "D4.g2:s045",
+    "D2.3:s049-s083",
+    "D2.3:s049-s058",
+    "D3.1:s011-s015"
+   ]
+  },
+  {
+   "concept": "overfitting",
+   "description": "A model that fits the training data (including noise) too closely and generalises poorly: low training error, high validation error.",
+   "aliases": [
+    "high variance",
+    "over-fitting",
+    "overfit",
+    "generalisation",
+    "generalization",
+    "early stopping"
+   ],
+   "first_introduced": "D1.2:s027",
+   "related_concepts": [
+    "underfitting",
+    "bias-variance trade-off",
+    "regularisation",
+    "curse of dimensionality",
+    "learning curve"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D1.1:s022",
+    "D1.1:s036",
+    "D1.1:s050",
+    "D1.2:s027-s028",
+    "D1.2:s031",
+    "D1.2:s059-s060",
+    "D1.2:s062",
+    "D1.x1:s007",
+    "D1.x1:s020",
+    "D2.1:s004",
+    "D2.2:s047-s048",
+    "D2.2:s053",
+    "D2.2:s065",
+    "D2.2:s068",
+    "D2.t:s008",
+    "D3.0:s003",
+    "D3.1:s018",
+    "D3.1:s029-s030",
+    "D3.1:s034",
+    "D4.g1:s029",
+    "D4.g2:s048",
+    "D5.1:s005",
+    "D5.1:s025",
+    "D5.1:s027",
+    "D6.2:s017",
+    "D1.2:s027-s034",
+    "D1.2:s057-s059",
+    "D2.2:s062-s071"
+   ]
+  },
+  {
+   "concept": "PCA",
+   "description": "Rotate the centred data onto the eigenvectors of its covariance matrix (directions of largest variance) and keep the first few.",
+   "aliases": [
+    "principal component analysis",
+    "principal components",
+    "principal component",
+    "PC1",
+    "pca and dimensionality reduction"
+   ],
+   "first_introduced": "D5.1:s058",
+   "related_concepts": [
+    "covariance matrix",
+    "eigenvectors and eigenvalues",
+    "variance explained",
+    "dimensionality reduction"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s003",
+    "D1.1:s049-s050",
+    "D5.1:s002",
+    "D5.1:s058",
+    "D5.2:s010",
+    "D5.2:s098",
+    "D6.1:s003",
+    "D6.1:s007",
+    "D6.1:s028-s029",
+    "D5.2:s009-s015",
+    "D5.2:s082-s098",
+    "D6.1:s028-s029"
+   ]
+  },
+  {
+   "concept": "Keras",
+   "description": "High-level Python library to build, train and tune neural networks layer by layer.",
+   "aliases": [
+    "keras",
+    "tensorflow",
+    "Keras Tuner",
+    "keras_tuner"
+   ],
+   "first_introduced": "D6.2:s001",
+   "related_concepts": [
+    "neural network",
+    "convolutional neural network",
+    "scikit-learn"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s006",
+    "D1.1:s030",
+    "D3.2:s056",
+    "D6.1:s005",
+    "D6.2:s001-s002",
+    "D6.2:s024",
+    "D6.2:s027",
+    "D6.2:s001-s019"
+   ]
+  },
+  {
+   "concept": "scikit-learn",
+   "description": "Python ML library with one fit/predict/transform API for all models, plus cross-validation, preprocessing and pipelines.",
+   "aliases": [
+    "sklearn",
+    "estimator API",
+    "pipeline",
+    "Pipeline",
+    "fit predict",
+    "scikit-learn api"
+   ],
+   "first_introduced": "D6.1:s006",
+   "related_concepts": [
+    "cross-validation",
+    "nested cross-validation",
+    "feature scaling",
+    "PCA",
+    "Keras"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s006",
+    "D1.1:s030",
+    "D1.1:s038",
+    "D6.1:s005-s006",
+    "D6.1:s009",
+    "D6.1:s012",
+    "D6.1:s027",
+    "D6.2:s002",
+    "D6.2:s022",
+    "D6.1:s008-s012"
+   ]
+  },
+  {
+   "concept": "large language model",
+   "description": "Transformer models trained on huge text corpora with next-token prediction, then refined (instruction tuning, RL).",
+   "aliases": [
+    "LLM",
+    "LLMs",
+    "ChatGPT",
+    "GPT"
+   ],
+   "first_introduced": "D0.1:s040",
+   "related_concepts": [
+    "transformer",
+    "next-token prediction",
+    "reinforcement learning"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s017",
+    "D0.1:s040",
+    "D0.1:s042",
+    "D0.1:s045",
+    "D0.3:s012",
+    "D1.1:s025",
+    "D4.1:s038",
+    "D4.g1:s008"
+   ]
+  },
+  {
+   "concept": "deep learning",
+   "description": "Neural networks with many layers that learn their own feature transformations from large data and compute.",
+   "aliases": [
+    "deep neural networks",
+    "deep neural network",
+    "hierarchical feature learning",
+    "feature hierarchy"
+   ],
+   "first_introduced": "D0.1:s021",
+   "related_concepts": [
+    "neural network",
+    "self-supervised learning",
+    "convolutional neural network"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s020-s021",
+    "D0.1:s023",
+    "D1.1:s021-s022",
+    "D1.1:s035",
+    "D1.1:s039",
+    "D2.3:s018",
+    "D2.3:s048",
+    "D3.2:s002",
+    "D3.2:s034",
+    "D3.2:s041",
+    "D4.g1:s001",
+    "D4.g1:s006-s007"
+   ]
+  },
+  {
+   "concept": "decision boundary",
+   "description": "Where the classifier switches class (h(x) = 0.5, i.e. theta^T x = 0); linear, or non-linear with polynomial features.",
+   "aliases": [
+    "threshold",
+    "classification threshold",
+    "non-linear decision boundary"
+   ],
+   "first_introduced": "D2.1:s030",
+   "related_concepts": [
+    "logistic regression",
+    "polynomial features",
+    "ROC curve and AUC"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s024",
+    "D1.1:s061",
+    "D2.1:s030",
+    "D2.1:s036-s039",
+    "D2.1:s045",
+    "D2.2:s026",
+    "D2.2:s040",
+    "D2.3:s065",
+    "D2.1:s040-s046"
+   ]
+  },
+  {
+   "concept": "self-supervised learning",
+   "description": "Making labels from unlabelled data (predict an image's rotation, predict the next word), so a model learns useful features without manual labels.",
+   "aliases": [
+    "self supervised learning",
+    "pretext task",
+    "representation learning",
+    "self-supervised representation learning"
+   ],
+   "first_introduced": "D0.1:s029",
+   "related_concepts": [
+    "next-token prediction",
+    "deep learning"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s024",
+    "D0.1:s029-s030",
+    "D2.3:s027",
+    "D2.3:s031-s033",
+    "D0.1:s029-s030",
+    "D2.3:s031-s035"
+   ]
+  },
+  {
+   "concept": "handwritten digits",
+   "first_introduced": "D0.1:s025",
+   "occurrences": [
+    "D0.1:s025",
+    "D2.3:s006",
+    "D5.1:s057",
+    "D5.2:s002"
+   ]
+  },
+  {
+   "concept": "MNIST",
+   "first_introduced": "D0.1:s025",
+   "occurrences": [
+    "D0.1:s025-s026",
+    "D1.1:s024",
+    "D2.3:s006",
+    "D5.1:s057",
+    "D5.2:s002"
+   ]
+  },
+  {
+   "concept": "backpropagation",
+   "description": "Computing the gradient of the cost for every weight and bias by propagating the error (delta) backwards from the output layer with the chain rule.",
+   "aliases": [
+    "backprop",
+    "back-propagation",
+    "backward pass"
+   ],
+   "first_introduced": "D3.1:s042",
+   "related_concepts": [
+    "chain rule",
+    "gradient descent",
+    "forward propagation",
+    "neural network"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s026",
+    "D1.1:s032",
+    "D2.1:s074",
+    "D2.3:s006",
+    "D2.3:s081",
+    "D2.3:s083",
+    "D3.1:s004",
+    "D3.1:s022",
+    "D3.1:s105",
+    "D3.1:s117",
+    "D3.2:s032",
+    "D3.2:s056",
+    "D4.1:s003",
+    "D4.g1:s027",
+    "D3.1:s036-s117",
+    "D3.1:s065-s066",
+    "D3.1:s065-s117",
+    "D3.1:s117-s120"
+   ]
+  },
+  {
+   "concept": "cost function",
+   "description": "A single number that measures how wrong the model's predictions are; training minimises it.",
+   "aliases": [
+    "loss function",
+    "error function",
+    "objective function",
+    "J(theta)",
+    "cost",
+    "loss",
+    "convex cost function",
+    "minimise cost"
+   ],
+   "first_introduced": "D1.1:s080",
+   "related_concepts": [
+    "mean squared error",
+    "cross-entropy",
+    "gradient descent",
+    "regularisation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s026",
+    "D1.1:s037",
+    "D1.1:s080",
+    "D1.1:s086",
+    "D1.1:s095",
+    "D1.1:s099",
+    "D1.1:s131",
+    "D1.1:s137",
+    "D1.2:s005",
+    "D1.t:s005",
+    "D1.t:s007",
+    "D2.1:s004",
+    "D2.1:s051",
+    "D2.1:s058",
+    "D2.1:s073",
+    "D2.1:s075",
+    "D2.3:s082-s083",
+    "D2.t:s005",
+    "D3.1:s005",
+    "D3.1:s009",
+    "D3.1:s017",
+    "D3.1:s021",
+    "D3.1:s023",
+    "D3.1:s096",
+    "D4.1:s063",
+    "D4.1:s087",
+    "D6.2:s015",
+    "D1.1:s082-s088"
+   ]
+  },
+  {
+   "concept": "cross-entropy",
+   "description": "The classification cost -[y log h + (1-y) log(1-h)]: heavily penalises confident wrong predictions and is convex for logistic regression; summed over the outputs for neural networks.",
+   "aliases": [
+    "log loss",
+    "logistic regression cost",
+    "binary cross-entropy",
+    "categorical cross-entropy",
+    "cross-entropy loss",
+    "cross-entropy cost",
+    "logistic regression cost function",
+    "cost function neural network"
+   ],
+   "first_introduced": "D2.1:s060",
+   "related_concepts": [
+    "cost function",
+    "logistic regression",
+    "softmax",
+    "neural network"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s026",
+    "D0.2:s011",
+    "D2.1:s060",
+    "D2.1:s070-s071",
+    "D2.1:s073",
+    "D2.3:s006",
+    "D2.3:s082",
+    "D2.t:s005",
+    "D3.1:s005",
+    "D3.1:s009",
+    "D3.1:s057",
+    "D3.1:s059",
+    "D4.g1:s027",
+    "D2.1:s068-s073",
+    "D3.1:s044-s064",
+    "D3.1:s045-s059"
+   ]
+  },
+  {
+   "concept": "gradient descent",
+   "description": "Iteratively update each parameter by a small step against the slope (partial derivative) of the cost: theta := theta - alpha dJ/dtheta.",
+   "aliases": [
+    "GD",
+    "batch gradient descent",
+    "update rule",
+    "gradient descent update",
+    "linear regression and gradient descent",
+    "gradient"
+   ],
+   "first_introduced": "D1.1:s099",
+   "related_concepts": [
+    "learning rate",
+    "chain rule",
+    "backpropagation",
+    "mini-batch gradient descent",
+    "cost function"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s026",
+    "D0.3:s040",
+    "D1.1:s003",
+    "D1.1:s012",
+    "D1.1:s037",
+    "D1.1:s080",
+    "D1.1:s099",
+    "D1.1:s103",
+    "D1.1:s105-s106",
+    "D1.1:s112-s113",
+    "D1.1:s119",
+    "D1.1:s128-s133",
+    "D1.1:s137",
+    "D1.2:s002",
+    "D1.2:s005-s006",
+    "D1.2:s021-s022",
+    "D1.3:s001",
+    "D1.3:s058-s060",
+    "D1.3:s062-s063",
+    "D1.t:s002",
+    "D1.t:s006-s008",
+    "D1.t:s010",
+    "D2.1:s004",
+    "D2.1:s058",
+    "D2.1:s074",
+    "D2.3:s006",
+    "D2.3:s083",
+    "D2.t:s002",
+    "D2.t:s005",
+    "D3.0:s001",
+    "D3.1:s022-s024",
+    "D3.1:s027",
+    "D3.1:s066",
+    "D3.1:s096",
+    "D3.1:s118",
+    "D6.2:s015",
+    "D1.1:s096-s136",
+    "D1.1:s096-s107",
+    "D1.1:s101-s106",
+    "D1.1:s131-s132",
+    "D3.1:s020-s026"
+   ]
+  },
+  {
+   "concept": "AlexNet",
+   "first_introduced": "D0.1:s027",
+   "description": "The 2012 CNN (Krizhevsky et al.) of stacked convolution and max-pooling layers plus dense layers and a 1000-way softmax that won ImageNet.",
+   "aliases": [
+    "Krizhevsky"
+   ],
+   "related_concepts": [
+    "convolutional neural network",
+    "ImageNet",
+    "pooling"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s027",
+    "D0.1:s030",
+    "D2.3:s021",
+    "D2.3:s026",
+    "D3.2:s002",
+    "D3.2:s042"
+   ]
+  },
+  {
+   "concept": "ImageNet",
+   "first_introduced": "D0.1:s027",
+   "description": "Large labelled image benchmark (ILSVRC); its error drop in 2012 with AlexNet marks the start of the deep-learning/CNN era.",
+   "aliases": [
+    "ILSVRC",
+    "ImageNet challenge"
+   ],
+   "related_concepts": [
+    "convolutional neural network",
+    "deep learning",
+    "AlexNet"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s027",
+    "D1.1:s024",
+    "D2.3:s020-s021",
+    "D2.3:s026",
+    "D3.2:s002",
+    "D3.2:s042",
+    "D2.3:s021-s027"
+   ]
+  },
+  {
+   "concept": "unsupervised learning",
+   "description": "Finding structure in data without labels, e.g. clustering and dimensionality reduction.",
+   "aliases": [
+    "unlabelled data",
+    "unlabeled data",
+    "unsupervised"
+   ],
+   "first_introduced": "D1.1:s045",
+   "related_concepts": [
+    "clustering",
+    "dimensionality reduction",
+    "supervised learning"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s029",
+    "D1.1:s037",
+    "D1.1:s045-s046",
+    "D1.1:s049",
+    "D2.3:s032",
+    "D4.1:s004",
+    "D5.1:s003",
+    "D6.1:s004"
+   ]
+  },
+  {
+   "concept": "convolutional neural network",
+   "description": "Networks of small trainable kernels slid over the input (convolution), giving few parameters and locality; stride and padding control the output size.",
+   "aliases": [
+    "CNN",
+    "ConvNet",
+    "convolution",
+    "kernel",
+    "filter",
+    "stride",
+    "padding",
+    "Conv2D",
+    "convolutional neural networks",
+    "1D convolution",
+    "2D convolution",
+    "kernel size",
+    "zero padding",
+    "feature map",
+    "convolutional layer"
+   ],
+   "first_introduced": "D3.2:s002",
+   "related_concepts": [
+    "neural network",
+    "pooling",
+    "deep learning"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s030",
+    "D2.3:s021",
+    "D2.3:s048",
+    "D2.3:s095",
+    "D3.1:s004",
+    "D3.2:s002",
+    "D3.2:s010",
+    "D3.2:s012-s014",
+    "D3.2:s022",
+    "D3.2:s027-s029",
+    "D3.2:s032-s034",
+    "D3.2:s038-s045",
+    "D3.2:s047-s048",
+    "D3.2:s053-s054",
+    "D4.1:s003",
+    "D4.g2:s045",
+    "D5.1:s042",
+    "D6.2:s003",
+    "D6.2:s005",
+    "D3.2:s005-s014",
+    "D3.2:s008-s040",
+    "D3.2:s035-s042",
+    "D3.2:s035-s038",
+    "D3.2:s041-s042"
+   ]
+  },
+  {
+   "concept": "supervised learning",
+   "description": "Learning a function from examples with known outputs (labels): regression for real-valued outputs, classification for discrete ones.",
+   "aliases": [
+    "supervised machine learning",
+    "labelled data",
+    "labeled data",
+    "supervised"
+   ],
+   "first_introduced": "D1.1:s056",
+   "related_concepts": [
+    "unsupervised learning",
+    "linear regression",
+    "logistic regression"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s030",
+    "D1.1:s037",
+    "D1.1:s056-s057",
+    "D1.1:s061",
+    "D2.3:s026",
+    "D6.1:s004"
+   ]
+  },
+  {
+   "concept": "distance metric",
+   "description": "How (dis)similarity of samples is measured: Euclidean, Manhattan, cosine, correlation; distances lose meaning in high dimensions.",
+   "aliases": [
+    "distance",
+    "euclidean distance",
+    "manhattan distance",
+    "cosine similarity",
+    "L2 norm",
+    "L2 distance",
+    "correlation distance"
+   ],
+   "first_introduced": "D4.1:s034",
+   "related_concepts": [
+    "clustering",
+    "k-means clustering",
+    "curse of dimensionality"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s036",
+    "D2.2:s044",
+    "D3.1:s006",
+    "D4.1:s022",
+    "D4.1:s031",
+    "D4.1:s034-s035",
+    "D4.1:s037-s038",
+    "D4.1:s077-s079",
+    "D4.1:s086",
+    "D4.2:s020",
+    "D4.3:s072",
+    "D5.1:s035",
+    "D5.2:s004",
+    "D5.2:s079",
+    "D0.1:s031-s038",
+    "D4.1:s032-s039",
+    "D4.1:s032-s035"
+   ]
+  },
+  {
+   "concept": "one-hot encoding",
+   "description": "A vector with a 1 for the active category and 0 elsewhere: for words (Day 0), class targets (Day 2) and categorical features (Day 6).",
+   "aliases": [
+    "one-hot",
+    "one hot encoding",
+    "one-hot vector",
+    "OneHotEncoder",
+    "one-hot multi-class output"
+   ],
+   "first_introduced": "D0.1:s034",
+   "related_concepts": [
+    "multi-class classification",
+    "word embedding",
+    "softmax"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s032",
+    "D0.1:s034",
+    "D0.3:s013",
+    "D2.3:s085",
+    "D3.1:s044",
+    "D3.2:s044",
+    "D3.2:s047-s048",
+    "D3.2:s054",
+    "D6.1:s018",
+    "D6.1:s022",
+    "D6.2:s011",
+    "D2.3:s084-s085",
+    "D6.1:s017-s022"
+   ]
+  },
+  {
+   "concept": "word embedding",
+   "description": "Representing words (and images, audio) as vectors whose geometry reflects meaning.",
+   "aliases": [
+    "embedding",
+    "embeddings",
+    "word vectors",
+    "contextual embeddings",
+    "word vector"
+   ],
+   "first_introduced": "D0.1:s031",
+   "related_concepts": [
+    "one-hot encoding",
+    "transformer",
+    "distance metric"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s035-s038",
+    "D0.3:s008",
+    "D0.3:s012",
+    "D0.3:s018",
+    "D0.3:s021",
+    "D0.3:s048",
+    "D0.3:s053",
+    "D4.1:s038",
+    "D4.3:s068",
+    "D4.3:s078"
+   ]
+  },
+  {
+   "concept": "transformer",
+   "description": "The architecture of LLMs: attention lets every token's vector be updated with information from the other tokens.",
+   "aliases": [
+    "transformers",
+    "attention",
+    "self-attention",
+    "queries keys values"
+   ],
+   "first_introduced": "D0.1:s037",
+   "related_concepts": [
+    "word embedding",
+    "large language model",
+    "softmax"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s038",
+    "D0.3:s008-s009",
+    "D0.3:s012-s014",
+    "D0.3:s016",
+    "D0.3:s018-s019",
+    "D0.3:s021",
+    "D0.3:s023-s025",
+    "D0.3:s028",
+    "D2.2:s054",
+    "D2.3:s063",
+    "D0.3:s012-s014"
+   ]
+  },
+  {
+   "concept": "next-token prediction",
+   "description": "Self-supervised training of language models: the label is the next word of real text.",
+   "aliases": [
+    "next word prediction",
+    "next-word prediction",
+    "language modelling"
+   ],
+   "first_introduced": "D0.1:s039",
+   "related_concepts": [
+    "self-supervised learning",
+    "large language model"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s039-s040",
+    "D0.1:s043",
+    "D0.3:s013",
+    "D1.1:s025",
+    "D2.3:s034"
+   ]
+  },
+  {
+   "concept": "linear algebra",
+   "description": "Calculations with vectors and matrices, the language in which ML models are written compactly and computed fast.",
+   "aliases": [
+    "vectors",
+    "matrices",
+    "vector",
+    "matrix",
+    "transpose"
+   ],
+   "first_introduced": "D1.3:s003",
+   "related_concepts": [
+    "matrix multiplication",
+    "vectorisation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s040",
+    "D1.1:s003",
+    "D1.3:s001-s003",
+    "D1.3:s006-s007",
+    "D1.3:s027",
+    "D1.3:s055-s056",
+    "D1.3:s058",
+    "D1.3:s063",
+    "D1.t:s002",
+    "D2.3:s014-s015",
+    "D2.t:s002",
+    "D4.3:s072"
+   ]
+  },
+  {
+   "concept": "reinforcement learning",
+   "description": "Training by rewards rather than labels; used after pre-training to improve LLMs.",
+   "aliases": [
+    "RL",
+    "RLHF",
+    "RLVR",
+    "GRPO",
+    "PPO",
+    "policy gradient"
+   ],
+   "first_introduced": "D0.3:s038",
+   "related_concepts": [
+    "large language model"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s044-s045",
+    "D0.1:s047",
+    "D0.1:s053",
+    "D0.3:s008",
+    "D0.3:s038",
+    "D0.3:s040-s043",
+    "D1.1:s025",
+    "D1.1:s039"
+   ]
+  },
+  {
+   "concept": "Kimi K3 architecture",
+   "first_introduced": "D0.1:s057",
+   "occurrences": [
+    "D0.1:s057",
+    "D0.3:s005"
+   ]
+  },
+  {
+   "concept": "mixture of experts",
+   "description": "Transformer layers with many expert sub-networks of which a router activates only a few per token.",
+   "aliases": [
+    "MoE",
+    "router",
+    "experts"
+   ],
+   "first_introduced": "D0.3:s030",
+   "related_concepts": [
+    "transformer"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.1:s057",
+    "D0.3:s004-s006",
+    "D0.3:s008",
+    "D0.3:s030-s031",
+    "D0.3:s033",
+    "D0.3:s035-s036"
+   ]
+  },
+  {
+   "concept": "number of parameters",
+   "first_introduced": "D2.3:s086",
+   "description": "How many weights and biases a network has: per layer (inputs + 1) x units. Dense layers on images explode this count, which motivates weight sharing in CNNs.",
+   "aliases": [
+    "parameter count",
+    "too many parameters",
+    "parameter explosion",
+    "model size"
+   ],
+   "related_concepts": [
+    "neural network",
+    "convolutional neural network",
+    "overfitting"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.3:s002",
+    "D2.3:s087-s088",
+    "D3.2:s006-s007",
+    "D3.2:s055",
+    "D6.2:s013",
+    "D2.3:s086-s088"
+   ]
+  },
+  {
+   "concept": "activation function",
+   "description": "The non-linear function applied to a neuron's weighted input (sigmoid, tanh, ReLU, SwiGLU); without it stacked layers collapse to one linear model.",
+   "aliases": [
+    "activation",
+    "non-linearity",
+    "ReLU",
+    "tanh",
+    "SwiGLU",
+    "sigmoid activation",
+    "neural network activation",
+    "ReLU activation"
+   ],
+   "first_introduced": "D2.3:s049",
+   "related_concepts": [
+    "sigmoid function",
+    "neural network"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.3:s006",
+    "D2.1:s020",
+    "D2.3:s013",
+    "D2.3:s049",
+    "D2.3:s054",
+    "D2.3:s056",
+    "D2.3:s059-s062",
+    "D3.0:s004",
+    "D3.1:s014-s015",
+    "D3.2:s022",
+    "D3.2:s027",
+    "D4.g1:s027",
+    "D6.2:s005",
+    "D2.3:s049-s060",
+    "D3.2:s015-s022"
+   ]
+  },
+  {
+   "concept": "softmax",
+   "description": "softmax(z)_i = e^{z_i} / sum_j e^{z_j}: turns K scores into probabilities that sum to 1; formula on Day 6 (Keras output layer), used inside attention and MoE routers on Day 0.",
+   "aliases": [
+    "softmax function",
+    "softmax activation"
+   ],
+   "first_introduced": "D6.2:s011",
+   "related_concepts": [
+    "sigmoid function",
+    "cross-entropy",
+    "multi-class classification"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D0.3:s023",
+    "D0.3:s035",
+    "D2.2:s005",
+    "D2.3:s085",
+    "D3.2:s042",
+    "D6.2:s011"
+   ]
+  },
+  {
+   "concept": "learning curve",
+   "description": "Training and validation error versus training-set size; diagnoses high bias (curves meet at high error) versus high variance (large gap).",
+   "aliases": [
+    "learning curves",
+    "overfitting and learning curves"
+   ],
+   "first_introduced": "D1.2:s052",
+   "related_concepts": [
+    "bias-variance trade-off",
+    "overfitting",
+    "underfitting"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s003",
+    "D1.2:s001",
+    "D1.2:s037",
+    "D1.2:s046",
+    "D1.2:s052",
+    "D1.2:s055-s056",
+    "D1.2:s059",
+    "D1.2:s062",
+    "D1.2:s065",
+    "D2.1:s004",
+    "D3.1:s028",
+    "D3.1:s032",
+    "D6.2:s017",
+    "D1.2:s047-s062"
+   ]
+  },
+  {
+   "concept": "random forest",
+   "first_introduced": "D1.1:s011",
+   "occurrences": [
+    "D1.1:s011-s012",
+    "D1.1:s016",
+    "D1.1:s064",
+    "D2.2:s050",
+    "D4.g2:s020",
+    "D4.g2:s025-s026",
+    "D4.g2:s028"
+   ]
+  },
+  {
+   "concept": "chain rule",
+   "description": "Derivative of a composed function: f'(g(x)) g'(x); used to derive the MSE gradients on Day 1 and chained layer by layer in backpropagation on Day 3.",
+   "aliases": [
+    "partial derivative",
+    "partial derivatives",
+    "derivative",
+    "partial derivatives of the cost",
+    "derivative of the squared error"
+   ],
+   "first_introduced": "D1.1:s117",
+   "related_concepts": [
+    "gradient descent",
+    "backpropagation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s015",
+    "D1.1:s037",
+    "D1.1:s099",
+    "D1.1:s103",
+    "D1.1:s112-s113",
+    "D1.1:s117",
+    "D1.1:s119-s121",
+    "D1.1:s129",
+    "D1.1:s131",
+    "D1.1:s137",
+    "D1.2:s006",
+    "D1.3:s059",
+    "D1.t:s007",
+    "D2.1:s074",
+    "D2.t:s005",
+    "D3.1:s007",
+    "D3.1:s010",
+    "D3.1:s022",
+    "D3.1:s069-s070",
+    "D3.1:s075-s078",
+    "D3.1:s080-s081",
+    "D3.1:s084",
+    "D3.1:s095",
+    "D3.1:s105",
+    "D3.1:s108-s109",
+    "D1.1:s117-s132",
+    "D1.1:s117-s127",
+    "D3.1:s074-s085",
+    "D3.1:s105-s108"
+   ]
+  },
+  {
+   "concept": "DNA methylation",
+   "first_introduced": "D1.1:s016",
+   "occurrences": [
+    "D1.1:s016",
+    "D2.2:s049",
+    "D4.g1:s002-s003"
+   ]
+  },
+  {
+   "concept": "vectorisation",
+   "description": "Writing computations as matrix operations instead of loops, which is shorter and much faster (GPUs).",
+   "aliases": [
+    "vectorization",
+    "vectorised",
+    "loop-free code",
+    "numpy",
+    "gradient descent in linear algebra"
+   ],
+   "first_introduced": "D1.3:s018",
+   "related_concepts": [
+    "linear algebra",
+    "matrix multiplication"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s030",
+    "D1.1:s139",
+    "D1.3:s018",
+    "D1.3:s020",
+    "D1.3:s051",
+    "D1.3:s054",
+    "D1.3:s057",
+    "D1.3:s059-s060",
+    "D1.3:s062-s063",
+    "D1.3:s065",
+    "D1.t:s009",
+    "D3.0:s002",
+    "D3.1:s119",
+    "D1.3:s052-s054",
+    "D1.3:s058-s063"
+   ]
+  },
+  {
+   "concept": "dimensionality reduction",
+   "description": "Re-expressing data in fewer dimensions: linear (PCA) or non-linear (t-SNE, UMAP, where global distances are not preserved).",
+   "aliases": [
+    "dimension reduction",
+    "t-SNE",
+    "tSNE",
+    "UMAP",
+    "manifold"
+   ],
+   "first_introduced": "D5.1:s057",
+   "related_concepts": [
+    "PCA",
+    "curse of dimensionality",
+    "unsupervised learning"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s034",
+    "D1.1:s049",
+    "D1.1:s063",
+    "D2.2:s049",
+    "D2.2:s054",
+    "D4.1:s070",
+    "D4.2:s041",
+    "D4.g1:s019",
+    "D4.g2:s006-s007",
+    "D5.1:s014-s015",
+    "D5.1:s039",
+    "D5.1:s057",
+    "D5.2:s001-s004",
+    "D5.2:s008",
+    "D6.1:s003",
+    "D4.g2:s006-s007",
+    "D5.2:s001-s010",
+    "D5.2:s002-s008"
+   ]
+  },
+  {
+   "concept": "clustering",
+   "description": "Grouping similar samples without labels; no clustering is objectively correct (ugly duckling theorem), it depends on the chosen features and distance.",
+   "aliases": [
+    "cluster analysis",
+    "clusters",
+    "unsupervised clustering",
+    "no correct clustering"
+   ],
+   "first_introduced": "D4.1:s004",
+   "related_concepts": [
+    "k-means clustering",
+    "hierarchical clustering",
+    "distance metric",
+    "unsupervised learning",
+    "ugly duckling theorem"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s045-s046",
+    "D1.1:s063",
+    "D4.1:s002",
+    "D4.1:s004",
+    "D4.1:s017",
+    "D4.1:s019",
+    "D4.1:s023",
+    "D4.3:s003",
+    "D4.g2:s006-s007",
+    "D5.1:s003",
+    "D4.1:s004-s072",
+    "D4.1:s018-s019"
+   ]
+  },
+  {
+   "concept": "polynomial features",
+   "description": "Adding powers of features (x^2, x^3, ...) so a linear model can fit curves or non-linear decision boundaries.",
+   "aliases": [
+    "power features",
+    "polynomial regression",
+    "feature transformation"
+   ],
+   "first_introduced": "D1.2:s007",
+   "related_concepts": [
+    "linear regression",
+    "overfitting",
+    "decision boundary"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s056",
+    "D1.2:s007",
+    "D1.2:s011",
+    "D2.1:s045",
+    "D2.3:s004",
+    "D2.3:s013",
+    "D2.3:s015",
+    "D3.0:s001",
+    "D1.2:s007-s011"
+   ]
+  },
+  {
+   "concept": "train/validation/test split",
+   "description": "Fit on the training set, choose models/hyperparameters on the validation set, and report final performance once on an untouched test set.",
+   "aliases": [
+    "train test split",
+    "validation set",
+    "test set",
+    "held-out test set",
+    "training set",
+    "train/test split and evaluation of linear regression",
+    "training data",
+    "unseen data"
+   ],
+   "first_introduced": "D1.2:s038",
+   "related_concepts": [
+    "cross-validation",
+    "overfitting"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s063",
+    "D1.1:s073",
+    "D1.1:s079",
+    "D1.2:s027",
+    "D1.2:s037-s038",
+    "D1.2:s045",
+    "D1.2:s056",
+    "D1.x1:s007",
+    "D2.2:s053",
+    "D2.2:s068",
+    "D2.2:s073",
+    "D2.2:s078",
+    "D3.1:s019",
+    "D3.1:s027",
+    "D3.1:s029-s030",
+    "D4.g1:s025",
+    "D4.g2:s048",
+    "D6.1:s015",
+    "D6.2:s017",
+    "D6.3:s001-s003",
+    "D1.2:s038-s045"
+   ]
+  },
+  {
+   "concept": "mean squared error",
+   "description": "Average squared difference between predictions and targets (with 1/2m in the course's linear regression cost).",
+   "aliases": [
+    "MSE",
+    "squared error",
+    "MSE cost",
+    "mean squared error cost"
+   ],
+   "first_introduced": "D1.1:s086",
+   "related_concepts": [
+    "cost function",
+    "linear regression"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s086",
+    "D1.1:s131",
+    "D1.2:s005",
+    "D1.t:s005",
+    "D1.t:s007",
+    "D2.1:s051",
+    "D2.3:s013",
+    "D3.0:s001",
+    "D3.1:s006",
+    "D3.1:s017",
+    "D3.1:s090",
+    "D6.1:s015",
+    "D6.2:s023",
+    "D1.1:s082-s088"
+   ]
+  },
+  {
+   "concept": "learning rate",
+   "description": "The step size alpha of gradient descent, the course's first hyperparameter: too large diverges, too small is slow.",
+   "aliases": [
+    "alpha",
+    "step size"
+   ],
+   "first_introduced": "D1.1:s133",
+   "related_concepts": [
+    "gradient descent",
+    "hyperparameter"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.1:s103",
+    "D1.1:s133",
+    "D1.1:s136-s137",
+    "D1.2:s021-s022",
+    "D1.2:s024-s025",
+    "D1.3:s058",
+    "D1.t:s010",
+    "D2.2:s072",
+    "D3.1:s023-s025",
+    "D3.2:s029",
+    "D6.2:s015",
+    "D1.1:s133-s136",
+    "D3.1:s024-s025"
+   ]
+  },
+  {
+   "concept": "feature scaling",
+   "description": "Putting features on comparable scales (standardise: subtract the mean, divide by the standard deviation) so gradient descent converges faster.",
+   "aliases": [
+    "standardisation",
+    "standardization",
+    "normalisation",
+    "normalization",
+    "z-score",
+    "StandardScaler"
+   ],
+   "first_introduced": "D1.2:s021",
+   "related_concepts": [
+    "gradient descent",
+    "covariance matrix"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.2:s001",
+    "D1.2:s021-s026",
+    "D3.0:s001",
+    "D4.2:s039",
+    "D5.2:s016",
+    "D5.2:s024",
+    "D6.1:s007",
+    "D6.1:s023",
+    "D6.1:s027",
+    "D1.2:s023-s025"
+   ]
+  },
+  {
+   "concept": "feature selection",
+   "description": "Keeping a subset of informative features (filter by a metric, or wrapper around the classifier); feature engineering combines features by hand.",
+   "aliases": [
+    "filter method",
+    "wrapper method",
+    "greedy forward feature selection",
+    "feature engineering"
+   ],
+   "first_introduced": "D5.1:s042",
+   "related_concepts": [
+    "curse of dimensionality",
+    "dimensionality reduction",
+    "cross-validation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.2:s007",
+    "D1.2:s011",
+    "D1.x1:s012",
+    "D1.x1:s019",
+    "D2.1:s045",
+    "D2.3:s003",
+    "D5.1:s039",
+    "D5.1:s041-s043",
+    "D5.1:s047",
+    "D5.1:s050"
+   ]
+  },
+  {
+   "concept": "covariance matrix",
+   "description": "Symmetric matrix of feature variances (diagonal) and covariances (off-diagonal); correlation is the standardised covariance.",
+   "aliases": [
+    "covariance",
+    "variance",
+    "correlation",
+    "pearson correlation"
+   ],
+   "first_introduced": "D5.2:s016",
+   "related_concepts": [
+    "PCA",
+    "eigenvectors and eigenvalues",
+    "feature scaling"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.2:s027",
+    "D1.2:s065",
+    "D2.1:s004",
+    "D2.2:s007-s008",
+    "D2.2:s056",
+    "D4.1:s037",
+    "D4.1:s088-s089",
+    "D5.1:s046",
+    "D5.2:s009",
+    "D5.2:s015-s017",
+    "D5.2:s025",
+    "D5.2:s033",
+    "D5.3:s006",
+    "D6.1:s003",
+    "D5.2:s033-s035"
+   ]
+  },
+  {
+   "concept": "underfitting",
+   "description": "A model too simple to capture the pattern: training and validation error are both high.",
+   "aliases": [
+    "high bias",
+    "under-fitting",
+    "underfit"
+   ],
+   "first_introduced": "D1.2:s027",
+   "related_concepts": [
+    "overfitting",
+    "bias-variance trade-off"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.2:s027-s028",
+    "D1.2:s033",
+    "D1.2:s055-s056",
+    "D1.2:s060",
+    "D1.2:s062",
+    "D1.x1:s020",
+    "D2.1:s004",
+    "D3.1:s032",
+    "D1.2:s053-s056"
+   ]
+  },
+  {
+   "concept": "regularisation",
+   "description": "Adding a penalty for large parameters to the cost (weight lambda) to reduce variance/overfitting; optional extra on Day 1, main treatment on Day 2, for neural networks on Day 3.",
+   "aliases": [
+    "regularization",
+    "penalty term",
+    "lambda",
+    "complexity cost",
+    "regularisation in neural networks",
+    "weight decay"
+   ],
+   "first_introduced": "D1.x1:s001",
+   "related_concepts": [
+    "ridge regression",
+    "lasso regression",
+    "overfitting",
+    "bias-variance trade-off"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.2:s031",
+    "D1.2:s037",
+    "D1.x1:s001",
+    "D1.x1:s005",
+    "D1.x1:s007",
+    "D1.x1:s012",
+    "D1.x1:s020",
+    "D2.2:s001",
+    "D2.2:s065-s066",
+    "D2.2:s069",
+    "D2.2:s071-s072",
+    "D2.2:s082",
+    "D3.0:s003",
+    "D3.1:s061-s062",
+    "D3.1:s064",
+    "D5.1:s025",
+    "D1.x1:s001-s007",
+    "D2.2:s062-s071",
+    "D3.1:s060-s064"
+   ]
+  },
+  {
+   "concept": "bias-variance trade-off",
+   "description": "Simple models have high bias, complex models high variance; the best generalisation lies in between (with double descent as a modern caveat).",
+   "aliases": [
+    "bias variance tradeoff",
+    "bias-variance tradeoff",
+    "bias and variance",
+    "double descent"
+   ],
+   "first_introduced": "D1.2:s060",
+   "related_concepts": [
+    "overfitting",
+    "underfitting",
+    "regularisation",
+    "learning curve"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.2:s060",
+    "D1.2:s063",
+    "D1.x1:s007",
+    "D1.x1:s020",
+    "D2.2:s068",
+    "D1.2:s060-s062",
+    "D2.3:s016-s030"
+   ]
+  },
+  {
+   "concept": "matrix multiplication",
+   "description": "Rows times columns (columns of A must equal rows of B); gives all linear regression predictions at once, computes a network layer, and projects data onto principal components.",
+   "aliases": [
+    "matrix-vector multiplication",
+    "matrix-matrix multiplication",
+    "matrix product",
+    "dot product",
+    "linear regression in matrix form"
+   ],
+   "first_introduced": "D1.3:s010",
+   "related_concepts": [
+    "linear algebra",
+    "forward propagation",
+    "PCA"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.3:s001",
+    "D1.3:s010",
+    "D1.3:s012",
+    "D1.3:s017",
+    "D1.3:s030-s031",
+    "D1.3:s033-s034",
+    "D1.3:s039-s040",
+    "D1.3:s051",
+    "D1.t:s009",
+    "D2.1:s015-s016",
+    "D2.3:s058",
+    "D2.3:s077-s078",
+    "D3.0:s002",
+    "D3.0:s004",
+    "D3.1:s006",
+    "D4.1:s038",
+    "D5.2:s040",
+    "D5.2:s094-s095",
+    "D1.3:s010-s017",
+    "D1.3:s028-s040",
+    "D1.3:s028-s051",
+    "D1.3:s041-s051",
+    "D2.3:s075-s080",
+    "D2.3:s077-s078"
+   ]
+  },
+  {
+   "concept": "ridge regression",
+   "description": "Linear regression with an L2 penalty lambda sum theta_j^2: shrinks parameters towards 0.",
+   "aliases": [
+    "L2 regularisation",
+    "L2 regularization",
+    "L2 penalty",
+    "ridge"
+   ],
+   "first_introduced": "D1.x1:s005",
+   "related_concepts": [
+    "regularisation",
+    "lasso regression"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.x1:s005",
+    "D1.x1:s007",
+    "D1.x1:s012",
+    "D2.2:s065-s066",
+    "D2.2:s068",
+    "D3.1:s061",
+    "D6.1:s007",
+    "D1.x1:s004-s007",
+    "D2.2:s066-s069"
+   ]
+  },
+  {
+   "concept": "lasso regression",
+   "description": "Linear regression with an L1 penalty lambda sum |theta_j|: can set parameters exactly to 0.",
+   "aliases": [
+    "LASSO",
+    "L1 regularisation",
+    "L1 regularization",
+    "L1 penalty"
+   ],
+   "first_introduced": "D1.x1:s012",
+   "related_concepts": [
+    "regularisation",
+    "ridge regression"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.x1:s012",
+    "D1.x1:s019",
+    "D6.1:s007",
+    "D1.x1:s008-s012"
+   ]
+  },
+  {
+   "concept": "nested cross-validation",
+   "description": "An inner cross-validation picks hyperparameters inside each outer training fold, so the outer folds give an unbiased performance estimate.",
+   "aliases": [
+    "nested CV",
+    "GridSearchCV",
+    "hyperparameter optimisation / nested cross-validation",
+    "grid search"
+   ],
+   "first_introduced": "D2.2:s077",
+   "related_concepts": [
+    "cross-validation",
+    "hyperparameter"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D1.x1:s022",
+    "D2.2:s076-s077",
+    "D2.2:s080-s082",
+    "D2.t:s008",
+    "D3.1:s006",
+    "D6.1:s024",
+    "D6.1:s026",
+    "D6.1:s029",
+    "D6.2:s027",
+    "D1.x1:s020-s022",
+    "D2.2:s077-s081",
+    "D2.2:s077-s080",
+    "D6.1:s024-s026"
+   ]
+  },
+  {
+   "concept": "sigmoid function",
+   "description": "g(z) = 1/(1+e^-z), squashes any number into (0, 1); the logistic regression hypothesis and a classic neural network activation, with derivative g(z)(1-g(z)).",
+   "aliases": [
+    "sigmoid",
+    "logistic function",
+    "sigma(z)",
+    "g(z)",
+    "sigmoid derivative",
+    "probability interpretation of sigmoid"
+   ],
+   "first_introduced": "D2.1:s020",
+   "related_concepts": [
+    "logistic regression",
+    "activation function",
+    "softmax"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.1:s020",
+    "D2.1:s075",
+    "D2.2:s005",
+    "D2.2:s025",
+    "D2.3:s042",
+    "D2.3:s049",
+    "D2.3:s054",
+    "D2.3:s059-s060",
+    "D2.t:s005",
+    "D2.t:s009",
+    "D3.0:s003",
+    "D3.1:s005",
+    "D3.1:s043",
+    "D3.1:s065",
+    "D3.1:s067",
+    "D3.1:s109",
+    "D4.g2:s045",
+    "D2.1:s020-s022"
+   ]
+  },
+  {
+   "concept": "ROC curve and AUC",
+   "description": "Sensitivity versus 1-specificity over all thresholds; the area under it (0.5 random, 1 perfect) summarises a classifier; misleading for imbalanced data.",
+   "aliases": [
+    "ROC curve",
+    "ROC",
+    "AUC",
+    "ROC AUC",
+    "area under the curve"
+   ],
+   "first_introduced": "D2.2:s024",
+   "related_concepts": [
+    "sensitivity and specificity",
+    "precision and recall",
+    "decision boundary"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s001",
+    "D2.2:s030-s031",
+    "D2.2:s034",
+    "D2.2:s040",
+    "D2.2:s082",
+    "D2.t:s007",
+    "D3.0:s003",
+    "D2.2:s023-s034",
+    "D2.2:s032-s034"
+   ]
+  },
+  {
+   "concept": "multi-class classification",
+   "description": "More than two classes: one binary classifier per class (one-vs-rest, pick the highest), or a network with one output per class and one-hot targets.",
+   "aliases": [
+    "one-vs-rest",
+    "one-vs-all",
+    "multiclass logistic regression",
+    "multi-class logistic regression",
+    "multiclass classification",
+    "one-vs-rest multi-class logistic regression"
+   ],
+   "first_introduced": "D2.2:s005",
+   "related_concepts": [
+    "logistic regression",
+    "softmax",
+    "one-hot encoding"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s005",
+    "D2.2:s050",
+    "D2.3:s085",
+    "D3.0:s004",
+    "D3.1:s005",
+    "D3.1:s044",
+    "D6.2:s011",
+    "D2.2:s002-s005"
+   ]
+  },
+  {
+   "concept": "variance explained",
+   "description": "Eigenvalue of a principal component divided by the sum of all eigenvalues.",
+   "aliases": [
+    "explained variance",
+    "percentage of variance"
+   ],
+   "first_introduced": "D5.2:s098",
+   "related_concepts": [
+    "PCA",
+    "eigenvectors and eigenvalues"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s009",
+    "D5.2:s098",
+    "D5.3:s003",
+    "D5.3:s005"
+   ]
+  },
+  {
+   "concept": "confusion matrix",
+   "description": "Table of predicted versus actual classes (TP, FP, TN, FN), the basis of most classification metrics.",
+   "aliases": [
+    "true positive",
+    "false positive",
+    "true negative",
+    "false negative"
+   ],
+   "first_introduced": "D2.2:s015",
+   "related_concepts": [
+    "sensitivity and specificity",
+    "precision and recall"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s015-s016",
+    "D2.2:s053",
+    "D4.g1:s028",
+    "D4.g2:s050-s051"
+   ]
+  },
+  {
+   "concept": "sensitivity and specificity",
+   "description": "Sensitivity = TP/(TP+FN), specificity = TN/(TN+FP).",
+   "aliases": [
+    "sensitivity",
+    "specificity",
+    "recall",
+    "true positive rate",
+    "true negative rate"
+   ],
+   "first_introduced": "D2.2:s019",
+   "related_concepts": [
+    "confusion matrix",
+    "ROC curve and AUC",
+    "precision and recall"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s019",
+    "D2.2:s030",
+    "D2.2:s036",
+    "D2.2:s040"
+   ]
+  },
+  {
+   "concept": "precision and recall",
+   "description": "Precision = TP/(TP+FP), recall = sensitivity; the precision-recall curve is preferred over ROC for imbalanced data; F1 combines both (guest lecture).",
+   "aliases": [
+    "precision",
+    "precision-recall curve",
+    "F1 score",
+    "PR curve",
+    "precision and sensitivity (recall)"
+   ],
+   "first_introduced": "D2.2:s036",
+   "related_concepts": [
+    "sensitivity and specificity",
+    "ROC curve and AUC"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.2:s036",
+    "D2.2:s039-s040",
+    "D2.t:s007",
+    "D4.g1:s028",
+    "D4.g2:s050-s052"
+   ]
+  },
+  {
+   "concept": "methylation-based CNS tumour classification",
+   "first_introduced": "D2.2:s049",
+   "occurrences": [
+    "D2.2:s049",
+    "D4.g1:s019",
+    "D4.g2:s006",
+    "D4.g2:s006-s008"
+   ]
+  },
+  {
+   "concept": "XOR",
+   "first_introduced": "D2.3:s007",
+   "occurrences": [
+    "D2.3:s007",
+    "D3.1:s041",
+    "D4.1:s012"
+   ]
+  },
+  {
+   "concept": "ugly duckling theorem",
+   "description": "Without a weighting of features, any two objects are equally similar, so clustering always relies on prior choices (inductive bias).",
+   "aliases": [
+    "ugly duckling",
+    "inductive bias"
+   ],
+   "first_introduced": "D4.1:s006",
+   "related_concepts": [
+    "clustering"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.3:s036",
+    "D2.3:s038",
+    "D2.3:s090",
+    "D2.3:s094-s095",
+    "D4.1:s006-s008",
+    "D4.1:s011-s013",
+    "D4.1:s017",
+    "D4.1:s019-s020",
+    "D4.1:s022",
+    "D4.3:s065",
+    "D4.1:s018-s019"
+   ]
+  },
+  {
+   "concept": "forward propagation",
+   "description": "Computing a network's output layer by layer: a(l+1) = g(Theta(l) a(l)), with matrix multiplications and activation functions.",
+   "aliases": [
+    "forward pass",
+    "feedforward",
+    "forward propagation",
+    "forward propagation in matrix form",
+    "neural network forward propagation"
+   ],
+   "first_introduced": "D2.3:s069",
+   "related_concepts": [
+    "neural network",
+    "matrix multiplication",
+    "backpropagation"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D2.3:s077-s078",
+    "D2.3:s081",
+    "D2.3:s089",
+    "D3.0:s004",
+    "D3.1:s005",
+    "D3.1:s007",
+    "D3.1:s065",
+    "D3.2:s053",
+    "D2.3:s075-s083",
+    "D2.3:s075-s080"
+   ]
+  },
+  {
+   "concept": "epoch",
+   "description": "One complete pass through the training data (containing many weight updates).",
+   "aliases": [
+    "epochs"
+   ],
+   "first_introduced": "D3.1:s028",
+   "related_concepts": [
+    "mini-batch gradient descent",
+    "overfitting"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s027-s028",
+    "D4.g2:s054",
+    "D6.2:s017",
+    "D3.1:s028-s030"
+   ]
+  },
+  {
+   "concept": "mini-batch gradient descent",
+   "description": "Update the weights after each sample (SGD), each small batch (mini-batch) or the whole training set (batch).",
+   "aliases": [
+    "stochastic gradient descent",
+    "SGD",
+    "mini-batch",
+    "batch size",
+    "batch gradient descent"
+   ],
+   "first_introduced": "D3.1:s027",
+   "related_concepts": [
+    "gradient descent",
+    "epoch"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.1:s027",
+    "D6.2:s016"
+   ]
+  },
+  {
+   "concept": "pooling",
+   "description": "Downsampling a feature map by taking the maximum (or average) in each window.",
+   "aliases": [
+    "max pooling",
+    "average pooling",
+    "MaxPooling2D",
+    "GlobalAveragePooling2D",
+    "min pooling",
+    "pooling layer"
+   ],
+   "first_introduced": "D3.2:s039",
+   "related_concepts": [
+    "convolutional neural network"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.2:s039-s040",
+    "D6.2:s003",
+    "D6.2:s008",
+    "D6.2:s010",
+    "D3.2:s039-s040"
+   ]
+  },
+  {
+   "concept": "dropout",
+   "first_introduced": "D3.2:s055",
+   "description": "Regularisation for neural networks that randomly switches off units during training; named on Day 3 as a topic beyond the lecture and offered by Keras on Day 6.",
+   "aliases": [
+    "dropout layer"
+   ],
+   "related_concepts": [
+    "regularisation",
+    "overfitting",
+    "Keras"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D3.2:s055",
+    "D6.2:s002"
+   ]
+  },
+  {
+   "concept": "gap penalty",
+   "first_introduced": "D4.3:s013",
+   "occurrences": [
+    "D4.3:s013",
+    "D4.3:s056-s066"
+   ]
+  },
+  {
+   "concept": "Sturgeon neural network",
+   "first_introduced": "D4.g1:s027",
+   "occurrences": [
+    "D4.g1:s027",
+    "D4.g2:s045"
+   ]
+  },
+  {
+   "concept": "eigenvectors and eigenvalues",
+   "description": "An eigenvector is only stretched (by its eigenvalue) by a matrix, not rotated; found via det(A - lambda I) = 0; the covariance eigenvectors are the principal components.",
+   "aliases": [
+    "eigenvector",
+    "eigenvalue",
+    "eigenvectors",
+    "eigenvalues",
+    "characteristic equation",
+    "determinant",
+    "power iteration",
+    "eigenvectors of the covariance matrix",
+    "eigenvectors and eigenvalues questions"
+   ],
+   "first_introduced": "D5.2:s050",
+   "related_concepts": [
+    "PCA",
+    "covariance matrix",
+    "variance explained"
+   ],
+   "curated": true,
+   "occurrences": [
+    "D5.2:s009",
+    "D5.2:s015",
+    "D5.2:s045",
+    "D5.2:s052",
+    "D5.2:s054",
+    "D5.2:s056",
+    "D5.2:s068",
+    "D5.3:s002-s004",
+    "D5.2:s036-s048",
+    "D5.2:s048-s052",
+    "D5.2:s065-s068"
+   ]
+  }
+ ],
+ "exam_information": [
+  {
+   "slide_ref": "D0.1:s003",
+   "statement": "Course learning goal: understand and be able to implement yourself in Python linear regression, logistic regression, a simple fully-connected neural network, k-means and hierarchical clustering and PCA, and understand hyperparameters, performance metrics, cross-validation, overfitting and the curse of dimensionality.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D0.1:s006",
+   "statement": "Grading: the team capstone project (build the best classifier, hand in the notebook) is about 20% of the grade; a written exam on the last day focuses on the lecture content, with some (not too much) maths; practice questions are in the course GitHub repository.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D1.1:s030",
+   "statement": "Week 1 is low-level understanding (implement linear and logistic regression, neural networks and PCA with numpy); week 2 covers scikit-learn/Keras and the project; the written exam on day 6 is about lecture and computer-lab concepts.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D2.t:s010",
+   "statement": "Lecture materials are the most important; not finishing the practical is fine if you can read and understand the answers (e.g. know what an ROC-curve implementation does and why).",
+   "curated": true
+  },
+  {
+   "slide_ref": "D3.0:s001",
+   "statement": "From the Day 1 short practicals you should be able to write down and describe how to implement the MSE cost, the univariate linear regression hypothesis, its partial derivatives and gradient descent, and how to add polynomial features and extend linear regression to any number of variables.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D3.0:s002",
+   "statement": "From the Day 1 afternoon practical you should be able to explain exactly how cross-validation works, do simple linear algebra by hand, and compute regression predictions, partial derivatives and gradient descent with linear algebra.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D3.0:s003",
+   "statement": "From the Day 2 short practicals you should know exactly how logistic regression follows from linear regression (sigmoid, changed cost), how to implement an ROC curve, and how regularisation enters the cost and the gradients.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D3.0:s004",
+   "statement": "From the Day 2 afternoon practical you should know how multi-class logistic regression is done and exactly how a neural network computes its predictions from its inputs (matrix multiplications and activation functions).",
+   "curated": true
+  },
+  {
+   "slide_ref": "D3.1:s006",
+   "statement": "The exam asks mostly basic understanding, e.g. computing the MSE from given predictions and targets, getting linear regression predictions with linear algebra, calculating a few Euclidean distances, and explaining how and why nested cross-validation works.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D3.1:s007",
+   "statement": "You should be able to write down the partial derivatives of simple linear regression, write in linear algebra how a layer of a simple network computes its activations, describe how backprop works, and complete given pseudocode steps of a function you implemented in words.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D3.1:s036",
+   "statement": "For backpropagation, understanding how it works and the basic partial derivatives that are chained is the goal; implementing it yourself with linear algebra is a stretch goal.",
+   "curated": true
+  },
+  {
+   "slide_ref": "D6.3:s001",
+   "statement": "The graded project (2024 edition): teams of 2, ten guided scikit-learn exercises plus one final creative classifier, test on the held-out set only at the very end, hand in the Jupyter notebook by the deadline (check the 2026-2027 instructions in the Project folder).",
+   "curated": true
+  },
+  {
+   "slide_ref": "D6.3:s004",
+   "statement": "Project grading (2024 edition): code style and naming are not graded, but the notebook must be understandable and contain everything asked; Keras-wrapper installation problems were handled per team by e-mail.",
+   "curated": true
+  }
+ ]
+}

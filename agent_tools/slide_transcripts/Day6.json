@@ -1,0 +1,2760 @@
+{
+ "schema_version": "0.3.0",
+ "day": 6,
+ "title": "Scikit-learn, Keras and the project",
+ "one_line_summary": "From implementing algorithms yourself to applied workflows: the scikit-learn estimator API, preprocessing, cross-validation, nested hyperparameter search and pipelines, building and tuning neural networks in Keras, and the introduction of the course project.",
+ "summary": "Day 6 switches from algorithms implemented from scratch (Days 1-5) to high-level libraries. The scikit-learn lecture shows the common fit/predict/transform API, train/test splitting, metrics, cross-validation, one-hot encoding and scaling, nested cross-validation with GridSearchCV, and pipelines that combine preprocessing, PCA and a classifier without test-set leakage. The Keras lecture walks through building a small convolutional network layer by layer, compiling and training it (RMSprop, mini-batches, epochs, metrics), evaluating and predicting, cross-validating a Keras model by wrapping it as a scikit-learn estimator, and tuning hyperparameters with Keras Tuner. A short project introduction (2024 edition) explains the team project: ten guided scikit-learn exercises plus a final classifier, a held-out test set used only at the end, grading expectations, help and hand-in.",
+ "teaches": [
+  "consistent scikit-learn API: create estimator, fit, predict, transform; coefficients via coef_",
+  "train_test_split, mean squared error, R2, cross_val_score",
+  "one-hot encoding and StandardScaler as fit/transform preprocessing",
+  "nested cross-validation and GridSearchCV for hyperparameter optimisation",
+  "scikit-learn Pipelines combining scaling or PCA with a classifier; cross-validating a whole pipeline",
+  "building a CNN in Keras (Conv2D, MaxPooling2D, GlobalAveragePooling2D, Dense softmax) and reading model.summary",
+  "model.compile and model.fit: optimizer (RMSprop), loss, metrics, batch size, epochs; evaluate and predict",
+  "cross-validating Keras models via a scikit-learn wrapper and tuning them with Keras Tuner (hp.Int, hp.Choice, max_trials, executions_per_trial)",
+  "project organisation: teams of 2, train/test/answer-key files, held-out test set only at the end, hand-in of the notebook"
+ ],
+ "learning_goal_ids": [
+  "LG-D2-L5-08",
+  "LG-D2-P6-03",
+  "LG-D6-L15-01",
+  "LG-D6-L15-02",
+  "LG-D6-L15-03",
+  "LG-D6-L15-04",
+  "LG-D6-P15-01",
+  "LG-D6-P15-02",
+  "LG-D6-P15-03",
+  "LG-PRJ-01",
+  "LG-PRJ-02",
+  "LG-PRJ-04",
+  "LG-D3-L8-03",
+  "LG-D6-L16-01",
+  "LG-D6-L16-02",
+  "LG-D6-L16-03",
+  "LG-D6-L16-04",
+  "LG-D6-P17-01",
+  "LG-D6-P17-02",
+  "LG-D6-P17-03"
+ ],
+ "decks": [
+  {
+   "deck_id": "D6.1",
+   "day": 6,
+   "title": "Scikit-learn",
+   "learning_resource_type": "lecture",
+   "source_file": "Day6/Presentation/Day6_1_Scikit-learn.pdf",
+   "source_sha256": "e3d52cc4b9026ad3fb9d40d41d12a4bd0f0691ddc8b9b66d43eae459ccb5082d",
+   "source_format": "pdf",
+   "n_slides": 30,
+   "summary": "Introduces scikit-learn as the applied counterpart to the algorithms students implemented themselves on Days 1-5: the consistent estimator API (fit, predict, transform), train/test splitting, metrics, cross-validation, one-hot encoding and scaling, nested cross-validation with GridSearchCV, and pipelines that combine preprocessing, dimensionality reduction and a classifier. Opens with a recap of dimensionality reduction and the plan for the week.",
+   "teaches": [
+    "consistent scikit-learn API: create estimator, .fit(X, y), .predict(), .coef_",
+    "train_test_split, mean_squared_error, r2_score on the diabetes dataset",
+    "cross_val_score for k-fold cross-validation",
+    "one-hot encoding with OneHotEncoder and scaling with StandardScaler (.fit and .transform)",
+    "nested cross-validation and GridSearchCV for hyperparameter optimisation",
+    "Pipeline: combining scaling or PCA with a classifier, avoiding test-set leakage, cross-validating a whole pipeline"
+   ],
+   "competency_required": [
+    "D1.2 Multivariate linear regression and cross-validation",
+    "D5.2 PCA deep dive"
+   ],
+   "learning_goal_ids": [
+    "LG-D2-L5-08",
+    "LG-D2-P6-03",
+    "LG-D6-L15-01",
+    "LG-D6-L15-02",
+    "LG-D6-L15-03",
+    "LG-D6-L15-04",
+    "LG-D6-P15-01",
+    "LG-D6-P15-02",
+    "LG-D6-P15-03",
+    "LG-PRJ-01",
+    "LG-PRJ-02",
+    "LG-PRJ-04"
+   ],
+   "topics": [
+    {
+     "topic_id": "D6.1/T1",
+     "title": "Introduction and recap",
+     "subtopics": [
+      {
+       "subtopic_id": "D6.1/T1.1",
+       "title": "Opening and agenda",
+       "slide_positions": [
+        1,
+        2
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T1.2",
+       "title": "Recap dimensionality reduction",
+       "slide_positions": [
+        3
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T1.3",
+       "title": "Introduction to this week: from scratch to applied libraries",
+       "slide_positions": [
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.1/T2",
+     "title": "Scikit-learn basics: the estimator API",
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.1/T2.1",
+       "title": "What scikit-learn is",
+       "slide_positions": [
+        6,
+        7
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T2.2",
+       "title": "Same API for all models: LinearRegression example",
+       "slide_positions": [
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.1/T3",
+     "title": "Evaluating models",
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.1/T3.1",
+       "title": "Splitting data and computing metrics (diabetes dataset)",
+       "slide_positions": [
+        13,
+        14,
+        15
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T3.2",
+       "title": "Cross-validation with cross_val_score",
+       "slide_positions": [
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.1/T4",
+     "title": "Preprocessing",
+     "learning_goal_ids": [
+      "LG-D6-L15-03",
+      "LG-D6-L15-04",
+      "LG-PRJ-01"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.1/T4.1",
+       "title": "One-hot encoding: why",
+       "slide_positions": [
+        17,
+        18
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T4.2",
+       "title": "One-hot encoding: OneHotEncoder",
+       "slide_positions": [
+        19,
+        20,
+        21,
+        22
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T4.3",
+       "title": "Scaling with StandardScaler",
+       "slide_positions": [
+        23
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.1/T5",
+     "title": "Hyperparameter optimisation",
+     "learning_goal_ids": [
+      "LG-D2-L5-08",
+      "LG-D2-P6-03",
+      "LG-D6-L15-02",
+      "LG-D6-P15-02",
+      "LG-PRJ-02",
+      "LG-PRJ-04"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.1/T5.1",
+       "title": "Nested cross-validation",
+       "slide_positions": [
+        24
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T5.2",
+       "title": "Nested CV code with GridSearchCV",
+       "slide_positions": [
+        25,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.1/T6",
+     "title": "Pipelines",
+     "learning_goal_ids": [
+      "LG-D6-L15-04",
+      "LG-D6-P15-03",
+      "LG-PRJ-01",
+      "LG-PRJ-04"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.1/T6.1",
+       "title": "Scaler plus classifier pipeline",
+       "slide_positions": [
+        27
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T6.2",
+       "title": "PCA plus classifier pipeline",
+       "slide_positions": [
+        28
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T6.3",
+       "title": "Cross-validating a whole pipeline with GridSearchCV",
+       "slide_positions": [
+        29
+       ]
+      },
+      {
+       "subtopic_id": "D6.1/T6.4",
+       "title": "Break",
+       "slide_positions": [
+        30
+       ]
+      }
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "slide_id": "D6.1:s001",
+     "position": 1,
+     "title": "Daily Inspiration",
+     "subtopic_id": "D6.1/T1.1",
+     "slide_type": "title",
+     "text": "Daily Inspiration\nIf we listen to them we can make authority figures get fired\nI'm InspiroBot.\nI am an artificial intelligence dedicated to generating unlimited amounts of unique inspirational quotes for endless enrichment of pointless human existence.",
+     "summary": "Daily opening slide with an AI-generated 'inspirational' quote from InspiroBot, as a light-hearted start of the day.",
+     "keywords": [
+      "daily inspiration",
+      "InspiroBot",
+      "AI quote",
+      "opening slide"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s001:i1",
+       "image_type": "illustration",
+       "description": "A pink ranunculus flower photo with the quote text overlaid, shown inside a light-blue thought-bubble shape on a dark background; to its right a dark box with the InspiroBot logo (a glowing green camera-lens eye) and the InspiroBot self-description.",
+       "text_in_image": "If we listen to them we can make authority figures get fired; I'm InspiroBot.; I am an artificial intelligence dedicated to generating unlimited amounts of unique inspirational quotes for endless enrichment of pointless human existence.",
+       "relation_to_text": "Humorous nonsense quote from an AI quote generator; no technical content."
+      }
+     ]
+    },
+    {
+     "slide_id": "D6.1:s002",
+     "position": 2,
+     "title": "Today",
+     "subtopic_id": "D6.1/T1.1",
+     "slide_type": "content",
+     "text": "Today\n• Recap dim. reduction\n• Introduction this week\n• Scikit-learn\n• Keras",
+     "summary": "Agenda of the day: recap of dimensionality reduction, introduction to the week, scikit-learn, and Keras.",
+     "keywords": [
+      "agenda",
+      "today",
+      "overview day 6",
+      "schedule"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s003",
+     "position": 3,
+     "title": "Recap dimensionality reduction",
+     "subtopic_id": "D6.1/T1.2",
+     "slide_type": "content",
+     "text": "Recap dimensionality reduction\n• High dimensional data prevents lots of difficulties: sparseness, proneness to overfitting, etc.\n• We can reduce the number of dimensions while keeping most of the information we're interested in.\n• Non-linear methods: UMAP and consorts who try to best capture high-dimensional distance properties in low dimensions\n• Linear methods: PCA and consorts, where PCA defines linear combinations of old dimensions (i.e. rotations of the data) where the first new PC captures most of the variance, the second the second most, etc.",
+     "summary": "Short recap of Day 5: high dimensions cause sparseness and overfitting; dimensionality reduction is either non-linear (UMAP, preserving distances) or linear (PCA, rotations ordered by explained variance).",
+     "keywords": [
+      "dimensionality reduction recap",
+      "PCA",
+      "UMAP",
+      "non-linear",
+      "linear",
+      "principal component",
+      "curse of dimensionality",
+      "variance",
+      "principal component analysis",
+      "high-dimensional data"
+     ],
+     "concept_links": [
+      {
+       "concept": "pca and dimensionality reduction",
+       "relation": "recap_of",
+       "target_deck_id": "D5.2",
+       "target_slides": "82-98"
+      }
+     ]
+    },
+    {
+     "slide_id": "D6.1:s004",
+     "position": 4,
+     "title": "Introduction this week",
+     "subtopic_id": "D6.1/T1.3",
+     "slide_type": "content",
+     "text": "Introduction this week\n• So far:\n   – Supervised learning implemented yourself (linear regression, logistic regression, simple/dense neural network)\n   – Unsupervised learning implemented yourself (K-means, hierarchical clustering, PCA)\n• Intimate knowledge of the fundamentals, of what happens under the hood and why.",
+     "summary": "Looks back at Days 1-5: all main algorithms were implemented from scratch to understand what happens under the hood.",
+     "keywords": [
+      "implemented yourself",
+      "from scratch",
+      "under the hood",
+      "supervised",
+      "unsupervised",
+      "course overview"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s005",
+     "position": 5,
+     "title": "Introduction this week",
+     "subtopic_id": "D6.1/T1.3",
+     "slide_type": "content",
+     "text": "Introduction this week\n• Now:\n   – Switch to current applied workflows\n      ● Scikit-learn for supervised and unsupervised ML\n      ● Keras for easy creation and training of (convolutional) neural networks\n   – Do a project with these high-level libraries, using the knowledge you've gained",
+     "summary": "Day 6 switches to applied workflows with high-level libraries (scikit-learn, Keras) and a project that uses them.",
+     "keywords": [
+      "scikit-learn",
+      "keras",
+      "applied workflow",
+      "project",
+      "high-level libraries",
+      "day 6 plan"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s006",
+     "position": 6,
+     "title": "Scikit-learn",
+     "subtopic_id": "D6.1/T2.1",
+     "slide_type": "content",
+     "text": "Scikit-learn\n• Open-source library\n• Implements a wealth of ML algorithms",
+     "summary": "Introduces scikit-learn as an open-source Python library implementing many ML algorithms.",
+     "keywords": [
+      "scikit-learn",
+      "sklearn",
+      "open source",
+      "machine learning library",
+      "python"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s006:i1",
+       "image_type": "screenshot",
+       "description": "Screenshot of the scikit-learn website header (orange-yellow gradient banner): 'scikit-learn, Machine Learning in Python', nav links Install, User Guide, API, Examples, More; buttons Getting Started, Release Highlights for 1.0, GitHub; bullets at right.",
+       "text_in_image": "scikit-learn; Machine Learning in Python; Simple and efficient tools for predictive data analysis; Accessible to everybody, and reusable in various contexts; Built on NumPy, SciPy, and matplotlib; Open source, commercially usable - BSD license",
+       "relation_to_text": "Shows what scikit-learn is and where to find it."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s007",
+     "position": 7,
+     "title": "Scikit-learn",
+     "subtopic_id": "D6.1/T2.1",
+     "slide_type": "content",
+     "text": "Scikit-learn\n• Implements a wealth of ML algorithms and preprocessing/plotting functions:",
+     "summary": "Overview of the scikit-learn user guide table of contents, with red boxes around the parts already known from the course: linear regression/ridge/lasso, k-means, hierarchical clustering, PCA and standardisation.",
+     "keywords": [
+      "scikit-learn algorithms",
+      "user guide",
+      "ordinary least squares",
+      "ridge",
+      "lasso",
+      "k-means",
+      "hierarchical clustering",
+      "PCA",
+      "standardization",
+      "StandardScaler",
+      "decision trees",
+      "SVM",
+      "preprocessing data",
+      "principal component analysis",
+      "k-means clustering",
+      "agglomerative clustering",
+      "feature scaling",
+      "standardisation"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s007:i1",
+       "image_type": "screenshot",
+       "description": "Montage of scikit-learn user-guide tables of contents in five dark boxes: 1.1 Linear Models (1.1.1 Ordinary Least Squares, 1.1.2 Ridge regression and classification, 1.1.3 Lasso boxed in red; also Elastic-Net, Logistic regression, SGD, Perceptron ... Polynomial regression), 1.4 Support Vector Machines, 1.10 Decision Trees, 2.3 Clustering (2.3.2 K-means and 2.3.6 Hierarchical clustering boxed in red; also Mean Shift, DBSCAN, OPTICS, BIRCH ...), 2.5 Decomposing signals in components (2.5.1 Principal component analysis (PCA) boxed in red; also kPCA, Truncated SVD, ICA, NMF, LDA), 6.3 Preprocessing data (6.3.1 Standardization, or mean removal and variance scaling boxed in red; also Normalization, Encoding categorical features, Imputation of missing values ...).",
+       "text_in_image": "1.1.1 Ordinary Least Squares; 1.1.2 Ridge regression and classification; 1.1.3 Lasso; 2.3.2 K-means; 2.3.6 Hierarchical clustering; 2.5.1 Principal component analysis (PCA); 6.3.1 Standardization, or mean removal and variance scaling",
+       "relation_to_text": "Red boxes mark what students have already implemented or met in the course; shows the breadth of the library."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s008",
+     "position": 8,
+     "title": "Scikit-learn",
+     "subtopic_id": "D6.1/T2.2",
+     "slide_type": "build_step",
+     "same_content_as": "D6.1:s009",
+     "adds": "Same code and 3D plane as slide 9, with no highlight box and no explanation yet."
+    },
+    {
+     "slide_id": "D6.1:s009",
+     "position": 9,
+     "title": "Scikit-learn",
+     "subtopic_id": "D6.1/T2.2",
+     "slide_type": "content",
+     "text": "Scikit-learn\n• Similar API for all models:\n>>> from sklearn import linear_model\n>>> reg = linear_model.LinearRegression()\n>>> reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2])\nLinearRegression()\n>>> reg.coef_\narray([0.5, 0.5])\n• Initiate the model\nMade using: https://www.geogebra.org/3d",
+     "summary": "Step 1 of the scikit-learn API: create (initiate) the model object, here reg = linear_model.LinearRegression().",
+     "keywords": [
+      "initiate model",
+      "create estimator",
+      "LinearRegression()",
+      "linear_model",
+      "scikit-learn API",
+      "instantiate",
+      "sklearn estimator object"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s009:i1",
+       "image_type": "code",
+       "description": "Python console code: from sklearn import linear_model; reg = linear_model.LinearRegression(); reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2]) -> LinearRegression(); reg.coef_ -> array([0.5, 0.5]). The line 'reg = linear_model.LinearRegression()' is marked by an orange box.",
+       "text_in_image": "from sklearn import linear_model; reg = linear_model.LinearRegression(); reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2]); LinearRegression(); reg.coef_; array([0.5, 0.5])",
+       "relation_to_text": "The scikit-learn fit/predict workflow, one step highlighted per slide."
+      },
+      {
+       "image_id": "D6.1:s009:i2",
+       "image_type": "plot",
+       "description": "GeoGebra 3D plot of a light-blue regression plane over the x (red) and y (green) axes with z (blue) vertical; two blue training points (labelled B and C, at about (1,1,1) and (2,2,2)) lie on the plane. Credit: 'Made using: https://www.geogebra.org/3d'.",
+       "text_in_image": "Made using: https://www.geogebra.org/3d",
+       "relation_to_text": "Geometric view of the two-feature linear regression: z predicted from x and y is a plane."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s010",
+     "position": 10,
+     "title": "Scikit-learn",
+     "subtopic_id": "D6.1/T2.2",
+     "slide_type": "content",
+     "text": "Scikit-learn\n• Similar API for all models:\n>>> from sklearn import linear_model\n>>> reg = linear_model.LinearRegression()\n>>> reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2])\nLinearRegression()\n>>> reg.coef_\narray([0.5, 0.5])\nTraining set features (x y)\nTraining set labels (z)\n• Fit the model to data (multivariate linear regression with z predicted from x and y)\nh_θ(x,y) = [x y]·θ^T\nMade using: https://www.geogebra.org/3d",
+     "summary": "Step 2: reg.fit(X, y) fits the model to the training data; the first argument holds the training-set features (x, y per sample), the second the training-set labels (z). This is a multivariate linear regression h_theta(x,y) = [x y]·theta^T.",
+     "keywords": [
+      "fit",
+      "reg.fit",
+      "fit the model",
+      "training set features",
+      "training set labels",
+      "X and y",
+      "multivariate linear regression",
+      "hypothesis",
+      "sklearn fit"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s010:i1",
+       "image_type": "code",
+       "description": "Python console code: from sklearn import linear_model; reg = linear_model.LinearRegression(); reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2]) -> LinearRegression(); reg.coef_ -> array([0.5, 0.5]). The reg.fit(...) line is marked by an orange box; white braces label [[0, 0], [1, 1], [2, 2]] as 'Training set features' (columns x, y) and [0, 1, 2] as 'Training set labels' (z).",
+       "text_in_image": "from sklearn import linear_model; reg = linear_model.LinearRegression(); reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2]); LinearRegression(); reg.coef_; array([0.5, 0.5]); Training set features; x y; Training set labels; z",
+       "relation_to_text": "The scikit-learn fit/predict workflow, one step highlighted per slide."
+      },
+      {
+       "image_id": "D6.1:s010:i2",
+       "image_type": "plot",
+       "description": "GeoGebra 3D plot of a light-blue regression plane over the x (red) and y (green) axes with z (blue) vertical; two blue training points (labelled B and C, at about (1,1,1) and (2,2,2)) lie on the plane. Credit: 'Made using: https://www.geogebra.org/3d'.",
+       "text_in_image": "Made using: https://www.geogebra.org/3d",
+       "relation_to_text": "Geometric view of the two-feature linear regression: z predicted from x and y is a plane."
+      }
+     ],
+     "equations": [
+      {
+       "latex": "h_\\theta(x,y) = \\begin{bmatrix} x & y \\end{bmatrix} \\cdot \\theta^T",
+       "canonical_name": "multivariate_linear_regression_hypothesis",
+       "meaning": "Multivariate linear regression hypothesis for two features x and y (no intercept term shown): the prediction z is the row of features times the parameter vector.",
+       "symbols": [
+        "x, y: features",
+        "theta: parameter (coefficient) vector",
+        "h_theta: predicted z"
+       ],
+       "rendered_as_image": true,
+       "equation_id": "D6.1:s010:e1"
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "multivariate linear regression hypothesis",
+       "relation": "builds_on",
+       "target_deck_id": "D1.2",
+       "target_slides": "5",
+       "note": "Day 1 hypothesis h_theta(x) = theta_0 + theta_1 x_1 + ..., now fitted with LinearRegression"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s011",
+     "position": 11,
+     "title": "Scikit-learn",
+     "subtopic_id": "D6.1/T2.2",
+     "slide_type": "content",
+     "text": "Scikit-learn\n• Similar API for all models:\n>>> from sklearn import linear_model\n>>> reg = linear_model.LinearRegression()\n>>> reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2])\nLinearRegression()\n>>> reg.coef_\narray([0.5, 0.5])\n• Look at fitted coefficients\nh_θ(x,y) = [x y]·θ^T   θ = [0.5; 0.5]\nMade using: https://www.geogebra.org/3d",
+     "summary": "Step 3: after fitting, the learned parameters are attributes of the model; reg.coef_ returns theta = [0.5, 0.5].",
+     "keywords": [
+      "coef_",
+      "fitted coefficients",
+      "model parameters",
+      "theta",
+      "learned weights",
+      "reg.coef_",
+      "inspect model"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s011:i1",
+       "image_type": "code",
+       "description": "Python console code: from sklearn import linear_model; reg = linear_model.LinearRegression(); reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2]) -> LinearRegression(); reg.coef_ -> array([0.5, 0.5]). The line 'reg.coef_' is marked by an orange box.",
+       "text_in_image": "from sklearn import linear_model; reg = linear_model.LinearRegression(); reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2]); LinearRegression(); reg.coef_; array([0.5, 0.5])",
+       "relation_to_text": "The scikit-learn fit/predict workflow, one step highlighted per slide."
+      },
+      {
+       "image_id": "D6.1:s011:i2",
+       "image_type": "plot",
+       "description": "GeoGebra 3D plot of a light-blue regression plane over the x (red) and y (green) axes with z (blue) vertical; two blue training points (labelled B and C, at about (1,1,1) and (2,2,2)) lie on the plane. Credit: 'Made using: https://www.geogebra.org/3d'.",
+       "text_in_image": "Made using: https://www.geogebra.org/3d",
+       "relation_to_text": "Geometric view of the two-feature linear regression: z predicted from x and y is a plane."
+      }
+     ],
+     "equations": [
+      {
+       "latex": "h_\\theta(x,y) = \\begin{bmatrix} x & y \\end{bmatrix} \\cdot \\theta^T",
+       "canonical_name": "multivariate_linear_regression_hypothesis",
+       "meaning": "Multivariate linear regression hypothesis for two features x and y (no intercept term shown): the prediction z is the row of features times the parameter vector.",
+       "symbols": [
+        "x, y: features",
+        "theta: parameter (coefficient) vector",
+        "h_theta: predicted z"
+       ],
+       "rendered_as_image": true,
+       "equation_id": "D6.1:s011:e1"
+      },
+      {
+       "latex": "\\theta = \\begin{bmatrix} 0.5 \\\\ 0.5 \\end{bmatrix}",
+       "canonical_name": "fitted_coefficients_example",
+       "meaning": "Fitted coefficients returned by reg.coef_ in the example.",
+       "symbols": [
+        "theta: coefficients learned by fit"
+       ],
+       "rendered_as_image": true,
+       "equation_id": "D6.1:s011:e2",
+       "worked_example": true
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s012",
+     "position": 12,
+     "title": "Scikit-learn",
+     "subtopic_id": "D6.1/T2.2",
+     "slide_type": "content",
+     "text": "Scikit-learn\n• Similar API for all models:\n>>> from sklearn import linear_model\n>>> reg = linear_model.LinearRegression()\n>>> reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2])\nLinearRegression()\n>>> reg.coef_\narray([0.5, 0.5])\nreg.predict([[1.5, 1.5], [0,2]])\narray([1.5, 1. ])\n• Predict new data\nθ = [0.5; 0.5]\nh_θ(x,y) = [[1.5, 1.5],[0, 2]]·θ^T = [1.5; 1]\nMade using: https://www.geogebra.org/3d",
+     "summary": "Step 4: reg.predict(new X) applies the fitted model to new data: the points (1.5, 1.5) and (0, 2) get predictions 1.5 and 1, i.e. the matrix of new samples times theta = [0.5, 0.5]. Slides 9-12 together show the common API: create, fit, inspect coef_, predict.",
+     "keywords": [
+      "predict",
+      "reg.predict",
+      "predict new data",
+      "scikit-learn API",
+      "fit predict",
+      "estimator",
+      "consistent API",
+      "prediction matrix product",
+      "new samples"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s012:i1",
+       "image_type": "code",
+       "description": "Python console code: from sklearn import linear_model; reg = linear_model.LinearRegression(); reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2]) -> LinearRegression(); reg.coef_ -> array([0.5, 0.5]); below it, in an orange box, reg.predict([[1.5, 1.5], [0,2]]) -> array([1.5, 1. ]).",
+       "text_in_image": "from sklearn import linear_model; reg = linear_model.LinearRegression(); reg.fit([[0, 0], [1, 1], [2, 2]], [0, 1, 2]); LinearRegression(); reg.coef_; array([0.5, 0.5]); reg.predict([[1.5, 1.5], [0,2]]); array([1.5, 1. ])",
+       "relation_to_text": "The core fit/predict workflow of every scikit-learn estimator."
+      },
+      {
+       "image_id": "D6.1:s012:i2",
+       "image_type": "plot",
+       "description": "GeoGebra 3D plot of the light-blue regression plane over x and y axes (z up), now with extra blue points labelled 'New1 = (1.5, 1.5, 1.5)' and 'New2 = (0, 2, 1)' next to the training points B and C: the two predicted points, lying on the plane. Credit: 'Made using: https://www.geogebra.org/3d'.",
+       "text_in_image": "New1 = (1.5, 1.5, 1.5); New2 = (0, 2, 1); B; C; Made using: https://www.geogebra.org/3d",
+       "relation_to_text": "Geometric view of the model: the fitted plane z = 0.5x + 0.5y and the predictions on it."
+      }
+     ],
+     "equations": [
+      {
+       "equation_id": "D6.1:s012:e1",
+       "latex": "\\theta = \\begin{bmatrix} 0.5 \\\\ 0.5 \\end{bmatrix}",
+       "canonical_name": "fitted_coefficients_example",
+       "meaning": "Fitted coefficients returned by reg.coef_ in the example.",
+       "symbols": [
+        "theta: coefficients learned by fit"
+       ],
+       "rendered_as_image": true,
+       "worked_example": true
+      },
+      {
+       "equation_id": "D6.1:s012:e2",
+       "latex": "h_\\theta(x,y) = \\begin{bmatrix} 1.5 & 1.5 \\\\ 0 & 2 \\end{bmatrix} \\cdot \\theta^T = \\begin{bmatrix} 1.5 \\\\ 1 \\end{bmatrix}",
+       "canonical_name": "linear_regression_prediction_matrix_form",
+       "meaning": "Prediction for the two new points (1.5, 1.5) and (0, 2) as a matrix-vector product with the fitted theta, giving [1.5, 1].",
+       "symbols": [],
+       "rendered_as_image": true,
+       "worked_example": true
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s013",
+     "position": 13,
+     "title": "Scikit-learn: split data",
+     "subtopic_id": "D6.1/T3.1",
+     "slide_type": "content",
+     "text": "Scikit-learn: split data\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom sklearn import datasets, linear_model\nfrom sklearn.metrics import mean_squared_error, r2_score\nfrom sklearn.model_selection import train_test_split\n\n# Load the diabetes dataset\ndiabetes_X, diabetes_y = datasets.load_diabetes(return_X_y=True)\nData Set Characteristics:\nNumber of Instances: 442\nNumber of Attributes: First 10 columns are numeric predictive values\nTarget: Column 11 is a quantitative measure of disease progression one year after baseline\nAttribute Information:\n• age age in years\n• sex\n• bmi body mass index\n• bp average blood pressure\n• s1 tc, total serum cholesterol\n• s2 ldl, low-density lipoproteins\n• s3 hdl, high-density lipoproteins\n• s4 tch, total cholesterol / HDL\n• s5 ltg, possibly log of serum triglycerides level\n• s6 glu, blood sugar level",
+     "summary": "Loads scikit-learn's built-in diabetes dataset with datasets.load_diabetes(return_X_y=True) and shows its description: 442 patients, 10 numeric predictors (age, sex, bmi, blood pressure, six blood serum measurements) and a target measuring disease progression one year after baseline.",
+     "keywords": [
+      "diabetes dataset",
+      "load_diabetes",
+      "sklearn datasets",
+      "return_X_y",
+      "442 instances",
+      "bmi",
+      "disease progression",
+      "imports sklearn",
+      "toy dataset",
+      "dataset description"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s013:i1",
+       "image_type": "code",
+       "description": "Dark-theme Python code block, all of it inside an orange highlight box: imports (matplotlib.pyplot as plt, numpy as np, datasets and linear_model from sklearn, mean_squared_error and r2_score from sklearn.metrics, train_test_split from sklearn.model_selection) and loading of the diabetes data with datasets.load_diabetes(return_X_y=True).",
+       "text_in_image": "import matplotlib.pyplot as plt; import numpy as np; from sklearn import datasets, linear_model; from sklearn.metrics import mean_squared_error, r2_score; from sklearn.model_selection import train_test_split; # Load the diabetes dataset; diabetes_X, diabetes_y = datasets.load_diabetes(return_X_y=True)",
+       "relation_to_text": "First part of the regression script used on slides 13-15."
+      },
+      {
+       "image_id": "D6.1:s013:i2",
+       "image_type": "table",
+       "description": "Black table 'Data Set Characteristics' (from the scikit-learn documentation): Number of Instances 442; Number of Attributes: first 10 columns are numeric predictive values; Target: column 11 is a quantitative measure of disease progression one year after baseline; Attribute Information: a bullet list of the ten features (age, sex, bmi, bp, s1-s6 serum measurements).",
+       "text_in_image": "Data Set Characteristics:; Number of Instances: 442; Number of Attributes: First 10 columns are numeric predictive values; Target: Column 11 is a quantitative measure of disease progression one year after baseline; Attribute Information:; age age in years; sex; bmi body mass index; bp average blood pressure; s1 tc, total serum cholesterol; s2 ldl, low-density lipoproteins; s3 hdl, high-density lipoproteins; s4 tch, total cholesterol / HDL; s5 ltg, possibly log of serum triglycerides level; s6 glu, blood sugar level",
+       "relation_to_text": "Describes the dataset that is loaded."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s014",
+     "position": 14,
+     "title": "Scikit-learn: split data",
+     "subtopic_id": "D6.1/T3.1",
+     "slide_type": "build_step",
+     "same_content_as": "D6.1:s015",
+     "adds": "Highlights the '# Use only one feature' (diabetes_X[:, np.newaxis, 2]) and train_test_split(..., test_size = 0.2, random_state = 42) lines; the imports are not shown, the rest of the script (create, fit, predict, MSE and R2) and the scatter plot with the fitted line are shown, the metric lines are not yet highlighted."
+    },
+    {
+     "slide_id": "D6.1:s015",
+     "position": 15,
+     "title": "Scikit-learn: calculate metrics",
+     "subtopic_id": "D6.1/T3.1",
+     "slide_type": "content",
+     "text": "Scikit-learn: calculate metrics\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom sklearn import datasets, linear_model\nfrom sklearn.metrics import mean_squared_error, r2_score\nfrom sklearn.model_selection import train_test_split\n\n# Load the diabetes dataset\ndiabetes_X, diabetes_y = datasets.load_diabetes(return_X_y=True)\n\n# Use only one feature\ndiabetes_X = diabetes_X[:, np.newaxis, 2]\n\n#split data:\ndiabetes_X_train, diabetes_X_test, diabetes_y_train, diabetes_y_test = train_test_split(\n    diabetes_X, diabetes_y, test_size = 0.2, random_state = 42)\n\n# Create linear regression object\nregr = linear_model.LinearRegression()\n\n# Train the model using the training sets\nregr.fit(diabetes_X_train, diabetes_y_train)\n\n# Make predictions using the testing set\ndiabetes_y_pred = regr.predict(diabetes_X_test)\n\n#MSE and R2 on test set\nMSE = mean_squared_error(diabetes_y_test, diabetes_y_pred)\nRSQ = r2_score(diabetes_y_test, diabetes_y_pred)\nOutput: Coefficients: [998.57768914]; Mean squared error: 4061.83; Coefficient of determination: 0.23",
+     "summary": "Complete scikit-learn workflow on the diabetes dataset: load data, keep one feature (bmi), split 80/20 with train_test_split, fit LinearRegression on the training set, predict the test set and compute MSE and R2 on the test set (MSE 4061.83, R2 0.23).",
+     "keywords": [
+      "train_test_split",
+      "split data",
+      "test_size",
+      "random_state",
+      "diabetes dataset",
+      "load_diabetes",
+      "mean_squared_error",
+      "r2_score",
+      "MSE",
+      "R2",
+      "coefficient of determination",
+      "test set",
+      "training set",
+      "evaluate model",
+      "metrics",
+      "sklearn.metrics",
+      "mean squared error"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s015:i1",
+       "image_type": "code",
+       "description": "Python code in a dark box: imports (matplotlib.pyplot as plt, numpy as np, from sklearn import datasets, linear_model; from sklearn.metrics import mean_squared_error, r2_score; from sklearn.model_selection import train_test_split), loading diabetes data, selecting only feature column 2 via diabetes_X[:, np.newaxis, 2], train_test_split with test_size=0.2 and random_state=42, creating LinearRegression, fit on train, predict on test, then MSE and RSQ lines (highlighted with an orange box on this slide).",
+       "text_in_image": "import matplotlib.pyplot as plt; import numpy as np; from sklearn import datasets, linear_model; from sklearn.metrics import mean_squared_error, r2_score; from sklearn.model_selection import train_test_split; ; # Load the diabetes dataset; diabetes_X, diabetes_y = datasets.load_diabetes(return_X_y=True); # Use only one feature; diabetes_X = diabetes_X[:, np.newaxis, 2]; ; #split data:; diabetes_X_train, diabetes_X_test, diabetes_y_train, diabetes_y_test = train_test_split(;     diabetes_X, diabetes_y, test_size = 0.2, random_state = 42); ; # Create linear regression object; regr = linear_model.LinearRegression(); ; # Train the model using the training sets; regr.fit(diabetes_X_train, diabetes_y_train); ; # Make predictions using the testing set; diabetes_y_pred = regr.predict(diabetes_X_test); ; #MSE and R2 on test set; MSE = mean_squared_error(diabetes_y_test, diabetes_y_pred); RSQ = r2_score(diabetes_y_test, diabetes_y_pred)",
+       "relation_to_text": "The complete regression workflow including the metric computation."
+      },
+      {
+       "image_id": "D6.1:s015:i2",
+       "image_type": "plot",
+       "description": "Scatter plot of test-set points (black dots; x-axis about -0.10 to 0.15 = the bmi feature, y-axis about 50 to 300 = disease progression) with a blue straight regression line rising from about 60 at x=-0.09 to about 325 at x=0.17. Printed above the plot: 'Coefficients: [998.57768914]', 'Mean squared error: 4061.83', 'Coefficient of determination: 0.23'. Axis labels are not shown.",
+       "text_in_image": "Coefficients: [998.57768914]; Mean squared error: 4061.83; Coefficient of determination: 0.23",
+       "relation_to_text": "Shows the fit on the test data and its quality (MSE, R2)."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "train/test split and evaluation of linear regression",
+       "relation": "builds_on",
+       "target_deck_id": "D1.2",
+       "target_slides": "38"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s016",
+     "position": 16,
+     "title": "Scikit-learn: cross-validation",
+     "subtopic_id": "D6.1/T3.2",
+     "slide_type": "content",
+     "text": "Scikit-learn: cross-validation\nfrom sklearn.model_selection import cross_val_score\n#Cross-Validation\ncross_val_score_regr = cross_val_score(regr, diabetes_X, diabetes_y, cv = 10)\nprint('Cross-Validated R^2: \\n', cross_val_score_regr)\nprint('Mean Cross-Validated R^2 %.2f' %np.mean(cross_val_score_regr))\nCross-Validated R^2:\n [0.31895643 0.00210559 0.22467725 0.46430326 0.19557393 0.50309996\n 0.28038004 0.29884357 0.3088813  0.42764352]\nMean Cross-Validated R^2 0.30\n• Two lines of code → ten-fold cross-validated linear regression.\n• If you want to plot the lines per cross-validation along with train and test data: can use sklearn.cross_validation.Kfold yourself and supply to cross_val score as argument cv.",
+     "summary": "cross_val_score runs ten-fold cross-validation of the regression model in essentially two lines and returns one R^2 per fold (mean 0.30). A KFold object can be passed as cv to control the folds yourself.",
+     "keywords": [
+      "cross_val_score",
+      "cross-validation",
+      "10-fold",
+      "ten-fold",
+      "KFold",
+      "cv argument",
+      "R^2 per fold",
+      "model_selection",
+      "k-fold cross validation sklearn",
+      "k-fold cross-validation"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s016:i1",
+       "image_type": "code",
+       "description": "Two dark code/output blocks. Code: from sklearn.model_selection import cross_val_score; cross_val_score_regr = cross_val_score(regr, diabetes_X, diabetes_y, cv = 10); two print statements. Output: ten R^2 values per fold between 0.002 and 0.503 and 'Mean Cross-Validated R^2 0.30'.",
+       "text_in_image": "Cross-Validated R^2: [0.31895643 0.00210559 0.22467725 0.46430326 0.19557393 0.50309996 0.28038004 0.29884357 0.3088813 0.42764352]; Mean Cross-Validated R^2 0.30",
+       "relation_to_text": "Shows how little code cross-validation needs and what the result looks like; the large spread across folds shows the variance of the estimate."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "cross-validation",
+       "relation": "builds_on",
+       "target_deck_id": "D1.2",
+       "target_slides": "39-45"
+      }
+     ],
+     "outdated_note": "Mentions the old module sklearn.cross_validation.KFold; current scikit-learn has sklearn.model_selection.KFold.",
+     "learning_goal_ids": [
+      "LG-D6-L15-01",
+      "LG-D6-P15-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s017",
+     "position": 17,
+     "title": "Scikit-learn: preprocessing",
+     "subtopic_id": "D6.1/T4.1",
+     "slide_type": "build_step",
+     "same_content_as": "D6.1:s018",
+     "adds": "Only the problem statement: encoding colours as 0, 1, 2 would make blue 'more coloury' than green than red, which is wrong; no solution table yet."
+    },
+    {
+     "slide_id": "D6.1:s018",
+     "position": 18,
+     "title": "Scikit-learn: preprocessing",
+     "subtopic_id": "D6.1/T4.1",
+     "slide_type": "content",
+     "text": "Scikit-learn: preprocessing\n• One-hot encoding:\n   – Many ML algorithms work on continuous numbers and see 3 > 2.\n   – If you have categorical variables (color = red | green | blue), you could encode them as 0, 1, 2. But that would make blue ‚More coloury‘ than green, which is ‚more coloury‘ than red. Instead turn into 3 features:\nred, green, blue\n1, 0, 0\n0, 1, 0\n0, 0, 1",
+     "summary": "Categorical variables must not be encoded as integers 0, 1, 2 because models would read an order into them; one-hot encoding turns a category into one binary feature per value (red, green, blue).",
+     "keywords": [
+      "one-hot encoding",
+      "categorical variables",
+      "categorical features",
+      "dummy variables",
+      "integer encoding wrong",
+      "ordinal",
+      "encode colour",
+      "binary features"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s018:i1",
+       "image_type": "table",
+       "description": "Small black table with header 'red, green, blue' and three rows 1,0,0 / 0,1,0 / 0,0,1: the one-hot encoding of the three colours.",
+       "text_in_image": "red, green, blue; 1, 0, 0; 0, 1, 0; 0, 0, 1",
+       "relation_to_text": "Shows the one-hot representation that replaces the 0/1/2 encoding."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "one-hot encoding",
+       "relation": "builds_on",
+       "target_deck_id": "D2.3",
+       "target_slides": "84-85",
+       "note": "one-hot class targets"
+      },
+      {
+       "concept": "one-hot encoding",
+       "relation": "recap_of",
+       "target_deck_id": "D0.1",
+       "target_slides": "34",
+       "note": "one-hot word vectors"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-03"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s019",
+     "position": 19,
+     "title": "Scikit-learn: preprocessing",
+     "subtopic_id": "D6.1/T4.2",
+     "slide_type": "build_step",
+     "same_content_as": "D6.1:s022",
+     "adds": "Shows the OneHotEncoder code and output without highlights or explanation."
+    },
+    {
+     "slide_id": "D6.1:s020",
+     "position": 20,
+     "title": "Scikit-learn: preprocessing",
+     "subtopic_id": "D6.1/T4.2",
+     "slide_type": "content",
+     "text": "Scikit-learn: preprocessing\n• One-hot encoding:\n>>> enc = preprocessing.OneHotEncoder()\n>>> X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]\n>>> enc.fit(X)\nOneHotEncoder()\n>>> enc.transform([['female', 'from US', 'uses Safari'],\n...                ['male', 'from Europe', 'uses Safari']]).toarray()\narray([[1., 0., 0., 1., 0., 1.],\n       [0., 1., 1., 0., 0., 1.]])\n• Same .fit() method as estimators",
+     "summary": "OneHotEncoder is a transformer with the same .fit() method as estimators: enc.fit(X) learns which categories occur in each column.",
+     "keywords": [
+      "OneHotEncoder fit",
+      "enc.fit",
+      "fit transformer",
+      "learn categories",
+      "same API as estimators",
+      "preprocessing fit"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s020:i1",
+       "image_type": "code",
+       "description": "Python console code with the OneHotEncoder example: enc = preprocessing.OneHotEncoder(); X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]; enc.fit(X) -> OneHotEncoder(); enc.transform([['female', 'from US', 'uses Safari'], ['male', 'from Europe', 'uses Safari']]).toarray() -> array([[1., 0., 0., 1., 0., 1.], [0., 1., 1., 0., 0., 1.]]). The line 'enc.fit(X)' is marked by an orange box.",
+       "text_in_image": "enc = preprocessing.OneHotEncoder(); X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]; enc.fit(X); OneHotEncoder(); enc.transform([['female', 'from US', 'uses Safari'], ['male', 'from Europe', 'uses Safari']]).toarray(); array([[1., 0., 0., 1., 0., 1.],;        [0., 1., 1., 0., 0., 1.]])",
+       "relation_to_text": "The scikit-learn code for one-hot encoding, one step highlighted."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-03"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s021",
+     "position": 21,
+     "title": "Scikit-learn: preprocessing",
+     "subtopic_id": "D6.1/T4.2",
+     "slide_type": "content",
+     "text": "Scikit-learn: preprocessing\n• One-hot encoding:\n>>> enc = preprocessing.OneHotEncoder()\n>>> X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]\n>>> enc.fit(X)\nOneHotEncoder()\n>>> enc.transform([['female', 'from US', 'uses Safari'],\n...                ['male', 'from Europe', 'uses Safari']]).toarray()\narray([[1., 0., 0., 1., 0., 1.],\n       [0., 1., 1., 0., 0., 1.]])\n• .transform() is similar to .predict() for estimators.",
+     "summary": "After fitting, enc.transform(new data) converts categorical rows into one-hot encoded vectors; for transformers .transform() plays the role that .predict() plays for estimators.",
+     "keywords": [
+      "transform",
+      "enc.transform",
+      "transform vs predict",
+      "toarray",
+      "OneHotEncoder transform",
+      "sparse matrix",
+      "transformer API"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s021:i1",
+       "image_type": "code",
+       "description": "Python console code with the OneHotEncoder example: enc = preprocessing.OneHotEncoder(); X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]; enc.fit(X) -> OneHotEncoder(); enc.transform([['female', 'from US', 'uses Safari'], ['male', 'from Europe', 'uses Safari']]).toarray() -> array([[1., 0., 0., 1., 0., 1.], [0., 1., 1., 0., 0., 1.]]). The enc.transform([...]).toarray() call is marked by an orange box.",
+       "text_in_image": "enc = preprocessing.OneHotEncoder(); X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]; enc.fit(X); OneHotEncoder(); enc.transform([['female', 'from US', 'uses Safari'], ['male', 'from Europe', 'uses Safari']]).toarray(); array([[1., 0., 0., 1., 0., 1.],;        [0., 1., 1., 0., 0., 1.]])",
+       "relation_to_text": "The scikit-learn code for one-hot encoding, one step highlighted."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-03"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s022",
+     "position": 22,
+     "title": "Scikit-learn: preprocessing",
+     "subtopic_id": "D6.1/T4.2",
+     "slide_type": "content",
+     "text": "Scikit-learn: preprocessing\n• One-hot encoding:\n>>> enc = preprocessing.OneHotEncoder()\n>>> X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]\n>>> enc.fit(X)\nOneHotEncoder()\n>>> enc.transform([['female', 'from US', 'uses Safari'], ['male', 'from Europe', 'uses Safari']]).toarray()\narray([[1., 0., 0., 1., 0., 1.],\n       [0., 1., 1., 0., 0., 1.]])\n• Result is:\nSex | Geographic location | Browser\nFemale | US | Safari\nMale | Europe | Safari\n→\nFemale | Male | From Europe | From US | Uses Firefox | Uses Safari\n1 | 0 | 0 | 1 | 0 | 1\n0 | 1 | 1 | 0 | 0 | 1",
+     "summary": "The output array of OneHotEncoder explained: each input column (sex, geographic location, browser) is expanded into one binary column per category value (Female, Male, From Europe, From US, Uses Firefox, Uses Safari), so a 3-column categorical table becomes a 6-column 0/1 table.",
+     "keywords": [
+      "OneHotEncoder",
+      "one-hot result",
+      "encoded matrix",
+      "binary columns",
+      "dummy variables",
+      "categorical to numeric",
+      "encode categorical features",
+      "sklearn preprocessing"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s022:i1",
+       "image_type": "code",
+       "description": "Python console code with the OneHotEncoder example: enc = preprocessing.OneHotEncoder(); X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]; enc.fit(X) -> OneHotEncoder(); enc.transform([['female', 'from US', 'uses Safari'], ['male', 'from Europe', 'uses Safari']]).toarray() -> array([[1., 0., 0., 1., 0., 1.], [0., 1., 1., 0., 0., 1.]]) (output highlighted in an orange box).",
+       "text_in_image": "enc = preprocessing.OneHotEncoder(); X = [['male', 'from US', 'uses Safari'], ['female', 'from Europe', 'uses Firefox']]; enc.fit(X); OneHotEncoder(); enc.transform([['female', 'from US', 'uses Safari'], ['male', 'from Europe', 'uses Safari']]).toarray(); array([[1., 0., 0., 1., 0., 1.],;        [0., 1., 1., 0., 0., 1.]])",
+       "relation_to_text": "The scikit-learn code that performs one-hot encoding."
+      },
+      {
+       "image_id": "D6.1:s022:i2",
+       "image_type": "table",
+       "description": "Two purple-blue tables with an arrow between them. Left: columns Sex, Geographic location, Browser; rows Female/US/Safari and Male/Europe/Safari. Right: columns Female, Male, From Europe, From US, Uses Firefox, Uses Safari; rows 1 0 0 1 0 1 and 0 1 1 0 0 1.",
+       "text_in_image": "Sex; Geographic location; Browser; Female; US; Safari; Male; Europe; Female; Male; From Europe; From US; Uses Firefox; Uses Safari; 1 0 0 1 0 1; 0 1 1 0 0 1",
+       "relation_to_text": "Interprets the numeric array output: which column of the encoded matrix means what."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-03"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s023",
+     "position": 23,
+     "title": "Scikit-learn: preprocessing",
+     "subtopic_id": "D6.1/T4.3",
+     "slide_type": "content",
+     "text": "Scikit-learn: preprocessing\n• Scaling:\n>>> from sklearn import preprocessing\n>>> import numpy as np\n>>> X_train = np.array([[ 1., -1.,  2.],\n...                     [ 2.,  0.,  0.],\n...                     [ 0.,  1., -1.]])\n>>> scaler = preprocessing.StandardScaler().fit(X_train)\n>>> scaler\nStandardScaler()\n\n>>> scaler.mean_\narray([1. ..., 0. ..., 0.33...])\n\n>>> scaler.scale_\narray([0.81..., 0.81..., 1.24...])\n\n>>> X_scaled = scaler.transform(X_train)\n>>> X_scaled\narray([[ 0.  ..., -1.22...,  1.33...],\n       [ 1.22..., 0.  ..., -0.26...],\n       [-1.22...,  1.22..., -1.06...]])",
+     "summary": "Feature scaling with StandardScaler: fit learns per-feature mean_ and scale_ (standard deviation) from the training data and transform returns the standardised data.",
+     "keywords": [
+      "scaling",
+      "StandardScaler",
+      "standardization",
+      "feature scaling",
+      "mean_",
+      "scale_",
+      "z-score",
+      "normalisation",
+      "preprocessing.StandardScaler",
+      "standardisation"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s023:i1",
+       "image_type": "code",
+       "description": "Python console session: StandardScaler().fit(X_train) on a 3x3 array, then scaler.mean_ = array([1., 0., 0.33...]), scaler.scale_ = array([0.81..., 0.81..., 1.24...]) and the transformed X_scaled = [[0, -1.22, 1.33], [1.22, 0, -0.26], [-1.22, 1.22, -1.06]].",
+       "text_in_image": ">>> from sklearn import preprocessing; >>> import numpy as np; >>> X_train = np.array([[ 1., -1.,  2.],; ...                     [ 2.,  0.,  0.],; ...                     [ 0.,  1., -1.]]); >>> scaler = preprocessing.StandardScaler().fit(X_train); >>> scaler; StandardScaler(); ; >>> scaler.mean_; array([1. ..., 0. ..., 0.33...]); ; >>> scaler.scale_; array([0.81..., 0.81..., 1.24...]); ; >>> X_scaled = scaler.transform(X_train); >>> X_scaled; array([[ 0.  ..., -1.22...,  1.33...],;        [ 1.22..., 0.  ..., -0.26...],;        [-1.22...,  1.22..., -1.06...]])",
+       "relation_to_text": "Shows the fit/transform pattern for scaling."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "feature scaling",
+       "relation": "builds_on",
+       "target_deck_id": "D1.2",
+       "target_slides": "23-25",
+       "note": "Day 1 feature standardisation (x - mean)/std, here via StandardScaler"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-04",
+      "LG-PRJ-01"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s024",
+     "position": 24,
+     "title": "Scikit-learn: hyperparameter optimisation",
+     "subtopic_id": "D6.1/T5.1",
+     "slide_type": "content",
+     "text": "Scikit-learn: hyperparameter optimisation\n• Gold standard is nested cross-validation\nSource: https://mlr.mlr-org.com/articles/tutorial/nested_resampling.html",
+     "summary": "Nested cross-validation is the gold standard for hyperparameter optimisation: an outer resampling loop estimates performance, while an inner resampling loop within each outer training set tunes the parameters.",
+     "keywords": [
+      "nested cross-validation",
+      "hyperparameter optimisation",
+      "hyperparameter tuning",
+      "outer resampling",
+      "inner resampling",
+      "gold standard",
+      "model selection",
+      "tuned parameters",
+      "test set leakage",
+      "nested CV"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s024:i1",
+       "image_type": "diagram",
+       "description": "Diagram (from the mlr R package tutorial) on white background. Three horizontal bars of six blocks each represent three outer resampling folds (dark green = training set outer resampling, light green = test set outer resampling; the light-green test blocks sit at the end, middle and start). Under the dark-green training part of each fold are four stacked rows of teal (training set inner resampling) and grey (test set inner resampling) blocks, showing inner cross-validation folds. A red arrow on the left labelled 'Outer resampling - Estimate performance' leads to each bar and the label 'Inner resampling - Tune parameters' is near the bottom; at right a curved arrow labelled 'Use tuned parameters' points from the inner folds back to each outer fold. Legend at bottom.",
+       "text_in_image": "Outer resampling; Estimate performance; Inner resampling; Tune parameters; Use tuned parameters; Training set outer resampling; Test set outer resampling; Training set inner resampling; Test set inner resampling",
+       "relation_to_text": "Illustrates how nested CV separates tuning (inner) from performance estimation (outer)."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "nested cross-validation",
+       "relation": "recap_of",
+       "target_deck_id": "D2.2",
+       "target_slides": "77-80"
+      },
+      {
+       "concept": "cross-validation",
+       "relation": "builds_on",
+       "target_deck_id": "D1.2",
+       "target_slides": "39-45"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D2-L5-08",
+      "LG-D2-P6-03",
+      "LG-D6-L15-02",
+      "LG-D6-P15-02",
+      "LG-PRJ-02",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s025",
+     "position": 25,
+     "title": "Scikit-learn: hyperparameter optimisation",
+     "subtopic_id": "D6.1/T5.2",
+     "slide_type": "build_step",
+     "same_content_as": "D6.1:s026",
+     "adds": "Same nested-CV code as the next slide but without the printed output array."
+    },
+    {
+     "slide_id": "D6.1:s026",
+     "position": 26,
+     "title": "Scikit-learn: hyperparameter optimisation",
+     "subtopic_id": "D6.1/T5.2",
+     "slide_type": "content",
+     "text": "Scikit-learn: hyperparameter optimisation\nfrom sklearn.datasets import load_iris\nfrom matplotlib import pyplot as plt\nfrom sklearn.svm import SVC\nfrom sklearn.model_selection import GridSearchCV, cross_val_score, KFold\nimport numpy as np\n\n# Load the dataset\niris = load_iris()\nX_iris = iris.data\ny_iris = iris.target\n\n# Set up possible values of parameters to optimize over\np_grid = {\"C\": [1, 10, 100],\n          \"gamma\": [.01, .1]}\n\n# We will use a Support Vector Classifier with \"rbf\" kernel\nsvm = SVC(kernel=\"rbf\")\n\n# Arrays to store scores\nnested_scores = np.zeros(NUM_TRIALS)\n\n# Loop 30 times\nNUM_TRIALS = 30\nfor i in range(NUM_TRIALS):\n\n    # Choose cross-validation techniques for the inner and outer loops,\n    # independently of the dataset.\n    # E.g \"GroupKFold\", \"LeaveOneOut\", \"LeaveOneGroupOut\", etc.\n    inner_cv = KFold(n_splits=4, shuffle=True, random_state=i)\n    outer_cv = KFold(n_splits=4, shuffle=True, random_state=i)\n\n    # Nested CV with parameter optimization\n    clf = GridSearchCV(estimator=svm, param_grid=p_grid, cv=inner_cv)\n    nested_score = cross_val_score(clf, X=X_iris, y=y_iris, cv=outer_cv)\n    nested_scores[i] = nested_score.mean()\n\nprint(nested_scores)\nOutput (30 values, one per trial, between about 0.947 and 0.987):\n[0.94683499 0.94683499 0.97297297 0.9601707  0.95999289 0.96692745\n 0.97332859 0.9601707  0.96034051 0.96639403 0.9601707  0.96674964\n 0.95999289 0.97332859 0.96674964 0.96639403 0.9735064  0.95999289\n 0.96639403 0.9735064  0.95963727 0.98684211 0.95359175 0.97332859\n 0.97332859 0.95359175 0.95981508 0.98008535 0.98008535 0.98008535]",
+     "summary": "Code for nested cross-validation on the iris data: an SVC with RBF kernel is tuned over C and gamma with GridSearchCV (inner 4-fold KFold), and cross_val_score evaluates that tuned classifier with an outer 4-fold KFold; repeated for 30 random splits. The printed accuracies are around 0.95-0.98.",
+     "keywords": [
+      "GridSearchCV",
+      "nested cross-validation code",
+      "SVC",
+      "rbf kernel",
+      "param_grid",
+      "C gamma",
+      "iris",
+      "cross_val_score",
+      "KFold inner outer",
+      "hyperparameter search",
+      "grid search",
+      "svm"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s026:i1",
+       "image_type": "code",
+       "description": "Two columns of dark-themed Python code: left the imports (load_iris, pyplot, SVC, GridSearchCV, cross_val_score, KFold, numpy); right the nested-CV script (load iris, p_grid with C in [1, 10, 100] and gamma in [.01, .1], SVC(kernel='rbf'), loop over 30 trials with inner_cv and outer_cv as KFold(n_splits=4, shuffle=True, random_state=i), clf = GridSearchCV(estimator=svm, param_grid=p_grid, cv=inner_cv), nested_score = cross_val_score(clf, X=X_iris, y=y_iris, cv=outer_cv)). Note: the transcribed code has NUM_TRIALS used before it is defined, as on the slide.",
+       "text_in_image": "from sklearn.datasets import load_iris; from matplotlib import pyplot as plt; from sklearn.svm import SVC; from sklearn.model_selection import GridSearchCV, cross_val_score, KFold; import numpy as np; ; # Load the dataset; iris = load_iris(); X_iris = iris.data; y_iris = iris.target; ; # Set up possible values of parameters to optimize over; p_grid = {\"C\": [1, 10, 100],;           \"gamma\": [.01, .1]}; ; # We will use a Support Vector Classifier with \"rbf\" kernel; svm = SVC(kernel=\"rbf\"); ; # Arrays to store scores; nested_scores = np.zeros(NUM_TRIALS); ; # Loop 30 times; NUM_TRIALS = 30; for i in range(NUM_TRIALS):; ;     # Choose cross-validation techniques for the inner and outer loops,;     # independently of the dataset.;     # E.g \"GroupKFold\", \"LeaveOneOut\", \"LeaveOneGroupOut\", etc.;     inner_cv = KFold(n_splits=4, shuffle=True, random_state=i);     outer_cv = KFold(n_splits=4, shuffle=True, random_state=i); ;     # Nested CV with parameter optimization;     clf = GridSearchCV(estimator=svm, param_grid=p_grid, cv=inner_cv);     nested_score = cross_val_score(clf, X=X_iris, y=y_iris, cv=outer_cv);     nested_scores[i] = nested_score.mean(); ; print(nested_scores)",
+       "relation_to_text": "Concrete scikit-learn implementation of the nested CV scheme from the previous slide."
+      },
+      {
+       "image_id": "D6.1:s026:i2",
+       "image_type": "other",
+       "description": "Printed numpy array of 30 float accuracies (five rows of six values) in a small black box at bottom left, values between 0.9468 and 0.9868 (mean nested-CV accuracy per trial).",
+       "text_in_image": "[0.94683499 0.94683499 0.97297297 0.9601707 0.95999289 0.96692745 ... 0.98008535]",
+       "relation_to_text": "Output of print(nested_scores) (appears on this step only)."
+      }
+     ],
+     "errata": [
+      "printed code uses NUM_TRIALS before it is defined (it would raise a NameError if run as shown)."
+     ],
+     "concept_links": [
+      {
+       "concept": "nested cross-validation",
+       "relation": "builds_on",
+       "target_deck_id": "D2.2",
+       "target_slides": "77-81"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D2-P6-03",
+      "LG-D6-L15-02",
+      "LG-D6-P15-02",
+      "LG-PRJ-02",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s027",
+     "position": 27,
+     "title": "Scikit-learn: pipelines",
+     "subtopic_id": "D6.1/T6.1",
+     "slide_type": "content",
+     "text": "Scikit-learn: pipelines\n• Combine preprocessing steps and classification/regression\n>>> from sklearn.svm import SVC\n>>> from sklearn.preprocessing import StandardScaler\n>>> from sklearn.datasets import make_classification\n>>> from sklearn.model_selection import train_test_split\n>>> from sklearn.pipeline import Pipeline\n>>> X, y = make_classification(random_state=0)\n>>> X_train, X_test, y_train, y_test = train_test_split(X, y,\n...                                                     random_state=0)\n>>> pipe = Pipeline([('scaler', StandardScaler()), ('svc', SVC())])\n>>> # The pipeline can be used as any other estimator\n>>> # and avoids leaking the test set into the train set\n>>> pipe.fit(X_train, y_train)\nPipeline(steps=[('scaler', StandardScaler()), ('svc', SVC())])\n>>> pipe.score(X_test, y_test)\n0.88\n• Correct way is to: scale training data, save means and variances of training data, train classifier, subtract training data means and training data variances from test data, classify. → all done in simple step.",
+     "summary": "A Pipeline chains StandardScaler and SVC into one estimator. fit() scales with training statistics only and trains the classifier; score() applies the same training means and variances to the test data, so no test information leaks into training.",
+     "keywords": [
+      "pipeline",
+      "sklearn pipeline",
+      "Pipeline",
+      "make_pipeline",
+      "StandardScaler SVC",
+      "data leakage",
+      "leaking test set",
+      "preprocessing and classifier",
+      "pipe.fit",
+      "pipe.score",
+      "scaling inside cross-validation"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s027:i1",
+       "image_type": "code",
+       "description": "Python console code: imports of SVC, StandardScaler, make_classification, train_test_split, Pipeline; X, y = make_classification(random_state=0); train_test_split; pipe = Pipeline([('scaler', StandardScaler()), ('svc', SVC())]); comments '# The pipeline can be used as any other estimator' and '# and avoids leaking the test set into the train set'; pipe.fit(X_train, y_train) printing Pipeline(steps=[('scaler', StandardScaler()), ('svc', SVC())]); pipe.score(X_test, y_test) -> 0.88.",
+       "text_in_image": "Pipeline([('scaler', StandardScaler()), ('svc', SVC())]); The pipeline can be used as any other estimator; and avoids leaking the test set into the train set; 0.88",
+       "relation_to_text": "Concrete example of a scaler+classifier pipeline."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "feature scaling",
+       "relation": "builds_on",
+       "target_deck_id": "D1.2",
+       "target_slides": "23-25"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-04",
+      "LG-D6-P15-03",
+      "LG-PRJ-01",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s028",
+     "position": 28,
+     "title": "Scikit-learn: pipelines",
+     "subtopic_id": "D6.1/T6.2",
+     "slide_type": "content",
+     "text": "Scikit-learn: pipelines\n• Combine preprocessing steps and classification/regression\n>>> from sklearn.pipeline import Pipeline\n>>> from sklearn.svm import SVC\n>>> from sklearn.decomposition import PCA\n>>> estimators = [('reduce_dim', PCA()), ('clf', SVC())]\n>>> pipe = Pipeline(estimators)\n>>> pipe\nPipeline(steps=[('reduce_dim', PCA()), ('clf', SVC())])\n• Combine a PCA for dimensionality reduction with classification afterwards.",
+     "summary": "A pipeline can also chain a PCA dimensionality reduction step ('reduce_dim') with an SVC classifier ('clf').",
+     "keywords": [
+      "pipeline PCA",
+      "PCA then classifier",
+      "reduce_dim",
+      "dimensionality reduction pipeline",
+      "estimators list",
+      "Pipeline steps",
+      "PCA SVC"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s028:i1",
+       "image_type": "code",
+       "description": "Python console code: imports Pipeline, SVC, PCA; estimators = [('reduce_dim', PCA()), ('clf', SVC())]; pipe = Pipeline(estimators); pipe displays Pipeline(steps=[('reduce_dim', PCA()), ('clf', SVC())]).",
+       "text_in_image": "estimators = [('reduce_dim', PCA()), ('clf', SVC())]; pipe = Pipeline(estimators); Pipeline(steps=[('reduce_dim', PCA()), ('clf', SVC())])",
+       "relation_to_text": "Shows the named-steps syntax of a pipeline with PCA."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "pca",
+       "relation": "builds_on",
+       "target_deck_id": "D5.2",
+       "target_slides": "82-98"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-04",
+      "LG-D6-P15-03",
+      "LG-PRJ-01",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s029",
+     "position": 29,
+     "title": "Scikit-learn: pipelines",
+     "subtopic_id": "D6.1/T6.3",
+     "slide_type": "content",
+     "text": "Scikit-learn: pipelines\n• Easily cross-validate entire pipeline, compare different dim. reductions:\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.svm import LinearSVC\nfrom sklearn.decomposition import PCA, NMF\nfrom sklearn.feature_selection import SelectKBest, chi2\n\npipe = Pipeline([\n    # the reduce_dim stage is populated by the param_grid\n    ('reduce_dim', 'passthrough'),\n    ('classify', LinearSVC(dual=False, max_iter=10000))\n])\n\nN_FEATURES_OPTIONS = [2, 4, 8]\nC_OPTIONS = [1, 10, 100, 1000]\nparam_grid = [\n    {\n        'reduce_dim': [PCA(iterated_power=7), NMF()],\n        'reduce_dim__n_components': N_FEATURES_OPTIONS,\n        'classify__C': C_OPTIONS\n    },\n    {\n        'reduce_dim': [SelectKBest(chi2)],\n        'reduce_dim__k': N_FEATURES_OPTIONS,\n        'classify__C': C_OPTIONS\n    },\n]\nreducer_labels = ['PCA', 'NMF', 'KBest(chi2)']\n\ngrid = GridSearchCV(pipe, n_jobs=1, param_grid=param_grid)\nX, y = load_digits(return_X_y=True)\ngrid.fit(X, y)",
+     "summary": "Shows a GridSearchCV over an entire pipeline on the digits dataset: the dimensionality-reduction step is swapped between PCA, NMF and SelectKBest(chi2) with different numbers of components, together with the LinearSVC regularisation C, all cross-validated in one call.",
+     "keywords": [
+      "GridSearchCV pipeline",
+      "param_grid",
+      "compare dimensionality reductions",
+      "PCA vs NMF",
+      "SelectKBest",
+      "chi2",
+      "LinearSVC",
+      "passthrough",
+      "double underscore parameter",
+      "reduce_dim__n_components",
+      "classify__C",
+      "digits",
+      "cross-validate pipeline"
+     ],
+     "images": [
+      {
+       "image_id": "D6.1:s029:i1",
+       "image_type": "code",
+       "description": "Two blocks of dark-themed Python code: left the imports (numpy, matplotlib, load_digits, GridSearchCV, Pipeline, LinearSVC, PCA and NMF, SelectKBest and chi2); right a Pipeline with a 'reduce_dim' placeholder ('passthrough') and a 'classify' LinearSVC step, N_FEATURES_OPTIONS = [2, 4, 8], C_OPTIONS = [1, 10, 100, 1000], a param_grid of two dictionaries (PCA(iterated_power=7) or NMF() with n_components; SelectKBest(chi2) with k; each with classify__C), reducer_labels, and GridSearchCV(pipe, n_jobs=1, param_grid=param_grid) fitted on load_digits(return_X_y=True). Class names are underlined as hyperlinks.",
+       "text_in_image": "import numpy as np; import matplotlib.pyplot as plt; from sklearn.datasets import load_digits; from sklearn.model_selection import GridSearchCV; from sklearn.pipeline import Pipeline; from sklearn.svm import LinearSVC; from sklearn.decomposition import PCA, NMF; from sklearn.feature_selection import SelectKBest, chi2; pipe = Pipeline([;     # the reduce_dim stage is populated by the param_grid;     ('reduce_dim', 'passthrough'),;     ('classify', LinearSVC(dual=False, max_iter=10000)); ]); ; N_FEATURES_OPTIONS = [2, 4, 8]; C_OPTIONS = [1, 10, 100, 1000]; param_grid = [;     {;         'reduce_dim': [PCA(iterated_power=7), NMF()],;         'reduce_dim__n_components': N_FEATURES_OPTIONS,;         'classify__C': C_OPTIONS;     },;     {;         'reduce_dim': [SelectKBest(chi2)],;         'reduce_dim__k': N_FEATURES_OPTIONS,;         'classify__C': C_OPTIONS;     },; ]; reducer_labels = ['PCA', 'NMF', 'KBest(chi2)']; ; grid = GridSearchCV(pipe, n_jobs=1, param_grid=param_grid); X, y = load_digits(return_X_y=True); grid.fit(X, y)",
+       "relation_to_text": "Concrete code for cross-validating a whole pipeline and comparing dimensionality-reduction methods."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "pca",
+       "relation": "builds_on",
+       "target_deck_id": "D5.2",
+       "target_slides": "82-98"
+      },
+      {
+       "concept": "hyperparameter optimisation / nested cross-validation",
+       "relation": "builds_on",
+       "target_deck_id": "D6.1",
+       "target_slides": "24-26"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L15-04",
+      "LG-D6-P15-03",
+      "LG-PRJ-01",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.1:s030",
+     "position": 30,
+     "title": "Break for practical 1",
+     "subtopic_id": "D6.1/T6.4",
+     "slide_type": "section_divider",
+     "text": "Break for practical 1",
+     "summary": "Marks the end of the lecture and the break before the first practical of the day.",
+     "keywords": [
+      "break",
+      "practical 1",
+      "day 6 practical"
+     ]
+    }
+   ]
+  },
+  {
+   "deck_id": "D6.2",
+   "day": 6,
+   "title": "Keras neural networks",
+   "learning_resource_type": "lecture",
+   "source_file": "Day6/Presentation/Day6_2_KerasNeuralNetworks.pdf",
+   "source_sha256": "67e038ad4e1efb36307d2690c77190496a2a6477fa377ffa8e54fb368f6c4fba",
+   "source_format": "pdf",
+   "n_slides": 30,
+   "summary": "Introduces Keras as the scikit-learn of neural networks. Walks through building a small CNN image classifier layer by layer (Conv2D, MaxPooling2D, GlobalAveragePooling2D, Dense softmax) with the output shapes, then compile/fit (RMSprop, mini-batches, epochs), extra metrics, evaluate and predict. Shows how to cross-validate a Keras model by wrapping it as a scikit-learn regressor, and how to tune hyperparameters with Keras Tuner (hp.Int, hp.Choice, Hyperband, max_trials, executions_per_trial).",
+   "teaches": [
+    "what Keras offers: data loading/preprocessing, many layers, dropout, cross-validation, hyperparameter optimisation",
+    "building a CNN with the functional API and what Conv2D, MaxPooling2D, GlobalAveragePooling2D and Dense softmax do to the shapes",
+    "model.summary and parameter counts",
+    "model.compile (optimizer, loss, metrics) and model.fit (batch_size, epochs); RMSprop update rule",
+    "model.evaluate and model.predict",
+    "cross-validating a Keras model by wrapping it as a scikit-learn estimator (KerasRegressor, RepeatedKFold)",
+    "hyperparameter tuning with Keras Tuner: hp.Int, hp.Choice, max_trials, executions_per_trial, results_summary"
+   ],
+   "competency_required": [
+    "D3.2 Convolutional neural networks",
+    "D6.1 Scikit-learn"
+   ],
+   "learning_goal_ids": [
+    "LG-D3-L8-03",
+    "LG-D6-L16-01",
+    "LG-D6-L16-02",
+    "LG-D6-L16-03",
+    "LG-D6-L16-04",
+    "LG-D6-P17-01",
+    "LG-D6-P17-02",
+    "LG-D6-P17-03",
+    "LG-PRJ-04"
+   ],
+   "topics": [
+    {
+     "topic_id": "D6.2/T1",
+     "title": "Keras introduction",
+     "learning_goal_ids": [
+      "LG-D6-L16-01"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.2/T1.1",
+       "title": "Title and what Keras offers",
+       "slide_positions": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.2/T2",
+     "title": "Making a model",
+     "learning_goal_ids": [
+      "LG-D3-L8-03",
+      "LG-D6-L16-01",
+      "LG-D6-L16-02",
+      "LG-D6-P17-01",
+      "LG-D6-P17-02"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.2/T2.1",
+       "title": "Overview of the example model",
+       "slide_positions": [
+        3
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T2.2",
+       "title": "Convolution layer: Conv2D",
+       "slide_positions": [
+        4,
+        5
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T2.3",
+       "title": "MaxPooling2D",
+       "slide_positions": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T2.4",
+       "title": "GlobalAveragePooling2D",
+       "slide_positions": [
+        9,
+        10
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T2.5",
+       "title": "Dense softmax output layer",
+       "slide_positions": [
+        11
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T2.6",
+       "title": "Assembling the model and model.summary",
+       "slide_positions": [
+        12,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.2/T3",
+     "title": "Training a model",
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-L16-04",
+      "LG-D6-P17-01"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.2/T3.1",
+       "title": "compile and fit: optimizer, batch size, epochs",
+       "slide_positions": [
+        14,
+        15,
+        16,
+        17
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T3.2",
+       "title": "Extra metrics during training",
+       "slide_positions": [
+        18
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T3.3",
+       "title": "Evaluate and predict",
+       "slide_positions": [
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.2/T4",
+     "title": "Cross-validation of Keras models",
+     "learning_goal_ids": [
+      "LG-D6-L16-03",
+      "LG-D6-P17-03"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.2/T4.1",
+       "title": "Wrapping a Keras model for scikit-learn",
+       "slide_positions": [
+        20,
+        21,
+        22,
+        23
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.2/T5",
+     "title": "Hyperparameter tuning with Keras Tuner",
+     "learning_goal_ids": [
+      "LG-D6-P17-03",
+      "LG-PRJ-04"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.2/T5.1",
+       "title": "Model builder with hp.Int and hp.Choice",
+       "slide_positions": [
+        24,
+        25,
+        26
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T5.2",
+       "title": "Tuner, search and results",
+       "slide_positions": [
+        27,
+        28,
+        29
+       ]
+      },
+      {
+       "subtopic_id": "D6.2/T5.3",
+       "title": "Break",
+       "slide_positions": [
+        30
+       ]
+      }
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "slide_id": "D6.2:s001",
+     "position": 1,
+     "title": "Keras",
+     "subtopic_id": "D6.2/T1.1",
+     "slide_type": "title",
+     "text": "Keras\nKeras\nSimple. Flexible. Powerful.\nGet started | API docs | Guides | Examples",
+     "summary": "Title slide of the Keras part, showing the Keras website banner.",
+     "keywords": [
+      "keras",
+      "deep learning library",
+      "keras website",
+      "simple flexible powerful"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s001:i1",
+       "image_type": "screenshot",
+       "description": "Screenshot of the Keras website banner on a white background: red square logo with a white K, the word 'Keras', the slogan 'Simple. Flexible. Powerful.' and buttons Get started (red), API docs, Guides, Examples. A small photo of a person doing a yoga pose is pasted over the API docs/Guides buttons.",
+       "text_in_image": "Keras; Simple. Flexible. Powerful.; Get started; API docs; Guides; Examples",
+       "relation_to_text": "Introduces the library."
+      }
+     ]
+    },
+    {
+     "slide_id": "D6.2:s002",
+     "position": 2,
+     "title": "Keras",
+     "subtopic_id": "D6.2/T1.1",
+     "slide_type": "content",
+     "text": "Keras\n• Similar to Scikitlearn, but for neural networks:\n   – Built-in ways to preprocess and load data\n   – Many layers available (dense, convolutions, MaxPool, etc.)\n   – Cross-validation, dropout, hyperparameter optimalisation all supported.",
+     "summary": "Keras is positioned as the scikit-learn of neural networks: it offers data loading/preprocessing, many layer types, and support for cross-validation, dropout and hyperparameter optimisation.",
+     "keywords": [
+      "keras",
+      "keras vs scikit-learn",
+      "neural network library",
+      "layers",
+      "dropout",
+      "hyperparameter optimisation",
+      "dense convolution maxpool",
+      "tensorflow keras"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s002:i1",
+       "image_type": "screenshot",
+       "description": "Small version of the Keras website banner (red K logo, 'Keras', 'Simple. Flexible. Powerful.', buttons) in the top-right corner.",
+       "text_in_image": "Keras; Simple. Flexible. Powerful.",
+       "relation_to_text": "Branding."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "scikit-learn api",
+       "relation": "same_concept",
+       "target_deck_id": "D6.1",
+       "target_slides": "8-12"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s003",
+     "position": 3,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.1",
+     "slide_type": "content",
+     "text": "Keras example: making a model\n# Let's say we expect our inputs to be RGB images of arbitrary size\ninputs = keras.Input(shape=(None, None, 3))\nfrom tensorflow.keras import layers\n\n# Center-crop images to 150x150\nx = CenterCrop(height=150, width=150)(inputs)\n# Rescale images to [0, 1]\nx = Rescaling(scale=1.0 / 255)(x)\n\n# Apply some convolution and pooling layers\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\nx = layers.MaxPooling2D(pool_size=(3, 3))(x)\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\nx = layers.MaxPooling2D(pool_size=(3, 3))(x)\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\n\n# Apply global average pooling to get flat feature vectors\nx = layers.GlobalAveragePooling2D()(x)\n\n# Add a dense classifier on top\nnum_classes = 10\noutputs = layers.Dense(num_classes, activation=\"softmax\")(x)\n\nmodel = keras.Model(inputs=inputs, outputs=outputs)\n\nmodel.compile(optimizer='rmsprop', loss='categorical_crossentropy')\n\nmodel.fit(numpy_array_of_samples, numpy_array_of_labels,\n          batch_size=32, epochs=10)",
+     "summary": "Overview of a complete Keras workflow for an image classifier: define the layers with the functional API (input, centre crop, rescale, three Conv2D with two MaxPooling2D, global average pooling, dense softmax), build keras.Model, compile with optimizer and loss, and fit with batch size and epochs.",
+     "keywords": [
+      "keras model",
+      "functional API",
+      "keras.Input",
+      "Conv2D",
+      "MaxPooling2D",
+      "GlobalAveragePooling2D",
+      "Dense softmax",
+      "model.compile",
+      "model.fit",
+      "CenterCrop",
+      "Rescaling",
+      "image classifier",
+      "CNN in keras",
+      "batch_size epochs"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s003:i1",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): a left block with the layer definitions (inputs = keras.Input(shape=(None, None, 3)); CenterCrop(height=150, width=150); Rescaling(scale=1.0/255); Conv2D(filters=32, kernel_size=(3,3), activation='relu'); MaxPooling2D(pool_size=(3,3)); Conv2D; MaxPooling2D; Conv2D; GlobalAveragePooling2D(); num_classes = 10; Dense(num_classes, activation='softmax')) and three small blocks on the right: model = keras.Model(inputs=inputs, outputs=outputs); model.compile(optimizer='rmsprop', loss='categorical_crossentropy'); model.fit(numpy_array_of_samples, numpy_array_of_labels, batch_size=32, epochs=10).",
+       "text_in_image": "# Let's say we expect our inputs to be RGB images of arbitrary size; inputs = keras.Input(shape=(None, None, 3)); from tensorflow.keras import layers; ; # Center-crop images to 150x150; x = CenterCrop(height=150, width=150)(inputs); # Rescale images to [0, 1]; x = Rescaling(scale=1.0 / 255)(x); ; # Apply some convolution and pooling layers; x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x); x = layers.MaxPooling2D(pool_size=(3, 3))(x); x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x); x = layers.MaxPooling2D(pool_size=(3, 3))(x); x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x); ; # Apply global average pooling to get flat feature vectors; x = layers.GlobalAveragePooling2D()(x); ; # Add a dense classifier on top; num_classes = 10; outputs = layers.Dense(num_classes, activation=\"softmax\")(x); model = keras.Model(inputs=inputs, outputs=outputs); model.compile(optimizer='rmsprop', loss='categorical_crossentropy'); model.fit(numpy_array_of_samples, numpy_array_of_labels, batch_size=32, epochs=10)",
+       "relation_to_text": "Overview that the following slides walk through layer by layer."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "convolutional neural networks",
+       "relation": "builds_on",
+       "target_deck_id": "D3.2",
+       "target_slides": "35-42"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01",
+      "LG-D6-P17-02"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s004",
+     "position": 4,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.2",
+     "slide_type": "build_step",
+     "same_content_as": "D6.2:s005",
+     "adds": "Dog photo (521 x 521) with the 3x3 kernel and the stack of 32 filters (values such as 0.5, 2, 3 / -0.5, 7.43, 8 / 1.8, -2, 0.2), but without the output feature maps and the 'no zero-padding' remark."
+    },
+    {
+     "slide_id": "D6.2:s005",
+     "position": 5,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.2",
+     "slide_type": "content",
+     "text": "Keras example: making a model\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\n521\n521\n3 tall\n3 wide\n32 filters\n519\n519\n32 „images“ = feature maps\nAssumed no zero-padding along borders",
+     "summary": "Explains Conv2D(filters=32, kernel_size=(3,3)): a 3x3 kernel slides over the 521x521 input image, and 32 different filters produce 32 feature maps ('images') of 519x519 (no zero-padding, so the borders shrink by 2).",
+     "keywords": [
+      "Conv2D",
+      "convolution",
+      "kernel_size",
+      "filters",
+      "feature maps",
+      "32 filters",
+      "3x3 kernel",
+      "zero padding",
+      "no padding",
+      "output size 519",
+      "relu",
+      "convolutional layer explained"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s005:i1",
+       "image_type": "diagram",
+       "description": "Left: a grayscale photo of a running golden retriever (521 x 521 px) with a red triangle zooming from its top-left corner onto a small 3x3 grey patch. Centre: a stack of 3x3 kernels (visible values 0.5, 2, 3 / -0.5, 7.43, 8 / 1.8, -2, 0.2; others 1.87, 0.9, -3) labelled '3 tall', '3 wide' and '32 filters' with an orange double arrow. A big orange arrow (with a small black plot of a line inset, probably a ReLU or activation-function graph) points to a stack of empty 519 x 519 grids labelled '32 „images“ = feature maps'. Caption 'Assumed no zero-padding along borders'. Above: the Conv2D code line with the kernel size numbers marked by red and purple braces (width and height).",
+       "text_in_image": "521; 521; 3 tall; 3 wide; 32 filters; 519; 519; 32 „images“ = feature maps; Assumed no zero-padding along borders; 0.5 2 3 / -0.5 7.43 8 / 1.8 -2 0.2",
+       "relation_to_text": "Shows the shape arithmetic of a convolution layer: 521 - 3 + 1 = 519 per side, 32 output maps."
+      },
+      {
+       "image_id": "D6.2:s005:i2",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x) with the two 3's marked by red and purple braces.",
+       "text_in_image": "x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)",
+       "relation_to_text": "The Keras call being explained."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "convolution",
+       "relation": "builds_on",
+       "target_deck_id": "D3.2",
+       "target_slides": "35-38"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D3-L8-03",
+      "LG-D6-L16-01",
+      "LG-D6-P17-01",
+      "LG-D6-P17-02"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s006",
+     "position": 6,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.3",
+     "slide_type": "build_step",
+     "same_content_as": "D6.2:s008",
+     "adds": "First pooling step: the first 3x3 window of the 519x519 feature map (5 12 3 / 1 0 9 / 0 8 2) is reduced to its maximum, 12, in the first cell of the (still single) output grid."
+    },
+    {
+     "slide_id": "D6.2:s007",
+     "position": 7,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.3",
+     "slide_type": "build_step",
+     "same_content_as": "D6.2:s008",
+     "adds": "Second pooling step: the next 3x3 window (5 0 2 / 5 8 9 / 55 3 1) gives 55, placed next to 12 in the output grid."
+    },
+    {
+     "slide_id": "D6.2:s008",
+     "position": 8,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.3",
+     "slide_type": "content",
+     "text": "Keras example: making a model\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\nx = layers.MaxPooling2D(pool_size=(3, 3))(x)\n519\n32 „images“\n5 12 3 5 0 2 / 1 0 9 5 8 9 / 0 8 2 55 3 1\n12 55 ... ...\nEtc.\n260\n260\n32 „images“",
+     "summary": "MaxPooling2D(pool_size=(3,3)) is applied to each of the 32 feature maps: every non-overlapping 3x3 window is replaced by its maximum (12, 55, ...), giving 32 smaller maps (labelled 260 x 260 on the slide).",
+     "keywords": [
+      "MaxPooling2D",
+      "max pooling",
+      "pool_size",
+      "downsampling",
+      "pooling layer",
+      "maximum of window",
+      "feature map reduction",
+      "non-overlapping windows"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s008:i1",
+       "image_type": "diagram",
+       "description": "Left: a stack of 519 x 519 feature-map grids ('32 „images“' with an orange double arrow). The front grid shows numbers: row 1 '5 12 3 5 0 2', row 2 '1 0 9 5 8 9', row 3 '0 8 2 55 3 1', with 3x3 windows outlined in orange dashes. Red lines connect the first window to the cell '12' and the second window to the cell '55' in a smaller grey grid at right. On this final step, the right grid is also a stack of 32 grids of size 260 x 260 with cells '12', '55', '...' and 'Etc.'. Above: the Conv2D and MaxPooling2D code lines. Note: the slide labels the pooled maps 260 x 260 (which would correspond to a 2x2 pool); with pool_size=(3, 3) and non-overlapping windows a 519 x 519 map would become 173 x 173, consistent with the model.summary on slide 13 where 148 -> 49.",
+       "text_in_image": "519; 32 „images“; 12; 55; ...; Etc.; 260; 5 12 3 5 0 2; 1 0 9 5 8 9; 0 8 2 55 3 1",
+       "relation_to_text": "Shows concretely how max pooling reduces each 3x3 window to one number (the maximum)."
+      },
+      {
+       "image_id": "D6.2:s008:i2",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x) and x = layers.MaxPooling2D(pool_size=(3, 3))(x).",
+       "text_in_image": "Conv2D(...)(x); MaxPooling2D(pool_size=(3, 3))(x)",
+       "relation_to_text": "Keras call being explained."
+      }
+     ],
+     "errata": [
+      "printed: max-pooled maps labelled 260 x 260; 3x3 non-overlapping pooling of 519 x 519 gives 173 x 173 (the model.summary on p13 shows 148 -> 49, consistent with /3)."
+     ],
+     "concept_links": [
+      {
+       "concept": "max pooling",
+       "relation": "builds_on",
+       "target_deck_id": "D3.2",
+       "target_slides": "39-40"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01",
+      "LG-D6-P17-02"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s009",
+     "position": 9,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.4",
+     "slide_type": "build_step",
+     "same_content_as": "D6.2:s010",
+     "adds": "Same global-average-pooling picture without the highlight (no orange boxes around the 45x45 map and the value 77.6875)."
+    },
+    {
+     "slide_id": "D6.2:s010",
+     "position": 10,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.4",
+     "slide_type": "content",
+     "text": "Keras example: making a model\nx = layers.GlobalAveragePooling2D()(x)\n45\n45\n32 „images“\nAverage per feature map\n32 values\n[77.6875, 50, 120, 55.35, 12.478, ..., 78.23]",
+     "summary": "GlobalAveragePooling2D averages every feature map to a single number, turning 32 feature maps (45x45 each in the example) into a flat vector of 32 values that can be fed to a dense layer.",
+     "keywords": [
+      "GlobalAveragePooling2D",
+      "global average pooling",
+      "flatten",
+      "average per feature map",
+      "feature vector",
+      "32 values",
+      "flat feature vector",
+      "alternative to flatten"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s010:i1",
+       "image_type": "diagram",
+       "description": "Left: a stack of 45 x 45 feature maps ('32 „images“') with values such as 0 33 42 237 / 58 12 8 231 / 200 12 4 37 / 45 145 90 89 (front map highlighted with an orange box on this slide). An arrow labelled 'Average per feature map' leads to a column vector 77.6875, 50, 120, 55.35, 12.478, vertical dots, 78.23 with an orange double arrow labelled '32 values'; the first entry is highlighted with an orange box (it is the average of the first map). The value 77.6875 is the mean of the 16 numbers shown in the front map, although that map is labelled 45 x 45.",
+       "text_in_image": "45; 32 „images“; Average per feature map; 32 values; 77.6875; 50; 120; 55.35; 12.478; 78.23",
+       "relation_to_text": "Shows how each whole feature map collapses to one scalar."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "average pooling",
+       "relation": "builds_on",
+       "target_deck_id": "D3.2",
+       "target_slides": "40"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01",
+      "LG-D6-P17-02"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s011",
+     "position": 11,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.5",
+     "slide_type": "content",
+     "text": "Keras example: making a model\nnum_classes = 10\noutputs = layers.Dense(num_classes, activation=\"softmax\")(x)\n32 values\nEtc.\nP(class 3)\nP(class 4)\nP(class 5)\nOutput layer | Softmax activation function | Probabilities\n[1.3, 5.1, 2.2, 0.7, 1.1] → e^{z_i} / sum_{j=1}^{K} e^{z_j} → [0.02, 0.90, 0.05, 0.01, 0.02]",
+     "summary": "The final Dense layer with 10 neurons takes the 32 pooled values, produces scores, and the softmax activation turns them into class probabilities (example: scores 1.3, 5.1, 2.2, 0.7, 1.1 become 0.02, 0.90, 0.05, 0.01, 0.02).",
+     "keywords": [
+      "softmax",
+      "dense layer",
+      "output layer",
+      "class probabilities",
+      "num_classes",
+      "softmax activation",
+      "multiclass classification output",
+      "fully connected"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s011:i1",
+       "image_type": "diagram",
+       "description": "Left the vector of 32 values (77.6875, 50, 120, 55.35, 12.478, ..., 78.23) fully connected with white lines to a column of ten blue-outlined circles (the output neurons; arrows to the 3rd, 4th and 5th labelled P(class 3), P(class 4), P(class 5), 'Etc.' for the rest). Bottom right: a pipeline 'Output layer' vector [1.3, 5.1, 2.2, 0.7, 1.1] -> box with the softmax formula e^{z_i} / sum_{j=1}^{K} e^{z_j} labelled 'Softmax activation function' -> 'Probabilities' vector [0.02, 0.90, 0.05, 0.01, 0.02].",
+       "text_in_image": "77.6875; 50; 120; 55.35; 12.478; 78.23; 32 values; Etc.; P(class 3); P(class 4); P(class 5); Output layer; Softmax activation function; Probabilities; 1.3; 5.1; 2.2; 0.7; 1.1; 0.02; 0.90; 0.05; 0.01; 0.02",
+       "relation_to_text": "Shows the dense layer and how softmax converts scores into probabilities."
+      },
+      {
+       "image_id": "D6.2:s011:i2",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): num_classes = 10 and outputs = layers.Dense(num_classes, activation=\"softmax\")(x).",
+       "text_in_image": "num_classes = 10; outputs = layers.Dense(num_classes, activation=\"softmax\")(x)",
+       "relation_to_text": "The Keras call being explained."
+      }
+     ],
+     "equations": [
+      {
+       "equation_id": "D6.2:s011:e1",
+       "latex": "\\mathrm{softmax}(z)_i = \\frac{e^{z_i}}{\\sum_{j=1}^{K} e^{z_j}}",
+       "canonical_name": "softmax",
+       "meaning": "Turns the K output-layer scores z into probabilities that are positive and sum to 1.",
+       "symbols": [
+        "z_i: score of class i",
+        "K: number of classes"
+       ],
+       "rendered_as_image": true
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "one-hot multi-class output",
+       "relation": "builds_on",
+       "target_deck_id": "D2.3",
+       "target_slides": "84-85",
+       "note": "one output unit per class; softmax turns them into probabilities"
+      },
+      {
+       "concept": "one-vs-rest multi-class logistic regression",
+       "relation": "contrast_with",
+       "target_deck_id": "D2.2",
+       "target_slides": "5"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-L16-02",
+      "LG-D6-P17-01",
+      "LG-D6-P17-02"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s012",
+     "position": 12,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.6",
+     "slide_type": "content",
+     "text": "Keras example: making a model\n# Let's say we expect our inputs to be RGB images of arbitrary size\ninputs = keras.Input(shape=(None, None, 3))\nfrom tensorflow.keras import layers\n\n# Center-crop images to 150x150\nx = CenterCrop(height=150, width=150)(inputs)\n# Rescale images to [0, 1]\nx = Rescaling(scale=1.0 / 255)(x)\n\n# Apply some convolution and pooling layers\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\nx = layers.MaxPooling2D(pool_size=(3, 3))(x)\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\nx = layers.MaxPooling2D(pool_size=(3, 3))(x)\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\n\n# Apply global average pooling to get flat feature vectors\nx = layers.GlobalAveragePooling2D()(x)\n\n# Add a dense classifier on top\nnum_classes = 10\noutputs = layers.Dense(num_classes, activation=\"softmax\")(x)\n\nmodel = keras.Model(inputs=inputs, outputs=outputs)\ndata = np.random.randint(0, 256, size=(64, 200, 200, 3)).astype(\"float32\")\nprocessed_data = model(data)\nprint(processed_data.shape)\n(64, 10)",
+     "summary": "Builds the model with keras.Model and tests it on 64 random 200x200 RGB images; the output has shape (64, 10): ten class probabilities for each of the 64 images.",
+     "keywords": [
+      "keras.Model",
+      "test model with random data",
+      "output shape (64, 10)",
+      "batch of images",
+      "np.random.randint",
+      "forward pass keras",
+      "model(data)"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s012:i1",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): the full layer-definition code on the left (same as slide 3) and on the right model = keras.Model(inputs=inputs, outputs=outputs); data = np.random.randint(0, 256, size=(64, 200, 200, 3)).astype('float32'); processed_data = model(data); print(processed_data.shape) with output (64, 10).",
+       "text_in_image": "# Let's say we expect our inputs to be RGB images of arbitrary size; inputs = keras.Input(shape=(None, None, 3)); from tensorflow.keras import layers; ; # Center-crop images to 150x150; x = CenterCrop(height=150, width=150)(inputs); # Rescale images to [0, 1]; x = Rescaling(scale=1.0 / 255)(x); ; # Apply some convolution and pooling layers; x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x); x = layers.MaxPooling2D(pool_size=(3, 3))(x); x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x); x = layers.MaxPooling2D(pool_size=(3, 3))(x); x = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x); ; # Apply global average pooling to get flat feature vectors; x = layers.GlobalAveragePooling2D()(x); ; # Add a dense classifier on top; num_classes = 10; outputs = layers.Dense(num_classes, activation=\"softmax\")(x); model = keras.Model(inputs=inputs, outputs=outputs); data = np.random.randint(0, 256, size=(64, 200, 200, 3)).astype(\"float32\"); processed_data = model(data); print(processed_data.shape); (64, 10)",
+       "relation_to_text": "Shows that the assembled model runs and what shape it outputs."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01",
+      "LG-D6-P17-02"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s013",
+     "position": 13,
+     "title": "Keras example: making a model",
+     "subtopic_id": "D6.2/T2.6",
+     "slide_type": "content",
+     "text": "Keras example: making a model\n# Let's say we expect our inputs to be RGB images of arbitrary size\ninputs = keras.Input(shape=(None, None, 3))\nfrom tensorflow.keras import layers\n\n# Center-crop images to 150x150\nx = CenterCrop(height=150, width=150)(inputs)\n# Rescale images to [0, 1]\nx = Rescaling(scale=1.0 / 255)(x)\n\n# Apply some convolution and pooling layers\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\nx = layers.MaxPooling2D(pool_size=(3, 3))(x)\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\nx = layers.MaxPooling2D(pool_size=(3, 3))(x)\nx = layers.Conv2D(filters=32, kernel_size=(3, 3), activation=\"relu\")(x)\n\n# Apply global average pooling to get flat feature vectors\nx = layers.GlobalAveragePooling2D()(x)\n\n# Add a dense classifier on top\nnum_classes = 10\noutputs = layers.Dense(num_classes, activation=\"softmax\")(x)\n\nmodel.summary()\nModel: \"model\"\nLayer (type)                  Output Shape             Param #\ninput_1 (InputLayer)          [(None, None, None, 3)]  0\ncenter_crop_1 (CenterCrop)    (None, 150, 150, 3)      0\nrescaling_1 (Rescaling)       (None, 150, 150, 3)      0\nconv2d (Conv2D)               (None, 148, 148, 32)     896\nmax_pooling2d (MaxPooling2D)  (None, 49, 49, 32)       0\nconv2d_1 (Conv2D)             (None, 47, 47, 32)       9248\nmax_pooling2d_1 (MaxPooling2  (None, 15, 15, 32)       0\nconv2d_2 (Conv2D)             (None, 13, 13, 32)       9248\nglobal_average_pooling2d (Gl  (None, 32)               0\ndense (Dense)                 (None, 10)               330\nTotal params: 19,722\nTrainable params: 19,722\nNon-trainable params: 0",
+     "summary": "model.summary() lists every layer with its output shape and number of parameters: 19,722 trainable parameters in total (e.g. 896 for the first Conv2D, 9248 for the others, 330 for the dense layer; pooling layers have none).",
+     "keywords": [
+      "model.summary",
+      "number of parameters",
+      "parameter count",
+      "output shape per layer",
+      "19722 parameters",
+      "trainable params",
+      "Conv2D parameters 896",
+      "layer overview"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s013:i1",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): the layer-definition code on the left and, on the right under 'model.summary()', a text table with columns Layer (type), Output Shape, Param #.",
+       "text_in_image": "Model: \"model\"; input_1 (InputLayer) [(None, None, None, 3)] 0; center_crop_1 (None, 150, 150, 3) 0; rescaling_1 (None, 150, 150, 3) 0; conv2d (None, 148, 148, 32) 896; max_pooling2d (None, 49, 49, 32) 0; conv2d_1 (None, 47, 47, 32) 9248; max_pooling2d_1 (None, 15, 15, 32) 0; conv2d_2 (None, 13, 13, 32) 9248; global_average_pooling2d (None, 32) 0; dense (None, 10) 330; Total params: 19,722; Trainable params: 19,722; Non-trainable params: 0",
+       "relation_to_text": "Shows how shapes shrink through the network and where the parameters sit."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01",
+      "LG-D6-P17-02"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s014",
+     "position": 14,
+     "title": "Keras example: training a model",
+     "subtopic_id": "D6.2/T3.1",
+     "slide_type": "build_step",
+     "same_content_as": "D6.2:s015",
+     "adds": "Only the compile and fit code, without highlight and without the explanation or the RMSprop formulas."
+    },
+    {
+     "slide_id": "D6.2:s015",
+     "position": 15,
+     "title": "Keras example: training a model",
+     "subtopic_id": "D6.2/T3.1",
+     "slide_type": "content",
+     "text": "Keras example: training a model\nmodel.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3),\n              loss=keras.losses.CategoricalCrossentropy())\nmodel.fit(numpy_array_of_samples, numpy_array_of_labels,\n          batch_size=32, epochs=10)\nStep size adapative to prevent updates from exploding for large gradients or slowing to a crawl for small gradients\nFor each Parameter w^j (j subscript dropped for clarity)\nν_t = ρ ν_{t-1} + (1 − ρ) * g_t^2\nΔω_t = − η / sqrt(ν_t + ε) * g_t\nω_{t+1} = ω_t + Δω_t\nη: Initial Learning rate\nν_t: Exponential Average of squares of gradients\ng_t: Gradient at time t along ω^j",
+     "summary": "The optimizer argument (RMSprop, learning rate 1e-3) is highlighted: RMSprop adapts the step size per parameter by dividing by a running average of squared gradients, so updates neither explode for large gradients nor crawl for small ones.",
+     "keywords": [
+      "RMSprop",
+      "optimizer",
+      "adaptive learning rate",
+      "step size",
+      "learning rate 1e-3",
+      "exploding gradients",
+      "vanishing updates",
+      "exponential average of squared gradients",
+      "model.compile",
+      "CategoricalCrossentropy",
+      "loss function",
+      "rmsprop formula",
+      "cost function",
+      "learning rate"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s015:i1",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): model.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3), loss=keras.losses.CategoricalCrossentropy()) and model.fit(numpy_array_of_samples, numpy_array_of_labels, batch_size=32, epochs=10), with the optimizer=keras.optimizers.RMSprop(learning_rate=1e-3) part marked by a red box",
+       "text_in_image": "model.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3),;               loss=keras.losses.CategoricalCrossentropy()); model.fit(numpy_array_of_samples, numpy_array_of_labels,;           batch_size=32, epochs=10)",
+       "relation_to_text": "The compile/fit call being explained."
+      },
+      {
+       "image_id": "D6.2:s015:i2",
+       "image_type": "equation_image",
+       "description": "Black box with the RMSprop update rule in italic serif maths: 'For each Parameter w^j (j subscript dropped for clarity)', nu_t = rho nu_{t-1} + (1 - rho) * g_t^2; Delta omega_t = - eta / sqrt(nu_t + epsilon) * g_t; omega_{t+1} = omega_t + Delta omega_t; legend: eta Initial Learning rate; nu_t Exponential Average of squares of gradients; g_t Gradient at time t along omega^j.",
+       "text_in_image": "For each Parameter w^j; ν_t = ρν_{t−1} + (1−ρ) * g_t²; Δω_t = −η/√(ν_t+ε) * g_t; ω_{t+1} = ω_t + Δω_t; η: Initial Learning rate; ν_t: Exponential Average of squares of gradients; g_t: Gradient at time t along ω^j",
+       "relation_to_text": "Gives the exact update rule behind the 'adaptive step size' remark."
+      }
+     ],
+     "equations": [
+      {
+       "equation_id": "D6.2:s015:e1",
+       "latex": "\\nu_t = \\rho \\nu_{t-1} + (1-\\rho)\\, g_t^2",
+       "canonical_name": "rmsprop_squared_gradient_average",
+       "meaning": "Exponential moving average of the squared gradients for a parameter.",
+       "symbols": [
+        "nu_t: running average of squared gradients",
+        "rho: decay rate",
+        "g_t: gradient at time t"
+       ],
+       "rendered_as_image": true
+      },
+      {
+       "equation_id": "D6.2:s015:e2",
+       "latex": "\\Delta \\omega_t = -\\frac{\\eta}{\\sqrt{\\nu_t + \\epsilon}}\\, g_t",
+       "canonical_name": "rmsprop_step",
+       "meaning": "Parameter step: the gradient scaled by the learning rate divided by the root of the running squared-gradient average.",
+       "symbols": [
+        "eta: initial learning rate",
+        "epsilon: small constant for numerical stability"
+       ],
+       "rendered_as_image": true
+      },
+      {
+       "equation_id": "D6.2:s015:e3",
+       "latex": "\\omega_{t+1} = \\omega_t + \\Delta\\omega_t",
+       "canonical_name": "rmsprop_weight_update",
+       "meaning": "RMSprop weight update: add the computed adaptive step to the current weight (same form as a gradient-descent step, with the RMSprop step size).",
+       "symbols": [
+        "omega: parameter (weight)"
+       ],
+       "rendered_as_image": true
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "gradient descent",
+       "relation": "builds_on",
+       "target_deck_id": "D1.1",
+       "note": "RMSprop is gradient descent with a per-parameter adaptive step size",
+       "target_slides": "96-107"
+      },
+      {
+       "concept": "learning rate",
+       "relation": "builds_on",
+       "target_deck_id": "D1.1",
+       "target_slides": "133-136"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s016",
+     "position": 16,
+     "title": "Keras example: training a model",
+     "subtopic_id": "D6.2/T3.1",
+     "slide_type": "content",
+     "text": "Keras example: training a model\nmodel.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3),\n              loss=keras.losses.CategoricalCrossentropy())\nmodel.fit(numpy_array_of_samples, numpy_array_of_labels,\n          batch_size=32, epochs=10)\nUse mini-batch gradient updating: calculate gradient not using average error on all training examples, but average error on 32 training examples.",
+     "summary": "batch_size=32 (highlighted) means mini-batch gradient descent: each gradient is computed from the average error on 32 training examples rather than on the whole training set.",
+     "keywords": [
+      "batch_size",
+      "mini-batch",
+      "mini batch gradient descent",
+      "batch size 32",
+      "stochastic gradient descent",
+      "gradient on subset",
+      "model.fit"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s016:i1",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): model.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3), loss=keras.losses.CategoricalCrossentropy()) and model.fit(numpy_array_of_samples, numpy_array_of_labels, batch_size=32, epochs=10), with 'batch_size=32' marked by a red box",
+       "text_in_image": "model.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3),;               loss=keras.losses.CategoricalCrossentropy()); model.fit(numpy_array_of_samples, numpy_array_of_labels,;           batch_size=32, epochs=10)",
+       "relation_to_text": "The compile/fit call being explained."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "mini-batch gradient descent",
+       "relation": "recap_of",
+       "target_deck_id": "D3.1",
+       "note": "mini-batch variant of batch gradient descent",
+       "target_slides": "27"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s017",
+     "position": 17,
+     "title": "Keras example: training a model",
+     "subtopic_id": "D6.2/T3.1",
+     "slide_type": "content",
+     "text": "Keras example: training a model\nmodel.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3),\n              loss=keras.losses.CategoricalCrossentropy())\nmodel.fit(numpy_array_of_samples, numpy_array_of_labels,\n          batch_size=32, epochs=10)\nRun through all the training data 10 times\n(normally you would stop training when you see that performance on training set goes up but on validation set goes down → overfitting)",
+     "summary": "epochs=10 (highlighted) means looping 10 times over the whole training data; in practice one stops when training performance keeps improving while validation performance gets worse, a sign of overfitting.",
+     "keywords": [
+      "epochs",
+      "number of epochs",
+      "early stopping",
+      "overfitting",
+      "validation set",
+      "training set performance",
+      "stop training",
+      "model.fit",
+      "high variance"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s017:i1",
+       "image_type": "code",
+       "description": "Dark-theme Python code block (Keras functional API): model.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3), loss=keras.losses.CategoricalCrossentropy()) and model.fit(numpy_array_of_samples, numpy_array_of_labels, batch_size=32, epochs=10), with 'epochs=10' marked by a red box",
+       "text_in_image": "model.compile(optimizer=keras.optimizers.RMSprop(learning_rate=1e-3),;               loss=keras.losses.CategoricalCrossentropy()); model.fit(numpy_array_of_samples, numpy_array_of_labels,;           batch_size=32, epochs=10)",
+       "relation_to_text": "The compile/fit call being explained."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "overfitting and learning curves",
+       "relation": "builds_on",
+       "target_deck_id": "D1.2",
+       "target_slides": "47-62"
+      },
+      {
+       "concept": "epoch",
+       "relation": "recap_of",
+       "target_deck_id": "D3.1",
+       "target_slides": "28-30"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-L16-04",
+      "LG-D6-P17-01"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s018",
+     "position": 18,
+     "title": "Keras example: calculating more metrics during training",
+     "subtopic_id": "D6.2/T3.2",
+     "slide_type": "content",
+     "text": "Keras example: calculating more metrics during training\nmodel.compile(\n    optimizer=\"adam\",\n    loss=\"sparse_categorical_crossentropy\",\n    metrics=[keras.metrics.SparseCategoricalAccuracy(name=\"acc\")],\n)\nhistory = model.fit(dataset, epochs=1)",
+     "summary": "Passing metrics=[...] to model.compile makes Keras report extra measures (here sparse categorical accuracy named 'acc') during training, in addition to the loss; model.fit returns a history object.",
+     "keywords": [
+      "metrics",
+      "accuracy",
+      "SparseCategoricalAccuracy",
+      "history",
+      "model.fit dataset",
+      "adam optimizer",
+      "sparse_categorical_crossentropy",
+      "monitor metrics during training"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s018:i1",
+       "image_type": "code",
+       "description": "Python code: model.compile(optimizer=\"adam\", loss=\"sparse_categorical_crossentropy\", metrics=[keras.metrics.SparseCategoricalAccuracy(name=\"acc\")],) and history = model.fit(dataset, epochs=1).",
+       "text_in_image": "model.compile(;     optimizer=\"adam\",;     loss=\"sparse_categorical_crossentropy\",;     metrics=[keras.metrics.SparseCategoricalAccuracy(name=\"acc\")],; ); history = model.fit(dataset, epochs=1)",
+       "relation_to_text": "Shows how to add metrics."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s019",
+     "position": 19,
+     "title": "Keras example: evaluate on test set after training + predicting on unlabeled data",
+     "subtopic_id": "D6.2/T3.3",
+     "slide_type": "content",
+     "text": "Keras example: evaluate on test set after training + predicting on unlabeled data\nloss, acc = model.evaluate(val_dataset)  # returns loss and metrics\nprint(\"loss: %.2f\" % loss)\nprint(\"acc: %.2f\" % acc)\n157/157 [==============================] - 0s 688us/step - loss: 0.1041 - acc: 0.9692\nloss: 0.10\nacc: 0.97\n\npredictions = model.predict(val_dataset)",
+     "summary": "model.evaluate(dataset) returns the loss and metrics on held-out data (here loss 0.10, accuracy 0.97), and model.predict(dataset) returns predictions for new data without labels.",
+     "keywords": [
+      "model.evaluate",
+      "model.predict",
+      "test set evaluation",
+      "predict unlabeled data",
+      "validation dataset",
+      "loss and accuracy",
+      "keras predict"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s019:i1",
+       "image_type": "code",
+       "description": "Two dark code blocks and a light output box: 'loss, acc = model.evaluate(val_dataset)  # returns loss and metrics', two print statements; below them a white box with the Keras progress bar and the printed result 'loss: 0.10', 'acc: 0.97'; further down 'predictions = model.predict(val_dataset)'.",
+       "text_in_image": "loss, acc = model.evaluate(val_dataset)  # returns loss and metrics; print(\"loss: %.2f\" % loss); print(\"acc: %.2f\" % acc); 157/157 [==============================] - 0s 688us/step - loss: 0.1041 - acc: 0.9692; loss: 0.10; acc: 0.97; ; predictions = model.predict(val_dataset)",
+       "relation_to_text": "Evaluating and predicting after training."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-L16-01",
+      "LG-D6-P17-01"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s020",
+     "position": 20,
+     "title": "Cross-validation Keras: combine with scikit-learn!",
+     "subtopic_id": "D6.2/T4.1",
+     "slide_type": "build_step",
+     "same_content_as": "D6.2:s023",
+     "adds": "Only the full code, without highlight boxes or explanations.",
+     "outdated_note": "Uses tensorflow.keras.wrappers.scikit_learn.KerasRegressor, which no longer exists in current TensorFlow/Keras; the 2026-2027 practicals use a small course-written Keras wrapper instead (no scikeras)."
+    },
+    {
+     "slide_id": "D6.2:s021",
+     "position": 21,
+     "title": "Cross-validation Keras: combine with scikit-learn!",
+     "subtopic_id": "D6.2/T4.1",
+     "slide_type": "content",
+     "text": "Cross-validation Keras: combine with scikit-learn!\nfrom sklearn.model_selection import RepeatedKFold, cross_val_score\nfrom tensorflow.keras.models import *\nfrom tensorflow.keras.layers import *\nfrom tensorflow.keras.wrappers.scikit_learn import KerasRegressor\n\ndef buildmodel():\n    model= Sequential([\n        Dense(10, activation=\"relu\"),\n        Dense(5, activation=\"relu\"),\n        Dense(1)\n    ])\n    model.compile(optimizer='adam', loss='mse', metrics=['mse'])\n    return(model)\n\nestimator= KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0)\nkfold= RepeatedKFold(n_splits=5, n_repeats=100)\nresults= cross_val_score(estimator, x, y, cv=kfold, n_jobs=2)  # 2 cpus\nresults.mean()  # Mean MSE\nFunction that returns a valid Keras model",
+     "summary": "The function buildmodel() (highlighted) is the first ingredient for cross-validating a Keras model with scikit-learn: it must return a valid, compiled Keras model.",
+     "keywords": [
+      "cross-validation keras",
+      "buildmodel",
+      "build function",
+      "Sequential model",
+      "KerasRegressor",
+      "scikit-learn wrapper",
+      "RepeatedKFold",
+      "cross_val_score keras",
+      "function that returns keras model"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s021:i1",
+       "image_type": "code",
+       "description": "Python code block: imports (RepeatedKFold, cross_val_score, tensorflow.keras models and layers, KerasRegressor from tensorflow.keras.wrappers.scikit_learn); def buildmodel() with a Sequential model Dense(10, relu), Dense(5, relu), Dense(1) compiled with adam and mse; estimator = KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0); kfold = RepeatedKFold(n_splits=5, n_repeats=100); results = cross_val_score(estimator, x, y, cv=kfold, n_jobs=2); results.mean() # Mean MSE. The buildmodel function is marked by a red box.",
+       "text_in_image": "from sklearn.model_selection import RepeatedKFold, cross_val_score; from tensorflow.keras.models import *; from tensorflow.keras.layers import *; from tensorflow.keras.wrappers.scikit_learn import KerasRegressor; ; def buildmodel():;     model= Sequential([;         Dense(10, activation=\"relu\"),;         Dense(5, activation=\"relu\"),;         Dense(1);     ]);     model.compile(optimizer='adam', loss='mse', metrics=['mse']);     return(model); ; estimator= KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0); kfold= RepeatedKFold(n_splits=5, n_repeats=100); results= cross_val_score(estimator, x, y, cv=kfold, n_jobs=2)  # 2 cpus; results.mean()  # Mean MSE",
+       "relation_to_text": "Defines the model-building function."
+      }
+     ],
+     "outdated_note": "Uses tensorflow.keras.wrappers.scikit_learn.KerasRegressor, which no longer exists in current TensorFlow/Keras; the 2026-2027 practicals use a small course-written Keras wrapper instead (no scikeras).",
+     "learning_goal_ids": [
+      "LG-D6-L16-03",
+      "LG-D6-P17-03"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s022",
+     "position": 22,
+     "title": "Cross-validation Keras: combine with scikit-learn!",
+     "subtopic_id": "D6.2/T4.1",
+     "slide_type": "content",
+     "text": "Cross-validation Keras: combine with scikit-learn!\nfrom sklearn.model_selection import RepeatedKFold, cross_val_score\nfrom tensorflow.keras.models import *\nfrom tensorflow.keras.layers import *\nfrom tensorflow.keras.wrappers.scikit_learn import KerasRegressor\n\ndef buildmodel():\n    model= Sequential([\n        Dense(10, activation=\"relu\"),\n        Dense(5, activation=\"relu\"),\n        Dense(1)\n    ])\n    model.compile(optimizer='adam', loss='mse', metrics=['mse'])\n    return(model)\n\nestimator= KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0)\nkfold= RepeatedKFold(n_splits=5, n_repeats=100)\nresults= cross_val_score(estimator, x, y, cv=kfold, n_jobs=2)  # 2 cpus\nresults.mean()  # Mean MSE\nWrapper that instantiates a Keras model as a scikit-learn regressor object (with a .fit() and .predict() method, etc.)",
+     "summary": "KerasRegressor(build_fn=buildmodel, ...) (highlighted) wraps the Keras model so it behaves like a scikit-learn regressor with .fit() and .predict(), which makes sklearn's cross-validation tools usable.",
+     "keywords": [
+      "KerasRegressor",
+      "scikit-learn wrapper",
+      "wrapper",
+      "build_fn",
+      "sklearn estimator interface",
+      "keras sklearn wrapper",
+      "scikeras",
+      "fit predict"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s022:i1",
+       "image_type": "code",
+       "description": "Python code block: imports (RepeatedKFold, cross_val_score, tensorflow.keras models and layers, KerasRegressor from tensorflow.keras.wrappers.scikit_learn); def buildmodel() with a Sequential model Dense(10, relu), Dense(5, relu), Dense(1) compiled with adam and mse; estimator = KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0); kfold = RepeatedKFold(n_splits=5, n_repeats=100); results = cross_val_score(estimator, x, y, cv=kfold, n_jobs=2); results.mean() # Mean MSE. The KerasRegressor line is marked by a red box.",
+       "text_in_image": "from sklearn.model_selection import RepeatedKFold, cross_val_score; from tensorflow.keras.models import *; from tensorflow.keras.layers import *; from tensorflow.keras.wrappers.scikit_learn import KerasRegressor; ; def buildmodel():;     model= Sequential([;         Dense(10, activation=\"relu\"),;         Dense(5, activation=\"relu\"),;         Dense(1);     ]);     model.compile(optimizer='adam', loss='mse', metrics=['mse']);     return(model); ; estimator= KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0); kfold= RepeatedKFold(n_splits=5, n_repeats=100); results= cross_val_score(estimator, x, y, cv=kfold, n_jobs=2)  # 2 cpus; results.mean()  # Mean MSE",
+       "relation_to_text": "Shows the wrapper that adapts Keras to the scikit-learn API."
+      }
+     ],
+     "outdated_note": "Uses tensorflow.keras.wrappers.scikit_learn.KerasRegressor, which no longer exists in current TensorFlow/Keras; the 2026-2027 practicals use a small course-written Keras wrapper instead (no scikeras).",
+     "learning_goal_ids": [
+      "LG-D6-L16-03",
+      "LG-D6-P17-03"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s023",
+     "position": 23,
+     "title": "Cross-validation Keras: combine with scikit-learn!",
+     "subtopic_id": "D6.2/T4.1",
+     "slide_type": "content",
+     "text": "Cross-validation Keras: combine with scikit-learn!\nfrom sklearn.model_selection import RepeatedKFold, cross_val_score\nfrom tensorflow.keras.models import *\nfrom tensorflow.keras.layers import *\nfrom tensorflow.keras.wrappers.scikit_learn import KerasRegressor\n\ndef buildmodel():\n    model= Sequential([\n        Dense(10, activation=\"relu\"),\n        Dense(5, activation=\"relu\"),\n        Dense(1)\n    ])\n    model.compile(optimizer='adam', loss='mse', metrics=['mse'])\n    return(model)\n\nestimator= KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0)\nkfold= RepeatedKFold(n_splits=5, n_repeats=100)\nresults= cross_val_score(estimator, x, y, cv=kfold, n_jobs=2)  # 2 cpus\nresults.mean()  # Mean MSE\nSplit data in 5 folds 100 times, for each train the model on 4 folds and validate on 1.\nShow average mean-squared error over these 100 5-fold cross-validations.",
+     "summary": "RepeatedKFold(n_splits=5, n_repeats=100) with cross_val_score splits the data in 5 folds, 100 times, trains on 4 folds and validates on 1 each time, and results.mean() gives the average mean-squared error over all these runs.",
+     "keywords": [
+      "RepeatedKFold",
+      "repeated k-fold",
+      "5-fold cross-validation",
+      "n_repeats",
+      "cross_val_score",
+      "mean squared error",
+      "results.mean",
+      "n_jobs",
+      "cross-validate neural network",
+      "MSE"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s023:i1",
+       "image_type": "code",
+       "description": "Python code block: imports (RepeatedKFold, cross_val_score, tensorflow.keras models and layers, KerasRegressor from tensorflow.keras.wrappers.scikit_learn); def buildmodel() with a Sequential model Dense(10, relu), Dense(5, relu), Dense(1) compiled with adam and mse; estimator = KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0); kfold = RepeatedKFold(n_splits=5, n_repeats=100); results = cross_val_score(estimator, x, y, cv=kfold, n_jobs=2); results.mean() # Mean MSE. The kfold, cross_val_score and results.mean() lines are marked by a red box.",
+       "text_in_image": "from sklearn.model_selection import RepeatedKFold, cross_val_score; from tensorflow.keras.models import *; from tensorflow.keras.layers import *; from tensorflow.keras.wrappers.scikit_learn import KerasRegressor; ; def buildmodel():;     model= Sequential([;         Dense(10, activation=\"relu\"),;         Dense(5, activation=\"relu\"),;         Dense(1);     ]);     model.compile(optimizer='adam', loss='mse', metrics=['mse']);     return(model); ; estimator= KerasRegressor(build_fn=buildmodel, epochs=100, batch_size=10, verbose=0); kfold= RepeatedKFold(n_splits=5, n_repeats=100); results= cross_val_score(estimator, x, y, cv=kfold, n_jobs=2)  # 2 cpus; results.mean()  # Mean MSE",
+       "relation_to_text": "Shows the cross-validation call itself."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "cross-validation",
+       "relation": "builds_on",
+       "target_deck_id": "D6.1",
+       "target_slides": "16"
+      },
+      {
+       "concept": "cross-validation",
+       "relation": "builds_on",
+       "target_deck_id": "D1.2",
+       "target_slides": "39-45"
+      }
+     ],
+     "outdated_note": "Uses tensorflow.keras.wrappers.scikit_learn.KerasRegressor, which no longer exists in current TensorFlow/Keras; the 2026-2027 practicals use a small course-written Keras wrapper instead (no scikeras).",
+     "learning_goal_ids": [
+      "LG-D6-L16-03",
+      "LG-D6-P17-03"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s024",
+     "position": 24,
+     "title": "Hyperparameter tuning Keras",
+     "subtopic_id": "D6.2/T5.1",
+     "slide_type": "content",
+     "text": "Hyperparameter tuning Keras\ndef build_model(hp):\n    inputs = keras.Input(shape=(784,))\n    x = layers.Dense(\n        units=hp.Int('units', min_value=32, max_value=512, step=32),\n        activation='relu')(inputs)\n    outputs = layers.Dense(10, activation='softmax')(x)\n    model = keras.Model(inputs, outputs)\n    model.compile(\n        optimizer=keras.optimizers.Adam(\n            hp.Choice('learning_rate',\n                      values=[1e-2, 1e-3, 1e-4])),\n        loss='sparse_categorical_crossentropy',\n        metrics=['accuracy'])\n    return model\nFunction that builds your model. Take argument hyperparameter (hp).",
+     "summary": "For hyperparameter tuning with Keras Tuner, the model is built in a function that takes a hyperparameter object hp, so layer sizes and the learning rate can be searched instead of fixed.",
+     "keywords": [
+      "keras tuner",
+      "hyperparameter tuning",
+      "build_model(hp)",
+      "hp argument",
+      "hyperparameters",
+      "model builder function",
+      "units",
+      "learning rate search"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s024:i1",
+       "image_type": "code",
+       "description": "Python code block: def build_model(hp): |     inputs = keras.Input(shape=(784,)) |     x = layers.Dense( |         units=hp.Int('units', min_value=32, max_value=512, step=32), |         activation='relu')(inputs) |     outputs = layers.Dense(10, activation='softmax')(x) |     model = keras.Model(inputs, outputs) |     model.compile( |         optimizer=keras.optimizers.Adam( |             hp.Choice('learning_rate', |                       values=[1e-2, 1e-3, 1e-4])), |         loss='sparse_categorical_crossentropy', |         metrics=['accuracy']) |     return model.",
+       "text_in_image": "def build_model(hp):;     inputs = keras.Input(shape=(784,));     x = layers.Dense(;         units=hp.Int('units', min_value=32, max_value=512, step=32),;         activation='relu')(inputs);     outputs = layers.Dense(10, activation='softmax')(x);     model = keras.Model(inputs, outputs);     model.compile(;         optimizer=keras.optimizers.Adam(;             hp.Choice('learning_rate',;                       values=[1e-2, 1e-3, 1e-4])),;         loss='sparse_categorical_crossentropy',;         metrics=['accuracy']);     return model",
+       "relation_to_text": "The function the tuner calls repeatedly with different hyperparameter values."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "hyperparameter tuning",
+       "relation": "builds_on",
+       "target_deck_id": "D3.1",
+       "target_slides": "31-34"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-P17-03",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s025",
+     "position": 25,
+     "title": "Hyperparameter tuning Keras",
+     "subtopic_id": "D6.2/T5.1",
+     "slide_type": "content",
+     "text": "Hyperparameter tuning Keras\ndef build_model(hp):\n    inputs = keras.Input(shape=(784,))\n    x = layers.Dense(\n        units=hp.Int('units', min_value=32, max_value=512, step=32),\n        activation='relu')(inputs)\n    outputs = layers.Dense(10, activation='softmax')(x)\n    model = keras.Model(inputs, outputs)\n    model.compile(\n        optimizer=keras.optimizers.Adam(\n            hp.Choice('learning_rate',\n                      values=[1e-2, 1e-3, 1e-4])),\n        loss='sparse_categorical_crossentropy',\n        metrics=['accuracy'])\n    return model\nFor number of neurons, search from 32 to 512 neurons in steps of 32.\nRange of numbers = hp.Int()",
+     "summary": "hp.Int('units', min_value=32, max_value=512, step=32) lets the tuner try 32, 64, ..., 512 neurons in the dense layer.",
+     "keywords": [
+      "hp.Int",
+      "number of neurons",
+      "units search range",
+      "integer hyperparameter",
+      "step 32",
+      "min_value max_value",
+      "neurons 32 to 512"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s025:i1",
+       "image_type": "code",
+       "description": "Python code block: def build_model(hp): |     inputs = keras.Input(shape=(784,)) |     x = layers.Dense( |         units=hp.Int('units', min_value=32, max_value=512, step=32), |         activation='relu')(inputs) |     outputs = layers.Dense(10, activation='softmax')(x) |     model = keras.Model(inputs, outputs) |     model.compile( |         optimizer=keras.optimizers.Adam( |             hp.Choice('learning_rate', |                       values=[1e-2, 1e-3, 1e-4])), |         loss='sparse_categorical_crossentropy', |         metrics=['accuracy']) |     return model. The units=hp.Int(...) line is marked by a red box.",
+       "text_in_image": "def build_model(hp):;     inputs = keras.Input(shape=(784,));     x = layers.Dense(;         units=hp.Int('units', min_value=32, max_value=512, step=32),;         activation='relu')(inputs);     outputs = layers.Dense(10, activation='softmax')(x);     model = keras.Model(inputs, outputs);     model.compile(;         optimizer=keras.optimizers.Adam(;             hp.Choice('learning_rate',;                       values=[1e-2, 1e-3, 1e-4])),;         loss='sparse_categorical_crossentropy',;         metrics=['accuracy']);     return model",
+       "relation_to_text": "Defines a numeric search range."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-P17-03",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s026",
+     "position": 26,
+     "title": "Hyperparameter tuning Keras",
+     "subtopic_id": "D6.2/T5.1",
+     "slide_type": "content",
+     "text": "Hyperparameter tuning Keras\ndef build_model(hp):\n    inputs = keras.Input(shape=(784,))\n    x = layers.Dense(\n        units=hp.Int('units', min_value=32, max_value=512, step=32),\n        activation='relu')(inputs)\n    outputs = layers.Dense(10, activation='softmax')(x)\n    model = keras.Model(inputs, outputs)\n    model.compile(\n        optimizer=keras.optimizers.Adam(\n            hp.Choice('learning_rate',\n                      values=[1e-2, 1e-3, 1e-4])),\n        loss='sparse_categorical_crossentropy',\n        metrics=['accuracy'])\n    return model\nFor learning rate in the Adam optimizer, pick from 3 specific options.\nSpecific options = hp.Choice()",
+     "summary": "hp.Choice('learning_rate', values=[1e-2, 1e-3, 1e-4]) lets the tuner pick the Adam learning rate from three discrete options.",
+     "keywords": [
+      "hp.Choice",
+      "learning rate search",
+      "Adam optimizer",
+      "discrete options",
+      "categorical hyperparameter",
+      "learning_rate values 1e-2 1e-3 1e-4"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s026:i1",
+       "image_type": "code",
+       "description": "Python code block: def build_model(hp): |     inputs = keras.Input(shape=(784,)) |     x = layers.Dense( |         units=hp.Int('units', min_value=32, max_value=512, step=32), |         activation='relu')(inputs) |     outputs = layers.Dense(10, activation='softmax')(x) |     model = keras.Model(inputs, outputs) |     model.compile( |         optimizer=keras.optimizers.Adam( |             hp.Choice('learning_rate', |                       values=[1e-2, 1e-3, 1e-4])), |         loss='sparse_categorical_crossentropy', |         metrics=['accuracy']) |     return model. The hp.Choice('learning_rate', values=[1e-2, 1e-3, 1e-4]) part of the Adam optimizer call is marked by a red box.",
+       "text_in_image": "def build_model(hp):;     inputs = keras.Input(shape=(784,));     x = layers.Dense(;         units=hp.Int('units', min_value=32, max_value=512, step=32),;         activation='relu')(inputs);     outputs = layers.Dense(10, activation='softmax')(x);     model = keras.Model(inputs, outputs);     model.compile(;         optimizer=keras.optimizers.Adam(;             hp.Choice('learning_rate',;                       values=[1e-2, 1e-3, 1e-4])),;         loss='sparse_categorical_crossentropy',;         metrics=['accuracy']);     return model",
+       "relation_to_text": "Defines a discrete choice hyperparameter."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-P17-03",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s027",
+     "position": 27,
+     "title": "Hyperparameter tuning Keras",
+     "subtopic_id": "D6.2/T5.2",
+     "slide_type": "content",
+     "text": "Hyperparameter tuning Keras\nimport keras_tuner\n\ntuner = keras_tuner.tuners.Hyperband(\n  build_model,\n  objective='val_loss',\n  max_epochs=100,\n  max_trials=200,\n  executions_per_trial=2,\n  directory='my_dir')\nmax_trials = how many different models you try maximally.\nexecutions_per_trial: how many times you train a model with the same parameters\n→ since neural net weights and biases are randomly instantiated, training the same model twice might not get the exact same outcome\n→ reduce variance in model performance measure.",
+     "summary": "A keras_tuner Hyperband tuner is created from build_model; max_trials bounds how many different models are tried, and executions_per_trial trains each configuration repeatedly to average out the randomness from random weight initialisation.",
+     "keywords": [
+      "keras_tuner",
+      "Hyperband",
+      "max_trials",
+      "executions_per_trial",
+      "max_epochs",
+      "objective val_loss",
+      "random initialisation variance",
+      "tuner directory",
+      "random weights"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s027:i1",
+       "image_type": "code",
+       "description": "Python code block: import keras_tuner |  | tuner = keras_tuner.tuners.Hyperband( |   build_model, |   objective='val_loss', |   max_epochs=100, |   max_trials=200, |   executions_per_trial=2, |   directory='my_dir')",
+       "text_in_image": "import keras_tuner; ; tuner = keras_tuner.tuners.Hyperband(;   build_model,;   objective='val_loss',;   max_epochs=100,;   max_trials=200,;   executions_per_trial=2,;   directory='my_dir')",
+       "relation_to_text": "Creates the tuner and sets its search budget."
+      }
+     ],
+     "concept_links": [
+      {
+       "concept": "nested cross-validation",
+       "relation": "builds_on",
+       "target_deck_id": "D6.1",
+       "target_slides": "24-26"
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-P17-03",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s028",
+     "position": 28,
+     "title": "Hyperparameter tuning Keras",
+     "subtopic_id": "D6.2/T5.2",
+     "slide_type": "content",
+     "text": "Hyperparameter tuning Keras\nimport keras_tuner\n\ntuner = keras_tuner.tuners.Hyperband(\n  build_model,\n  objective='val_loss',\n  max_epochs=100,\n  max_trials=200,\n  executions_per_trial=2,\n  directory='my_dir')\n\ntuner.search(x_train, y_train, epochs=2, validation_data=(x_val, y_val))\nmodels = tuner.get_best_models(num_models=2)\nGet the best fit",
+     "summary": "tuner.search(...) runs the hyperparameter search on training data with validation data, and tuner.get_best_models(num_models=2) returns the best fitted models.",
+     "keywords": [
+      "tuner.search",
+      "get_best_models",
+      "best model",
+      "validation_data",
+      "run hyperparameter search",
+      "best hyperparameters",
+      "num_models"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s028:i1",
+       "image_type": "code",
+       "description": "Python code block: import keras_tuner |  | tuner = keras_tuner.tuners.Hyperband( |   build_model, |   objective='val_loss', |   max_epochs=100, |   max_trials=200, |   executions_per_trial=2, |   directory='my_dir') Below it: tuner.search(x_train, y_train, epochs=2, validation_data=(x_val, y_val)) and models = tuner.get_best_models(num_models=2).",
+       "text_in_image": "import keras_tuner; ; tuner = keras_tuner.tuners.Hyperband(;   build_model,;   objective='val_loss',;   max_epochs=100,;   max_trials=200,;   executions_per_trial=2,;   directory='my_dir'); tuner.search(x_train, y_train, epochs=2, validation_data=(x_val, y_val)); models = tuner.get_best_models(num_models=2)",
+       "relation_to_text": "Runs the search and retrieves the winners."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-P17-03",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s029",
+     "position": 29,
+     "title": "Hyperparameter tuning Keras",
+     "subtopic_id": "D6.2/T5.2",
+     "slide_type": "content",
+     "text": "Hyperparameter tuning Keras\ntuner.results_summary()\nResults summary\nResults in my_dir/helloworld\nShowing 10 best trials\nObjective(name='val_accuracy', direction='max')\nTrial summary\nHyperparameters:\nunits: 480\nlearning_rate: 0.001\nScore: 0.9730499982833862\nTrial summary\nHyperparameters:\nunits: 160\nlearning_rate: 0.001\nScore: 0.9692499935626984\nTrial summary\nHyperparameters:\nunits: 320\nlearning_rate: 0.0001\nScore: 0.9421000182628632\nSee a summary of the (top N) hyperparameter choices\n(here for a tuner with max_trials = 3, so just 3)",
+     "summary": "tuner.results_summary() prints the best trials with their hyperparameters and validation scores: here 480 units with learning rate 0.001 scored best (0.973 validation accuracy), then 160 units (0.969) and 320 units with 0.0001 (0.942).",
+     "keywords": [
+      "results_summary",
+      "tuner results",
+      "best hyperparameters",
+      "trial summary",
+      "val_accuracy",
+      "units 480",
+      "learning rate 0.001",
+      "hyperparameter search results"
+     ],
+     "images": [
+      {
+       "image_id": "D6.2:s029:i1",
+       "image_type": "screenshot",
+       "description": "Light-grey text output box under the code 'tuner.results_summary()': 'Results summary; Results in my_dir/helloworld; Showing 10 best trials; Objective(name=val_accuracy, direction=max)' followed by three trial summaries (units 480 / learning_rate 0.001 / score 0.9730; units 160 / 0.001 / 0.9692; units 320 / 0.0001 / 0.9421).",
+       "text_in_image": "Results summary; Results in my_dir/helloworld; Showing 10 best trials; Objective(name='val_accuracy', direction='max'); Trial summary; Hyperparameters:; units: 480; learning_rate: 0.001; Score: 0.9730499982833862; Trial summary; Hyperparameters:; units: 160; learning_rate: 0.001; Score: 0.9692499935626984; Trial summary; Hyperparameters:; units: 320; learning_rate: 0.0001; Score: 0.9421000182628632",
+       "relation_to_text": "Shows what the tuner reports."
+      }
+     ],
+     "learning_goal_ids": [
+      "LG-D6-P17-03",
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.2:s030",
+     "position": 30,
+     "title": "Break for practical 2",
+     "subtopic_id": "D6.2/T5.3",
+     "slide_type": "section_divider",
+     "text": "Break for practical 2",
+     "summary": "Marks the end of the Keras lecture and the break before practical 2.",
+     "keywords": [
+      "break",
+      "practical 2",
+      "day 6 practical",
+      "keras practical"
+     ]
+    }
+   ]
+  },
+  {
+   "deck_id": "D6.3",
+   "day": 6,
+   "title": "Project introduction (2024 edition)",
+   "learning_resource_type": "project_introduction",
+   "source_file": "Day6/Presentation/Day6_3_ProjectIntroduction_2024.pdf",
+   "source_sha256": "04e33c011f2a31e39ced9a840a0bdbcab5b3e53e02cdf97355a1310045e820b1",
+   "source_format": "pdf",
+   "n_slides": 6,
+   "summary": "Short briefing for the Day 6 project: students work in teams of 2 on ten guided scikit-learn exercises with a provided dataset (building different classifiers, proper cross-validation) and one final, freer classifier. A held-out test set (test_2024.csv with answer_key_2024.csv) may only be used at the very end. Slides cover the file layout, grading expectations (understandable notebook, Question 10 may be skipped if Keras wrappers fail), how to get help, GitHub/nbdev collaboration and the hand-in of the Jupyter notebook by mail.",
+   "teaches": [
+    "project organisation: teams of 2, ten guided sklearn exercises plus one final classifier",
+    "layout of the training file (features, outcome, Id) and of the test file with a separate answer key",
+    "test set used only at the very end",
+    "what the notebook must contain; Question 10 (Keras wrapper) may be skipped if installation fails",
+    "using GitHub with nbdev to merge notebooks; hand-in by mail"
+   ],
+   "competency_required": [
+    "D6.1 Scikit-learn",
+    "D6.2 Keras neural networks"
+   ],
+   "learning_goal_ids": [
+    "LG-PRJ-04"
+   ],
+   "topics": [
+    {
+     "topic_id": "D6.3/T1",
+     "title": "Project assignment and data",
+     "learning_goal_ids": [
+      "LG-PRJ-04"
+     ],
+     "subtopics": [
+      {
+       "subtopic_id": "D6.3/T1.1",
+       "title": "Assignment, teams and deadline",
+       "slide_positions": [
+        1
+       ]
+      },
+      {
+       "subtopic_id": "D6.3/T1.2",
+       "title": "Data files: train, test and answer key",
+       "slide_positions": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "topic_id": "D6.3/T2",
+     "title": "Practical details",
+     "subtopics": [
+      {
+       "subtopic_id": "D6.3/T2.1",
+       "title": "Grading expectations and Keras wrapper problems",
+       "slide_positions": [
+        4
+       ]
+      },
+      {
+       "subtopic_id": "D6.3/T2.2",
+       "title": "Getting help, GitHub/nbdev and Kaggle",
+       "slide_positions": [
+        5,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "slide_id": "D6.3:s001",
+     "position": 1,
+     "title": "Project introduction",
+     "subtopic_id": "D6.3/T1.1",
+     "slide_type": "content",
+     "text": "Project introduction\n• Work in teams of 2 (working alone allowed, if one person is left out then a group of 3 is allowed as well)\n• Follow the instructions in the Project folder of the GitHub repository (.docx file). Data available from 12:00 today.\n• Briefly:\n   - 10 guided sklearn-based exercises on a dataset. Building different classifiers, doing proper cross-val, etc.\n   - Make one final classifier that does something different: more hyperparam optim. ; different algorithm ; ???\n• - Only at the very end test a few of the classifiers on a held-out test set (answer_key_2024.csv; test_2024.csv)\n• Hand in Jupyter Notebook by mail, at the latest Wednesday the 13th at 15:00",
+     "summary": "Describes the course project: teams of 2, ten guided scikit-learn exercises (building classifiers, proper cross-validation) plus one final creative classifier, a held-out test set used only at the very end, and hand-in of the Jupyter notebook by mail before the deadline.",
+     "keywords": [
+      "project",
+      "team size",
+      "teams of 2",
+      "group project",
+      "deadline",
+      "hand in notebook",
+      "10 exercises",
+      "final classifier",
+      "held-out test set",
+      "answer_key",
+      "test set only at the end",
+      "data available 12:00",
+      "project instructions docx",
+      "grading project"
+     ],
+     "exam_relevant": true,
+     "outdated_note": "Part of the 2024 project introduction; dates, file names and tool remarks may not match the 2026-2027 project (see the Project folder instructions).",
+     "learning_goal_ids": [
+      "LG-PRJ-04"
+     ]
+    },
+    {
+     "slide_id": "D6.3:s002",
+     "position": 2,
+     "title": "Project introduction",
+     "subtopic_id": "D6.3/T1.2",
+     "slide_type": "content",
+     "text": "Project introduction\ntrain_2024.csv\nSamples\nFeatures\nOutcome (==class)\nId",
+     "summary": "Layout of the training file train_2024.csv: rows are samples, most columns are features, plus an outcome (class) column and an Id column at the right edge.",
+     "keywords": [
+      "train_2024.csv",
+      "training data",
+      "dataset layout",
+      "samples and features",
+      "outcome class column",
+      "Id column",
+      "project data format"
+     ],
+     "images": [
+      {
+       "image_id": "D6.3:s002:i1",
+       "image_type": "diagram",
+       "description": "A large blue rectangle (the feature columns) with the vertical axis labelled 'Samples' and horizontal axis labelled 'Features'. At its right edge two thin columns: a purple one labelled 'Outcome (==class)' and a green one labelled 'Id', with yellow lines pointing at them. Title above: 'train_2024.csv'.",
+       "text_in_image": "train_2024.csv; Samples; Features; Outcome (==class); Id",
+       "relation_to_text": "Shows how the training csv is structured: features, then outcome and id columns."
+      }
+     ],
+     "outdated_note": "Part of the 2024 project introduction; dates, file names and tool remarks may not match the 2026-2027 project (see the Project folder instructions)."
+    },
+    {
+     "slide_id": "D6.3:s003",
+     "position": 3,
+     "title": "Test data",
+     "subtopic_id": "D6.3/T1.2",
+     "slide_type": "content",
+     "text": "Test data\ntest_2024.csv\nSamples\nFeatures\nOutcome (==class)\nId\nanswer_key_2024.csv",
+     "summary": "The test data are split in two files: test_2024.csv holds the features and an Id column but no outcome; answer_key_2024.csv holds the Id and the true outcome (class) for each sample.",
+     "keywords": [
+      "test_2024.csv",
+      "answer_key_2024.csv",
+      "test data",
+      "held-out test set",
+      "hidden labels",
+      "answer key",
+      "Id column",
+      "no outcome in test file"
+     ],
+     "images": [
+      {
+       "image_id": "D6.3:s003:i1",
+       "image_type": "diagram",
+       "description": "Left: a blue rectangle (Samples x Features) with a green column (Id) at its right, titled 'test_2024.csv'. Separately to the right: two thin columns, a green one (Id) and a purple one (Outcome (==class)), labelled 'answer_key_2024.csv', with yellow lines marking Id and Outcome (==class). The label 'Test data' is the slide title.",
+       "text_in_image": "test_2024.csv; Samples; Features; Id; Outcome (==class); answer_key_2024.csv",
+       "relation_to_text": "Shows that the true outcomes are kept apart from the test features and linked through the Id."
+      }
+     ],
+     "outdated_note": "Part of the 2024 project introduction; dates, file names and tool remarks may not match the 2026-2027 project (see the Project folder instructions)."
+    },
+    {
+     "slide_id": "D6.3:s004",
+     "position": 4,
+     "title": "Some details",
+     "subtopic_id": "D6.3/T2.1",
+     "slide_type": "content",
+     "text": "Some details\n• Don't care about proper naming or very good organisation (especially in the age of ChatGPT or CodeStar of Claude 3 rewrites)\n• Do care that I can understand it and that what should be in the Jupyter notebook is in there. This is all explicitly stated.\n• If there are problems with the Keras wrappers (SciKeras or installing TensorFlow seeing as Keras 3 is quite new) then Question 10 will be skipped. Especially if many have issues. However, for now, this is on a per-team basis and I need to be e-mailed about the difficulties encountered.",
+     "summary": "Grading expectations: code style is not graded, but the notebook must be understandable and contain everything asked. If the Keras wrapper (SciKeras) or TensorFlow installation fails, Question 10 can be skipped after e-mailing the lecturer.",
+     "keywords": [
+      "grading",
+      "notebook requirements",
+      "code organisation",
+      "naming",
+      "question 10",
+      "keras wrapper problems",
+      "SciKeras",
+      "TensorFlow install problems",
+      "Keras 3",
+      "skip question"
+     ],
+     "exam_relevant": true,
+     "outdated_note": "Part of the 2024 project introduction; dates, file names and tool remarks may not match the 2026-2027 project (see the Project folder instructions)."
+    },
+    {
+     "slide_id": "D6.3:s005",
+     "position": 5,
+     "title": "Some details",
+     "subtopic_id": "D6.3/T2.2",
+     "slide_type": "administrative",
+     "text": "Some details\n• I will not be here tomorrow as I am paranymph at a PhD defence. There's three avenues of getting help at your disposal:\n• - E-mail me at [e-mail address removed]. I can respond in the afternoon.\n   - Tomorrow from 13:15-17:00 Marc will be there in Daltonlaan 500 to answer questions. He is 1. brilliant and 2. has the answers so all in all that should be helpful.\n   - Ask Marc for my phone number and SMS me in dire circumstances. No WhatsApp though. Old-school, baby.",
+     "summary": "Lists how to get help on the project day when the lecturer is absent: e-mail (answered in the afternoon), Marc in Daltonlaan 500 from 13:15 to 17:00, or an SMS in dire circumstances.",
+     "keywords": [
+      "project help",
+      "questions about the project",
+      "contact lecturer",
+      "email",
+      "Marc",
+      "Daltonlaan 500",
+      "office hours",
+      "13:15-17:00",
+      "who to ask"
+     ],
+     "outdated_note": "Part of the 2024 project introduction; dates, file names and tool remarks may not match the 2026-2027 project (see the Project folder instructions)."
+    },
+    {
+     "slide_id": "D6.3:s006",
+     "position": 6,
+     "title": "Some details",
+     "subtopic_id": "D6.3/T2.2",
+     "slide_type": "administrative",
+     "text": "Some details\n• Want to work together/independently and merge using GitHub? Great! Be sure to install nbdev as instructed.\n• I used to use Kaggle for this. If you find mention of it: disregard it. You just hand in the notebook to me.\n• Any questions?",
+     "summary": "Practical remarks: collaborating via GitHub requires nbdev (for merging notebooks); any mention of Kaggle in the instructions is outdated, the notebook is simply handed in to the lecturer.",
+     "keywords": [
+      "nbdev",
+      "github merge notebooks",
+      "collaborate github",
+      "Kaggle",
+      "hand in notebook",
+      "merge conflicts notebooks",
+      "any questions"
+     ],
+     "outdated_note": "Part of the 2024 project introduction; dates, file names and tool remarks may not match the 2026-2027 project (see the Project folder instructions)."
+    }
+   ],
+   "outdated_note": "2024 edition of the project introduction (file Day6_3_ProjectIntroduction_2024.pdf): dates, deadlines, data file names (train_2024.csv etc.), the Kaggle/SciKeras/Keras 3 remarks and the lecturer's availability refer to 2024. Check the Project folder instructions for the 2026-2027 rules."
+  }
+ ]
+}
