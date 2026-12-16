@@ -32,6 +32,9 @@ dependencies = [
   # Notebook cleaning / merge friendliness
   "nbdev>=2.3.0",
   "gitpython",
+  # team git setup in the projects (setup_team_git.py): strip outputs on commit, cell-wise notebook merges
+  "nbstripout>=0.9,<1",
+  "nbdime>=4,<5",
   # pip inside the env (uv venvs ship without it): lets students/scripts run
   # `python -m pip` (e.g. the optional CUDA torch upgrade) without crashing.
   "pip",
